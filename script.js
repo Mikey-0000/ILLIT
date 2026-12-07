@@ -315,6 +315,8 @@ addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e
 }
 
 /* ================= magical girl transformation ================= */
+/* the official lightstick with little angel wings and a glowing dome */
+const winged = (cls = "") => `<span class="wls ${cls}" aria-hidden="true"><span class="wl l">${SVG.wing}</span><span class="wl r">${SVG.wing}</span><span class="wls-glow"></span><img src="images/lightstick/lightstick.png" alt=""><span class="wls-dome"></span></span>`;
 let transform = null;
 {
   const top = $(".top");
@@ -328,16 +330,21 @@ let transform = null;
       if (document.body.classList.contains("magical")) { set(false); toast("☁ back to a normal girl… for now"); return; }
       if (reduced || $(".tfx")) { if (!$(".tfx")) done(); return; }
       const fx = document.createElement("div"); fx.className = "tfx"; fx.setAttribute("aria-hidden", "true");
-      const sparks = Array.from({ length: 56 }, (_, i) => `<i style="--a:${(i * 137.5 % 360).toFixed(0)}deg;--t:${(i * 18).toFixed(0)}ms;--c:${["#f4a3bf", "#c8aaf2", "#9ec9f2", "#f2d36b", "#8fe8c9", "#fff"][i % 6]};--z:${(.6 + (i % 4) * .25).toFixed(2)}"></i>`).join("");
-      const rib = ["#f7cdd8", "#dcc9f7", "#cfe2f7", "#fbe3b8", "#cfeee2"].map((c, i) => `<path d="M-10 ${18 + i * 17} C 20 ${-10 + i * 22}, 55 ${60 - i * 9}, 110 ${8 + i * 19}" stroke="${c}" style="animation-delay:${900 + i * 110}ms"/>`).join("");
-      fx.innerHTML = `<div class="tfx-wash"></div><div class="tfx-spiral">${sparks}</div><svg class="tfx-rib" viewBox="0 0 100 100" preserveAspectRatio="none">${rib}</svg><div class="tfx-star">${SVG.star}</div><div class="tfx-wings"><span>${SVG.wing}</span><span>${SVG.wing}</span></div><p class="tfx-word">magical girl ILLIT<b>transform!</b></p>`;
+      const orbit = Array.from({ length: 14 }, (_, i) => `<i style="--a:${(i * 360 / 14).toFixed(1)}deg;--c:${["#f4a3bf", "#c8aaf2", "#9ec9f2", "#f2d36b", "#8fe8c9", "#fff"][i % 6]};--z:${(.7 + (i % 3) * .25).toFixed(2)}"></i>`).join("");
+      const hearts = Array.from({ length: 12 }, (_, i) => `<i style="--x:${(6 + i * 8 + (i % 2) * 3).toFixed(0)}%;--t:${(1350 + (i * 97) % 700).toFixed(0)}ms;--s:${(18 + (i * 7) % 18).toFixed(0)}px;color:${["#f4a3bf", "#c8aaf2", "#9ec9f2"][i % 3]}">${SVG.gheart}</i>`).join("");
+      const letters = (t, d) => [...t].map((ch, i) => `<span style="--i:${i + d}">${ch === " " ? "&nbsp;" : ch}</span>`).join("");
+      fx.innerHTML = `<div class="tfx-veil"></div><div class="tfx-hearts">${hearts}</div>
+        <div class="tfx-stage"><div class="tfx-rings"><i></i><i></i><i></i></div><div class="tfx-orbit">${orbit}</div>${winged("big")}</div>
+        <p class="tfx-word"><small>${letters("✧ magical girl ✧", 0)}</small><b>${letters("transform!", 8)}</b></p>`;
       document.body.appendChild(fx);
-      setTimeout(() => { set(true); burst(innerWidth / 2, innerHeight / 2, 24, true, 220); }, 1750);
-      setTimeout(() => fx.classList.add("out"), 3000);
-      setTimeout(() => { fx.remove(); stamp("magic"); toast("✧ magical girl mode! press it again to change back"); }, 3600);
+      setTimeout(() => { const d = fx.querySelector(".wls-dome"); if (d) burstAt(d, 18, true, 140); }, 1300);
+      setTimeout(() => set(true), 2300);
+      setTimeout(() => fx.classList.add("out"), 3300);
+      setTimeout(() => { fx.remove(); stamp("magic"); toast("✧ magical girl mode! press it again to change back"); }, 3900);
     };
     btn.addEventListener("click", () => transform());
-    addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-magic]")) transform(); });
+    addEventListener("click", e => { const t = e.target.closest && e.target.closest("[data-magic]"); if (t) { burstAt(t.querySelector(".wls-dome") || t, 10, true, 50); transform(); } });
+    $$(".wls-btn").forEach(b => b.insertAdjacentHTML("afterbegin", winged("mini")));
   }
 }
 
