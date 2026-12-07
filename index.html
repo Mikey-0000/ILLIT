@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ILLIT Jelly Dream</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: hushed, glowing, slightly uncanny daydream
+   IDEA an overexposed VHS tape of a dream: ILLIT found in a liminal cloud room
+   PICTURE the real group photo, bloomed and hazed in a glossy jelly frame on a checkered dream floor
+   COLOUR milky lilac sky, baby pink and sky blue haze, plum ink, hot pink accent
+   TYPE Mochiy Pop One + M PLUS Rounded 1c, DotGothic16 for the tape overlay
+   LAYOUT hero photo full width with title in its corner; five tall photo cards; member page + transmissions; spellbook; music box */
+:root{color-scheme:light dark;--bg:light-dark(#f3ecff,#141130);--sky1:light-dark(#d7e8ff,#1f2257);--sky2:light-dark(#ffe0f2,#3d2660);--ink:light-dark(#35204d,#f5edff);--soft:light-dark(#7b6394,#c4b4e4);--card:light-dark(#ffffffb8,#231d48c0);--line:light-dark(#e6d6fa,#4a3e7a);--hot:light-dark(#f03595,#ff80c4);--f1:light-dark(#ffffff,#2e2866);--f2:light-dark(#f6d2ec,#4b3380);--co:.9}
+@media(prefers-color-scheme:dark){:root{--co:.12}}
+:root[data-theme=light]{--co:.9}:root[data-theme=dark]{--co:.12}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;cursor:none;background:linear-gradient(180deg,var(--sky1),var(--sky2) 55%,var(--bg)) fixed,var(--bg)}
+a,button,label,input{cursor:none}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Mochiy Pop One","M PLUS Rounded 1c",sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.floor{position:fixed;left:-50%;right:-50%;bottom:-10vh;height:45vh;z-index:-1;background:repeating-conic-gradient(var(--f1) 0 25%,var(--f2) 0 50%) 0 0/90px 90px;transform:perspective(500px) rotateX(62deg);transform-origin:bottom;opacity:.75;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+.clouds{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60px 26px at 12% 18%,#fff 98%,transparent),radial-gradient(44px 30px at 15% 15%,#fff 98%,transparent),radial-gradient(70px 26px at 82% 12%,#fff 98%,transparent),radial-gradient(42px 30px at 79% 9%,#fff 98%,transparent),radial-gradient(90px 30px at 60% 32%,#ffffffa0 98%,transparent);opacity:var(--co)}
+.grain{position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .6s steps(3) infinite}
+@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-2%)}}
+nav.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-bottom:14px}
+.logo{font:400 22px "Mochiy Pop One";color:var(--ink);text-decoration:none}
+.logo span{color:var(--hot)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.jbtn{font:700 15px "M PLUS Rounded 1c",sans-serif;color:#35204d;border:0;border-radius:999px;padding:10px 18px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center;background:radial-gradient(120% 90% at 30% 15%,#fffa 0 18%,transparent 42%),linear-gradient(#ffd8ee,#ffa8d6);box-shadow:inset 0 -6px 10px #c2407f40,inset 0 4px 6px #fff9,0 5px 0 #e889bb;transition:transform .15s}
+.jbtn.blue{background:radial-gradient(120% 90% at 30% 15%,#fffa 0 18%,transparent 42%),linear-gradient(#dcebff,#aecbff);box-shadow:inset 0 -6px 10px #4062c240,inset 0 4px 6px #fff9,0 5px 0 #8aa6e8}
+.jbtn:hover{transform:translateY(-2px)}
+.jbtn:active{animation:squish .45s}
+.jbtn:focus-visible,.mc:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@keyframes squish{25%{transform:scale(1.12,.86)}50%{transform:scale(.94,1.08)}75%{transform:scale(1.03,.97)}}
+.tape{position:relative;border-radius:34px;overflow:hidden;padding:10px;background:linear-gradient(135deg,#ffffffd0,#ffd6eea0 40%,#cfe1ffa0);box-shadow:inset 0 3px 10px #fff,inset 0 -10px 24px #a77bd340,0 30px 60px -30px #6a3d9a70}
+.tape .ph{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/8;background:#fff}
+.dream{width:100%;height:100%;object-fit:cover;filter:brightness(1.08) contrast(.88) saturate(.8) blur(.3px)}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 60% at 50% 40%,transparent 40%,#ffe4f4b0 100%),linear-gradient(180deg,#cfe3ff50,transparent 40%,#ffc6e650);mix-blend-mode:screen}
+.ph::after{content:"";position:absolute;inset:0;z-index:2;background:repeating-linear-gradient(0deg,#ffffff14 0 2px,transparent 2px 4px)}
+.hero .dream{object-position:50% 80%}
+.osd{position:absolute;z-index:3;font:400 clamp(13px,1.7vw,20px) "DotGothic16",monospace;color:#fff;text-shadow:0 0 6px #ff7cc0,1px 0 #7fb2ff}
+.osd.tl{left:22px;top:18px}.osd.tr{right:22px;top:18px}.osd.bl{left:22px;bottom:18px}
+.blink{animation:bl 1.2s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.title{position:absolute;z-index:3;right:clamp(16px,3vw,40px);bottom:clamp(14px,3vw,36px);text-align:right;color:#fff}
+.title h1{font-size:clamp(52px,11vw,132px);text-shadow:0 0 24px #ff9ad2,0 0 2px #ff5fae,3px 0 #8fb8ff}
+.title p{margin:0;font-weight:800;font-size:clamp(14px,1.8vw,18px);text-shadow:0 1px 8px #8a4d9a}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:center;margin:18px 4px 0}
+.intro p{margin:0;max-width:62ch}
+.intro .whisper{font:400 15px "DotGothic16",monospace;color:var(--soft)}
+.members{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.6vw,18px)}
+.mc{all:unset;display:block;position:relative;border-radius:26px;padding:7px;background:linear-gradient(160deg,#ffffffd8,var(--mc) 70%);box-shadow:inset 0 3px 8px #fff,inset 0 -10px 18px #0000001a,0 16px 30px -18px #5a2d8a80;transition:transform .25s}
+.mc:hover{transform:translateY(-6px) rotate(-1deg)}
+.mc.sel{box-shadow:0 0 0 3px var(--hot),inset 0 3px 8px #fff,0 16px 30px -18px #5a2d8a80}
+.mc .ph{aspect-ratio:3/4;border-radius:20px}
+.mc .dream{object-position:50% 25%;filter:brightness(1.22) contrast(.82) saturate(.75) blur(.3px)}
+.mc b{position:absolute;z-index:3;left:14px;bottom:12px;font:400 clamp(14px,1.8vw,20px) "Mochiy Pop One";color:#fff;text-shadow:0 0 10px var(--mc),0 1px 3px #5a2d8a}
+.mc:active{animation:squish .5s}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:22px;backdrop-filter:blur(12px)}
+.panel h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.profile{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:22px;align-items:start}
+.profile .tape{padding:6px;border-radius:26px}
+.profile .ph{aspect-ratio:3/4;border-radius:20px}
+.profile .dream{object-position:50% 25%;filter:brightness(1.18) contrast(.85) saturate(.8)}
+.profile h3{font-size:clamp(34px,4.5vw,50px)}
+.profile h3 small{font-size:.45em;color:var(--soft)}
+.spell{margin:6px 0 12px;font-weight:800;color:var(--hot)}
+dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0 0 14px}
+dt{color:var(--soft)}dd{margin:0;font-weight:700}
+.bub{display:inline-block;background:radial-gradient(100% 80% at 25% 15%,#fffc 0 18%,transparent 45%),var(--mc);color:#35204d;padding:9px 14px;border-radius:20px 20px 20px 6px;font-weight:700;box-shadow:inset 0 -5px 10px #0001}
+.pager{display:flex;gap:8px;margin-top:16px}
+.feed{height:330px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px}
+.msg{display:flex;gap:10px;align-items:flex-start;animation:pop .4s}
+.av{width:42px;height:42px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 22%;border:2px solid #fff;box-shadow:0 0 12px var(--mc);filter:brightness(1.15) saturate(.85)}
+.msg small{display:block;color:var(--soft);font-size:13px}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.92)}}
+.typing{height:22px;padding-left:52px;display:flex;gap:5px;align-items:center;visibility:hidden}
+.typing.on{visibility:visible}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--soft);animation:bob 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.book{border-radius:24px;padding:16px 18px;color:#35204d;background:radial-gradient(100% 70% at 25% 10%,#fffc 0 16%,transparent 42%),var(--bc);box-shadow:inset 0 -10px 18px #0001,inset 0 6px 12px #fff9}
+.book small{font-weight:800;opacity:.75}
+.book h3{font-size:21px;margin:2px 0 6px}
+.book ul{margin:0;padding-left:18px;font-size:15px}
+.book li b{color:#b0136a}
+.second .ph{aspect-ratio:auto;height:100%;min-height:220px}
+.second .dream{object-position:50% 40%}
+.second{height:100%}
+.box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center}
+.box p{margin:0;color:var(--soft)}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px}
+.ctrls input{position:absolute;opacity:0;width:1px;height:1px}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:24px 16px 40px;max-width:900px;margin:0 auto}
+footer a{color:inherit}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,24px);opacity:0;z-index:50;pointer-events:none;max-width:calc(100% - 32px);font-weight:800;padding:11px 20px;border-radius:999px;color:#35204d;background:radial-gradient(100% 90% at 30% 20%,#fffb 0 18%,transparent 40%),linear-gradient(#ffe3f3,#ffb4dc);box-shadow:inset 0 -5px 10px #c2407f30,0 10px 24px #35204d25;transition:.3s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#wand{position:fixed;left:0;top:0;z-index:60;pointer-events:none;width:30px;height:30px;transform:translate(-4px,-4px)}
+.spark{position:fixed;z-index:59;pointer-events:none;width:9px;height:9px;border-radius:50%;box-shadow:0 0 8px #fff;animation:fade .8s forwards}
+@keyframes fade{to{opacity:0;transform:translateY(14px) scale(.2)}}
+@media(hover:none){body,a,button,label,input{cursor:auto}#wand{display:none}}
+@media(max-width:860px){.grid,.split{grid-template-columns:minmax(0,1fr)}.members{grid-template-columns:repeat(5,minmax(120px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.mc{scroll-snap-align:start}}
+@media(max-width:600px){.tape .ph{aspect-ratio:4/5}.hero .dream{object-position:50% 70%}.osd.tr{display:none}.intro,.box{grid-template-columns:minmax(0,1fr)}.profile{grid-template-columns:minmax(0,1fr)}.profile .tape{max-width:220px}.books{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="clouds" aria-hidden="true"></div>
+<div class="floor" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<svg id="wand" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 8 L26 26" stroke="#c9a0ee" stroke-width="3" stroke-linecap="round"/><path d="M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ff8ccb" stroke="#fff"/></svg>
+
+<header class="band" style="padding-bottom:0">
+  <nav class="top wrap" aria-label="Sections">
+    <a class="logo" href="#">ILLIT <span>✧</span> jelly dream</a>
+    <div class="links">
+      <a class="jbtn" href="#members">Members</a>
+      <a class="jbtn blue" href="#spellbook">Spellbook</a>
+      <a class="jbtn blue" href="#musicbox">Music box</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="band" style="padding-top:6px">
+    <div class="wrap">
+      <div class="tape hero">
+        <div class="ph">
+          <img class="dream" src="images/group.jpg" alt="ILLIT in white dresses">
+          <div class="osd tl"><span class="blink">●</span> PLAY ▶</div>
+          <div class="osd tr">SP 03.25.2024</div>
+          <div class="osd bl" id="clock">AM 00:00</div>
+          <div class="title"><h1>ILLIT</h1><p>a GLLIT dream archive</p></div>
+        </div>
+      </div>
+      <div class="intro">
+        <p>Five magical girls who wandered into the same dream: <b>Yunah, Minju, Moka, Wonhee and Iroha</b>. Pick one below to open her page.</p>
+        <div class="whisper">are you still dreaming?</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="members" style="padding-top:0">
+    <div class="wrap">
+      <div class="members" id="mlist"></div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap grid">
+      <article class="panel" id="profile" aria-live="polite"></article>
+      <section class="panel">
+        <h2>Dream transmissions</h2>
+        <div class="feed" id="feed"></div>
+        <div class="typing" id="typing"><i></i><i></i><i></i></div>
+        <p class="note">Fan-written daydream messages, not real quotes.</p>
+      </section>
+    </div>
+  </section>
+
+  <section class="band" id="spellbook" style="padding-top:0">
+    <div class="wrap split">
+      <div class="panel">
+        <h2>Spellbook</h2>
+        <div class="books" id="books"></div>
+      </div>
+      <div class="tape second"><div class="ph"><img class="dream" src="images/group2.jpg" alt="ILLIT waving in winter coats"><div class="osd bl">REC ● memory_02</div></div></div>
+    </div>
+  </section>
+
+  <section class="band" id="musicbox" style="padding-top:0">
+    <div class="wrap panel box">
+      <div>
+        <h2>Music box</h2>
+        <p id="mstat">Wind it up for a little original lullaby, or play an MP3 of your own.</p>
+      </div>
+      <div class="ctrls">
+        <button class="jbtn" id="wind" type="button">Wind it up</button>
+        <label class="jbtn blue" for="own">Play my own song<input id="own" type="file" accept="audio/*"></label>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Unofficial fan page for ILLIT, made by a GLLIT. Catchphrases, colours and flavours are fan picks.<br>
+Photos via Wikimedia Commons, licensed CC BY: member photos and winter group photo by K-POPIT 케이팝잇 (CC BY 3.0); white dress group photo by TV10 (CC BY 4.0). Colour and haze effects added.</footer>
+<div id="toast" role="status"></div>
+<audio id="aud" loop></audio>
+
+<script>
+{
+const M=[
+ {id:"yunah",n:"Yunah",k:"윤아",c:"#ffb3d6",flav:"Strawberry milk",spell:"Sparkle Strawberry, make it real!",born:"15 January 2004",from:"Korea",q:"Today the clouds taste like strawberry milk."},
+ {id:"minju",n:"Minju",k:"민주",c:"#d2b6ff",flav:"Grape soda",spell:"Lavender Lullaby, shine on!",born:"11 May 2004",from:"Korea",q:"I left a door open in my dream for you."},
+ {id:"moka",n:"Moka",k:"모카",c:"#ffcfae",flav:"Peach jelly",spell:"Peach Petal, bloom!",born:"8 October 2004",from:"Japan",q:"おはよう GLLIT, did you sleep well?"},
+ {id:"wonhee",n:"Wonhee",k:"원희",c:"#acdcff",flav:"Blue lemonade",spell:"Soda Splash, sparkle up!",born:"26 June 2007",from:"Korea",q:"I found a cloud shaped like a cat."},
+ {id:"iroha",n:"Iroha",k:"이로하",c:"#b4f0d0",flav:"Melon cream",spell:"Melon Moon, dance with me!",born:"4 February 2008",from:"Japan",q:"Let's stay in this dream a little longer."}
+];
+const LINES=[["yunah","good morning GLLIT ✧"],["iroha","is anyone else floating right now"],["moka","jelly break 🍑"],["wonhee","the floor is checkered again..."],["minju","that means we're dreaming hehe"],["yunah","magic wand charged 100%"],["iroha","practice room → cloud room"],["moka","GLLIT, eat your snacks!"],["wonhee","who took my blue jelly"],["minju","it was a gift from the moon"]];
+const B=[
+ {t:"SUPER REAL ME",d:"Debut mini album · March 2024",c:"#ffd8ee",s:[["Magnetic",1],["Lucky Girl Syndrome"],["My World"],["Midnight Fiction"]]},
+ {t:"I'LL LIKE YOU",d:"Mini album · October 2024",c:"#e2d2ff",s:[["Cherish (My Love)",1],["Tick-Tack"]]},
+ {t:"bomb",d:"Mini album · June 2025",c:"#d4eaff",s:[["Do the Dance",1]]},
+ {t:"Almond Chocolate",d:"Japanese single · 2025",c:"#ffe4cc",s:[["Almond Chocolate",1]]}
+];
+const $=s=>document.querySelector(s);
+const byId=id=>M.find(m=>m.id===id);
+const img=m=>`images/${m.id}.jpg`;
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),2400)};
+
+$("#mlist").innerHTML=M.map(m=>`<button class="mc" data-id="${m.id}" style="--mc:${m.c}" aria-label="Open ${m.n}'s page"><div class="ph"><img class="dream" src="${img(m)}" alt="${m.n}" loading="lazy"></div><b>${m.n}</b></button>`).join("");
+
+function show(id,quiet){
+  const i=Math.max(0,M.findIndex(m=>m.id===id)),m=M[i];
+  document.querySelectorAll(".mc").forEach(b=>b.classList.toggle("sel",b.dataset.id===m.id));
+  const p=$("#profile");p.style.setProperty("--mc",m.c);
+  p.innerHTML=`<div class="profile"><div class="tape"><div class="ph"><img class="dream" src="${img(m)}" alt="${m.n}"><div class="osd bl">${m.n.toUpperCase()}.vhs</div></div></div>
+  <div><h3>${m.n} <small>${m.k}</small></h3><div class="spell">“${m.spell}”</div>
+  <dl><dt>Born</dt><dd>${m.born}</dd><dt>From</dt><dd>${m.from}</dd><dt>Dream flavour</dt><dd>${m.flav}</dd></dl>
+  <span class="bub">${m.q}</span>
+  <div class="pager"><button class="jbtn blue" data-go="${M[(i+4)%5].id}" type="button">← ${M[(i+4)%5].n}</button><button class="jbtn" data-go="${M[(i+1)%5].id}" type="button">${M[(i+1)%5].n} →</button></div></div></div>`;
+  p.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>show(b.dataset.go)));
+  if(!quiet){history.replaceState(null,"","#"+m.id);toast(`✧ ${m.n} transformed! ${m.flav} power ✧`)}
+}
+document.querySelectorAll(".mc").forEach(b=>b.addEventListener("click",()=>{show(b.dataset.id);$("#profile").scrollIntoView({behavior:"smooth",block:"nearest"})}));
+addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(byId(id))show(id,true)});
+show(byId(location.hash.slice(1))?location.hash.slice(1):"yunah",true);
+
+const feed=$("#feed"),typing=$("#typing");let li=0,mins=3*60+33;
+function add(){const [id,t]=LINES[li%LINES.length],m=byId(id);li++;mins++;
+  const d=document.createElement("div");d.className="msg";d.style.setProperty("--mc",m.c);
+  d.innerHTML=`<img class="av" src="${img(m)}" alt=""><div><small>${m.n} · ${String(mins/60|0).padStart(2,"0")}:${String(mins%60).padStart(2,"0")} AM</small><span class="bub"></span></div>`;
+  d.querySelector(".bub").textContent=t;feed.appendChild(d);feed.scrollTop=feed.scrollHeight;
+  while(feed.children.length>14)feed.firstChild.remove();
+}
+for(let i=0;i<4;i++)add();
+setInterval(()=>{typing.classList.add("on");setTimeout(()=>{typing.classList.remove("on");add()},1300)},3600);
+
+$("#books").innerHTML=B.map(b=>`<article class="book" style="--bc:${b.c}"><small>${b.d}</small><h3>${b.t}</h3><ul>${b.s.map(([n,t])=>`<li>${t?`<b>${n}</b> (title)`:n}</li>`).join("")}</ul></article>`).join("");
+
+const tick=()=>{const d=new Date();$("#clock").textContent=`${d.getHours()<12?"AM":"PM"} ${String(d.getHours()%12||12).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}:${String(d.getSeconds()).padStart(2,"0")}`};
+tick();setInterval(tick,1000);
+
+const wand=$("#wand");let last=0;
+addEventListener("pointermove",e=>{wand.style.left=e.clientX+"px";wand.style.top=e.clientY+"px";
+  const now=performance.now();if(e.pointerType!=="mouse"||now-last<45)return;last=now;
+  const sp=document.createElement("div");sp.className="spark";sp.style.left=e.clientX-4+"px";sp.style.top=e.clientY-4+"px";sp.style.background=M[(now/300|0)%5].c;document.body.appendChild(sp);setTimeout(()=>sp.remove(),800)});
+
+let ctx,playing=false,timer;const aud=$("#aud");
+const tune=[72,76,79,84,83,79,76,79,74,77,81,86,84,81,77,74,72,76,79,83,81,79,76,72];
+function note(m,t){const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.3)}
+function loop(){const t0=ctx.currentTime+.05;tune.forEach((m,i)=>note(m,t0+i*.32));timer=setTimeout(loop,tune.length*320)}
+$("#wind").addEventListener("click",async()=>{
+  try{aud.pause();if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+    if(playing){clearTimeout(timer);playing=false;$("#wind").textContent="Wind it up";$("#mstat").textContent="The music box is resting.";return}
+    playing=true;loop();$("#wind").textContent="Stop";$("#mstat").textContent="Now playing: an original dream lullaby.";toast("♪ the music box is singing")}
+  catch(e){$("#mstat").textContent="Your browser blocked sound here. Try again after a tap."}
+});
+$("#own").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;clearTimeout(timer);playing=false;$("#wind").textContent="Wind it up";
+  aud.src=URL.createObjectURL(f);try{await aud.play();$("#mstat").textContent="Now playing: "+f.name;toast("♪ "+f.name)}catch(err){$("#mstat").textContent="Couldn't play that file."}});
+}
+</script>
+</body>
+</html>
