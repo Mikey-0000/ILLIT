@@ -106,8 +106,8 @@ const PHOTOS = [
 const SVG = {
   feather: `<svg viewBox="0 0 30 80"><path d="M15 2C4 18 3 48 14 72c12-24 12-52 1-70z" fill="#fff"/><path d="M15 6v70" stroke="#cdd8d5" stroke-width="1.4"/><path d="M15 26l-7-5M15 38l-8-5M15 50l-7-5M15 26l7-5M15 38l8-5M15 50l7-5" stroke="#e6ecea" stroke-width="1"/></svg>`,
   wing: `<svg viewBox="0 0 124 100"><path d="M120 18C92-2 40-2 4 22c14 1 24 4 30 9C18 35 8 44 2 56c16-3 28-1 36 3C24 65 16 74 13 86c22-9 46-13 68-10 22-2 40-20 39-58z" fill="#f1f5f4" stroke="#d6e0dd" stroke-width="1.5" stroke-linejoin="round"/><path d="M120 18C96 4 56 4 24 20c12 2 20 5 26 9-12 4-20 10-26 18 14-2 24 0 32 4-10 6-16 13-19 22 18-6 36-8 52-6 18-4 30-20 31-49z" fill="#fff"/><path d="M116 24C96 14 70 14 46 22M114 34C92 28 70 30 52 38M110 46C92 44 72 48 58 56M104 58C90 58 76 62 64 68" stroke="#e3eae8" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>`,
-  moon: `<svg viewBox="0 0 60 60"><path d="M40 8A24 24 0 1 0 52 44 19 19 0 1 1 40 8z" fill="#f2d36b" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/><path d="M47 22l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#f4a3bf"/></svg>`,
-  star: `<svg viewBox="0 0 60 60"><path d="M30 3l6 17 18-3-13 12 11 15-17-5-5 18-5-18-17 5 11-15L6 17l18 3z" fill="#c8aaf2" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/><circle cx="26" cy="24" r="3" fill="#ffffffaa"/></svg>`,
+  moon: `<svg viewBox="0 0 60 60"><path d="M40 8A24 24 0 1 0 52 44 19 19 0 1 1 40 8z" fill="url(#gMoon)" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/><path d="M40 8A24 24 0 1 0 52 44 19 19 0 1 1 40 8z" fill="url(#gShade)"/><path d="M17 17c-5 6-7 14-4 22" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".85"/><g class="face"><path d="M14 33q2.4 2.4 4.8 0M24 37q2.4 2.4 4.8 0" stroke="#7b5a3c" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M19.5 40.5q1.6 1.6 3.2 0" stroke="#7b5a3c" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="13" cy="38" rx="2.6" ry="1.6" fill="#f6a6bd" opacity=".85"/><ellipse cx="30" cy="42" rx="2.6" ry="1.6" fill="#f6a6bd" opacity=".85"/></g><path class="tw" d="M48 17l1.8 3.6 3.6 1.8-3.6 1.8-1.8 3.6-1.8-3.6-3.6-1.8 3.6-1.8z" fill="#fff"/></svg>`,
+  star: `<svg viewBox="0 0 60 60"><path d="M30 6l5.5 14.5 15.5-2.5-11 11.5 9 13-15-4.5-4 15.5-4-15.5-15 4.5 9-13L9 18l15.5 2.5z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M30 6l5.5 14.5 15.5-2.5-11 11.5 9 13-15-4.5-4 15.5-4-15.5-15 4.5 9-13L9 18l15.5 2.5z" fill="url(#gStar)" stroke="url(#gStar)" stroke-width="4" stroke-linejoin="round"/><path d="M30 6l5.5 14.5 15.5-2.5-11 11.5 9 13-15-4.5-4 15.5-4-15.5-15 4.5 9-13L9 18l15.5 2.5z" fill="url(#gShade)"/><ellipse cx="23" cy="21" rx="4.5" ry="2.6" fill="#fff" opacity=".9" transform="rotate(-35 23 21)"/><g class="face"><circle cx="25.5" cy="31" r="1.9" fill="#5b4a78"/><circle cx="34.5" cy="31" r="1.9" fill="#5b4a78"/><circle cx="26.1" cy="30.3" r=".6" fill="#fff"/><circle cx="35.1" cy="30.3" r=".6" fill="#fff"/><path d="M28.4 34.2q1.6 1.6 3.2 0" stroke="#5b4a78" stroke-width="1.5" fill="none" stroke-linecap="round"/><ellipse cx="22.5" cy="34.5" rx="2.4" ry="1.4" fill="#f6a6bd" opacity=".9"/><ellipse cx="37.5" cy="34.5" rx="2.4" ry="1.4" fill="#f6a6bd" opacity=".9"/></g></svg>`,
   unicorn: `<svg viewBox="0 0 80 60" fill="none" stroke="#9b97ad" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 32c6-6 26-6 34 0 3 4 2 8-2 9H22c-5-1-7-5-4-9z" fill="#fff"/><path d="M50 30c2-8 8-12 14-10 3 1 3 5 0 6l-6 1" fill="#fff"/><path d="M62 20l6-12-1 13" stroke="#e7b9c6"/><path d="M26 41v10M34 41v10M44 41v10M50 40v10M18 33c-6 0-10 4-10 8"/><path d="M30 30c4-8 12-9 16-4" stroke="#c8aaf2"/><circle cx="61" cy="23" r=".9" fill="#9b97ad"/></svg>`,
   bow: `<svg viewBox="0 0 120 90"><path d="M60 42C40 10 6 12 10 34c3 18 30 18 50 8z" fill="#f7cdd8" stroke="#eaa6b9" stroke-width="2"/><path d="M60 42C80 10 114 12 110 34c-3 18-30 18-50 8z" fill="#f7cdd8" stroke="#eaa6b9" stroke-width="2"/><path d="M28 26c10 0 20 6 28 14M92 26c-10 0-20 6-28 14" stroke="#fde6ec" stroke-width="3" fill="none"/><path d="M56 46L38 86l12-4 8 6zM64 46l18 40-12-4-8 6z" fill="#f3c0cc" stroke="#eaa6b9" stroke-width="2"/><rect x="50" y="34" width="20" height="18" rx="8" fill="#f9d6de" stroke="#eaa6b9" stroke-width="2"/></svg>`,
   halo: `<svg viewBox="0 0 40 40" width="34" height="34"><ellipse cx="20" cy="12" rx="13" ry="5" fill="none" stroke="#f2d36b" stroke-width="3"/><path d="M20 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#c8aaf2"/></svg>`,
@@ -122,8 +122,19 @@ SVG.wing = (() => {
   const pri = Array.from({ length: 6 }, (_, i) => { const x = 102 - i * 12, y = 40 + i * 2.2, ry = 18 + i * 2.6; return `<ellipse cx="${x}" cy="${(y + ry * .55).toFixed(1)}" rx="8.5" ry="${ry.toFixed(1)}" transform="rotate(${15 + i * 6} ${x} ${y.toFixed(1)})"/>`; }).join("");
   const sec = Array.from({ length: 5 }, (_, i) => { const x = 106 - i * 13, y = 32 + i * 1.5, ry = 12 + i * 2; return `<ellipse cx="${x}" cy="${(y + ry * .5).toFixed(1)}" rx="9.5" ry="${ry}" transform="rotate(${10 + i * 6} ${x} ${y})"/>`; }).join("");
   const cov = k => Array.from({ length: 7 }, (_, i) => `<circle cx="${114 - i * 12}" cy="${(24 + i * 1.6).toFixed(1)}" r="${(11.5 - i * .7 - k).toFixed(1)}"/>`).join("");
-  return `<svg viewBox="0 0 126 112"><g fill="#fff" stroke="#e2e0f1" stroke-width="1.6">${pri}</g><g fill="#fdfcff" stroke="#e7e3f3" stroke-width="1.5">${sec}</g><g fill="#fff" stroke="#e9e4f3" stroke-width="1.6">${cov(0)}</g><g fill="#fff">${cov(1.6)}</g><g fill="#fbe1e8" opacity=".9"><circle cx="92" cy="26" r="3.2"/><circle cx="70" cy="30" r="2.4"/></g><path d="M108 18c-3-4-9-1-6 4l6 5 6-5c3-5-3-8-6-4z" fill="#f4a3bf"/></svg>`;
+  return `<svg viewBox="0 0 126 112"><g fill="url(#gFeather)" stroke="#ddd5f2" stroke-width="1.6">${pri}</g><g fill="url(#gFeather)" stroke="#e4ddf4" stroke-width="1.5">${sec}</g><g fill="url(#gCovert)" stroke="#e6def4" stroke-width="1.6">${cov(0)}</g><g fill="url(#gCovert)">${cov(1.6)}</g><g class="glint" fill="#fff"><path d="M58 64l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z"/><path d="M84 78l1.2 2.4 2.4 1.2-2.4 1.2-1.2 2.4-1.2-2.4-2.4-1.2 2.4-1.2z"/></g><g fill="#fbe1e8" opacity=".9"><circle cx="92" cy="26" r="3.2"/><circle cx="70" cy="30" r="2.4"/></g><path d="M108 18c-3-4-9-1-6 4l6 5 6-5c3-5-3-8-6-4z" fill="#f4a3bf"/></svg>`;
 })();
+/* a glossy jelly heart: colour comes from CSS `color` */
+SVG.gheart = `<svg viewBox="-2 -2 44 42"><path d="M20 34C8 26 1 19 1 11 1 5 5.5 1 11 1c4 0 7 2 9 5.5C22 3 25 1 29 1c5.5 0 10 4 10 10 0 8-7 15-19 23z" fill="currentColor"/><path d="M20 34C8 26 1 19 1 11 1 5 5.5 1 11 1c4 0 7 2 9 5.5C22 3 25 1 29 1c5.5 0 10 4 10 10 0 8-7 15-19 23z" fill="url(#gShade)"/><path d="M20 34C8 26 1 19 1 11 1 5 5.5 1 11 1c4 0 7 2 9 5.5C22 3 25 1 29 1c5.5 0 10 4 10 10 0 8-7 15-19 23z" fill="url(#gGloss)"/><ellipse cx="11" cy="9.5" rx="5.2" ry="3" fill="#fff" opacity=".9" transform="rotate(-32 11 9.5)"/><circle cx="29.5" cy="7.5" r="1.7" fill="#fff" opacity=".75"/><path d="M20 34C8 26 1 19 1 11 1 5 5.5 1 11 1c4 0 7 2 9 5.5C22 3 25 1 29 1c5.5 0 10 4 10 10 0 8-7 15-19 23z" fill="none" stroke="#fff" stroke-width="2.2" opacity=".95"/></svg>`;
+/* shared gradients for the glossy stickers */
+const DEFS = `<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="gShade" cx=".38" cy=".32" r=".85"><stop offset=".55" stop-color="#5a3a80" stop-opacity="0"/><stop offset="1" stop-color="#5a3a80" stop-opacity=".32"/></radialGradient>
+<linearGradient id="gMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cc"/><stop offset=".5" stop-color="#f7d870"/><stop offset="1" stop-color="#eeb34e"/></linearGradient>
+<linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6eeff"/><stop offset=".45" stop-color="#d2b0fa"/><stop offset="1" stop-color="#a57fe8"/></linearGradient>
+<linearGradient id="gFeather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f6f2ff"/><stop offset="1" stop-color="#e9e0ff"/></linearGradient>
+<radialGradient id="gCovert" cx=".4" cy=".35" r=".7"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#f1ebfb"/></radialGradient>
+</defs></svg>`;
 SVG.seal = `<svg viewBox="0 0 80 74"><path d="M40 70C14 52 2 38 2 22 2 10 11 2 22 2c8 0 14 4 18 11C44 6 50 2 58 2c11 0 20 8 20 20 0 16-12 30-38 48z" fill="#f4a3bf" stroke="#fff" stroke-width="4"/><path d="M40 58C22 45 14 35 14 24c0-6 4-11 10-11 6 0 11 4 16 12 5-8 10-12 16-12 6 0 10 5 10 11 0 11-8 21-26 34z" fill="#f7b8cb"/><path d="M20 18c3-4 8-5 12-3" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="40" y="42" text-anchor="middle" font-family="DotGothic16, monospace" font-size="13" fill="#fff">ILLIT</text></svg>`;
 const draw = root => root.querySelectorAll("[data-svg]").forEach(el => { el.innerHTML = SVG[el.dataset.svg] || ""; });
 
@@ -141,6 +152,7 @@ const store = {
 const toast = t => { const e = $("#toast"); if (!e) return; e.textContent = t; e.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("show"), 2600); };
 const page = document.body.dataset.page;
 
+document.body.insertAdjacentHTML("afterbegin", DEFS);
 draw(document);
 
 /* ================= squish engine: every soft thing wobbles like jelly ================= */
@@ -177,7 +189,7 @@ addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e
   const clouds = [[8, 1.2, 70], [22, .8, 95], [38, 1.5, 120], [55, .9, 80], [72, 1.3, 110], [86, .7, 90]].map(([y, s, d], i) => `<span class="cloud" style="top:${y}%;--s:${s};animation-duration:${d}s;animation-delay:-${(r() * d).toFixed(0)}s"></span>`).join("");
   const twinkles = Array.from({ length: 16 }, () => `<span class="twinkle" style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:-${(r() * 4).toFixed(1)}s;--c:${["#fff", "#f7cdd8", "#c8aaf2", "#f2d36b"][Math.floor(r() * 4)]}"></span>`).join("");
   const flyby = reduced ? "" : `<span class="flyby">${SVG.unicorn}<span class="cloud mini"></span></span>`;
-  const hearts = Array.from({ length: reduced ? 0 : 5 }, () => `<span class="feather fheart" style="left:${(r() * 96).toFixed(1)}%;animation-duration:${(18 + r() * 12).toFixed(1)}s;animation-delay:-${(r() * 30).toFixed(1)}s">♡</span>`).join("");
+  const hearts = Array.from({ length: reduced ? 0 : 5 }, () => `<span class="feather fheart" style="left:${(r() * 96).toFixed(1)}%;animation-duration:${(18 + r() * 12).toFixed(1)}s;animation-delay:-${(r() * 30).toFixed(1)}s;color:${["#f4a3bf", "#c8aaf2", "#9ec9f2"][Math.floor(r() * 3)]}">${SVG.gheart}</span>`).join("");
   sky.innerHTML = clouds + twinkles + feathers + hearts + flyby + (innerWidth > 980 ? drifts : "");
   document.body.insertAdjacentHTML("afterbegin", '<div class="floor" aria-hidden="true"></div>');
 }
@@ -236,26 +248,76 @@ if (!reduced) {
   setInterval(blow, 2600);
 }
 
-/* ================= angel cat cursor + a little star trail ================= */
+/* ================= the ILLIT lightstick is your cursor =================
+   The cursor is a cut-out of the official lightstick (product photo © BELIFT LAB).
+   A glow sits on its dome in the colour you pick in the lightstick section. */
+const LS = {
+  colors: [["pink", "#ff9ec7"], ["lilac", "#c39cff"], ["sky", "#8ccbff"], ["mint", "#8fe8c9"], ["butter", "#ffe07a"], ["aurora", ""]],
+  i: store.get("illitLight", 0) % 6,
+  hue: 0,
+  get aurora() { return this.colors[this.i][0] === "aurora"; },
+  color(off = 0) { return this.aurora ? `hsl(${(this.hue + off) % 360} 95% 76%)` : this.colors[this.i][1]; },
+  subs: new Set(),
+  set(i) { this.i = (i + 6) % 6; store.set("illitLight", this.i); this.paint(); this.subs.forEach(f => f()); },
+  paint() { document.documentElement.style.setProperty("--ls", this.color()); }
+};
+LS.paint();
 {
-  const cat = $("#cat");
-  if (cat && fine && !reduced) {
-    let mx = -100, my = -100, cx = -100, cy = -100, lastTrail = 0;
+  let rafA = 0;
+  const auroraTick = () => { LS.hue = (LS.hue + 1.2) % 360; LS.paint(); rafA = LS.aurora && !reduced ? requestAnimationFrame(auroraTick) : 0; };
+  LS.subs.add(() => { if (LS.aurora && !rafA) auroraTick(); });
+  if (LS.aurora) auroraTick();
+}
+{
+  const cat = $("#cat"); if (cat) cat.remove();
+  if (fine) {
+    document.documentElement.classList.add("ls-cursor");
+    const glow = document.createElement("div");
+    glow.className = "ls-glow"; glow.setAttribute("aria-hidden", "true");
+    document.body.appendChild(glow);
+    const HOT = "a,button,label,select,summary,.pol,.soap,.slot,.mochi,.album,.ls-big,.hero-sticker,.drift,.wing,.mag";
+    let lastTrail = 0;
     addEventListener("pointermove", e => {
-      mx = e.clientX; my = e.clientY;
+      if (e.pointerType !== "mouse") return;
+      const x = e.clientX + 10, y = e.clientY + 20; // the dome sits 10px right, 20px below the hotspot
+      glow.style.transform = `translate(${x}px,${y}px)`;
+      glow.classList.add("on");
+      glow.classList.toggle("hot", !!(e.target.closest && e.target.closest(HOT)));
       const now = performance.now();
-      if (now - lastTrail > 70) {
+      if (!reduced && now - lastTrail > 45) {
         lastTrail = now;
         const sp = document.createElement("span");
-        sp.className = "spark";
-        sp.style.cssText = `left:${mx - 4}px;top:${my - 4}px;width:8px;height:8px;--c:${COLORS[(now / 70 | 0) % 4]};--dx:${(Math.random() * 16 - 8).toFixed(0)}px;--dy:${(10 + Math.random() * 14).toFixed(0)}px`;
+        sp.className = "spark lspark";
+        sp.style.cssText = `left:${x - 4}px;top:${y - 4}px;--c:${LS.color(now / 8)};--dx:${(Math.random() * 18 - 9).toFixed(0)}px;--dy:${(14 + Math.random() * 18).toFixed(0)}px`;
         document.body.appendChild(sp);
         setTimeout(() => sp.remove(), 900);
       }
-    });
-    const loop = () => { cx += (mx + 20 - cx) * .14; cy += (my + 18 - cy) * .14; cat.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) rotate(${clamp((mx + 20 - cx) * .3, -12, 12).toFixed(1)}deg)`; requestAnimationFrame(loop); };
-    loop();
-  } else if (cat) cat.remove();
+    }, { passive: true });
+    addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; glow.classList.remove("flash"); void glow.offsetWidth; glow.classList.add("flash"); });
+    document.addEventListener("mouseleave", () => glow.classList.remove("on"));
+  }
+  /* the spotlight for concert mode follows any pointer */
+  addEventListener("pointermove", e => { const s = document.documentElement.style; s.setProperty("--px", e.clientX + "px"); s.setProperty("--py", e.clientY + "px"); }, { passive: true });
+}
+
+/* ================= stickers you can play with ================= */
+{
+  const PUFF = SVG.feather;
+  addEventListener("click", e => {
+    const t = e.target.closest && e.target.closest(".hero-sticker,.drift,.wing,.side-wing");
+    if (!t) return;
+    t.classList.remove("boing"); void t.offsetWidth; t.classList.add("boing");
+    setTimeout(() => t.classList.remove("boing"), 1300);
+    if (reduced) return;
+    const b = t.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
+    burst(cx, cy, 14, true, 70);
+    if (t.matches(".wing,.side-wing")) for (let i = 0; i < 6; i++) {
+      const f = document.createElement("span");
+      f.className = "puff"; f.innerHTML = PUFF;
+      f.style.cssText = `left:${cx}px;top:${cy}px;--dx:${(Math.random() * 160 - 80).toFixed(0)}px;--dy:${(60 + Math.random() * 120).toFixed(0)}px;--rot:${(Math.random() * 300 - 150).toFixed(0)}deg;animation-delay:${i * 60}ms`;
+      document.body.appendChild(f); setTimeout(() => f.remove(), 2200);
+    }
+  });
 }
 
 /* ================= photocards ================= */
@@ -458,7 +520,7 @@ if (page === "home") {
     if (hero && !reduced) {
       const box = document.createElement("div"); box.className = "magnets"; box.setAttribute("aria-hidden", "true");
       const HS = Array.from({ length: 14 }, (_, i) => ({ hx: 6 + (i * 37 % 88), hy: 8 + (i * 53 % 84), x: 0, y: 0, vx: 0, vy: 0, el: null, c: i % 3 === 0 ? "#9ec9f2" : i % 3 === 1 ? "#f4a3bf" : "#c8aaf2" }));
-      box.innerHTML = HS.map(h => `<span class="mag" style="left:${h.hx}%;top:${h.hy}%;--c:${h.c}"></span>`).join("");
+      box.innerHTML = HS.map(h => `<span class="mag" style="left:${h.hx}%;top:${h.hy}%;color:${h.c}">${SVG.gheart}</span>`).join("");
       hero.appendChild(box);
       HS.forEach((h, i) => { h.el = box.children[i]; });
       let px = -1e4, py = -1e4, strong = 0, run = false, on = true;
@@ -477,7 +539,8 @@ if (page === "home") {
           let fx = -26 * h.x, fy = -26 * h.y;
           if (d < reach && d > 8) { const f = (strong ? 2600 : 1500) * (1 - d / reach); fx += dx / d * f; fy += dy / d * f; }
           h.vx = (h.vx + fx * dt) * .9; h.vy = (h.vy + fy * dt) * .9; h.x += h.vx * dt; h.y += h.vy * dt;
-          h.el.style.transform = `translate(${h.x.toFixed(1)}px,${h.y.toFixed(1)}px) rotate(${(h.vx * .05).toFixed(1)}deg)`;
+          const sp = Math.min(1, Math.hypot(h.vx, h.vy) / 900);
+          h.el.style.transform = `translate(${h.x.toFixed(1)}px,${h.y.toFixed(1)}px) rotate(${clamp(h.vx * .05, -40, 40).toFixed(1)}deg) rotateY(${clamp(h.vx * .12, -60, 60).toFixed(0)}deg) rotateX(${clamp(-h.vy * .1, -50, 50).toFixed(0)}deg) scale(${(1 + sp * .35).toFixed(3)})`;
           if (Math.abs(h.vx) + Math.abs(h.vy) + Math.abs(h.x) + Math.abs(h.y) > .5) moving = true;
         });
         run = on && (moving || px > -1e3);
@@ -485,6 +548,81 @@ if (page === "home") {
       };
       function start() { if (!run && on) { run = true; requestAnimationFrame(step); } }
       addEventListener("pointerleave", () => { px = py = -1e4; });
+    }
+  }
+
+  /* lightstick stage: wave it, change its colour, light up the GLLIT ocean */
+  {
+    const stage = $("#lsStage"), big = $("#lsBig"), crowd = $("#lsCrowd"), sw = $("#lsSw"), pow = $("#lsPow"), words = $("#lsWords"), cbtn = $("#concertBtn");
+    if (stage) {
+      sw.innerHTML = LS.colors.map(([n, c], i) => `<button class="lsw" type="button" data-i="${i}" aria-pressed="false" aria-label="${n}" style="--c:${c || "conic-gradient(#ff9ec7,#ffe07a,#8fe8c9,#8ccbff,#c39cff,#ff9ec7)"}"></button>`).join("");
+      const markSw = () => sw.querySelectorAll(".lsw").forEach((b, i) => b.setAttribute("aria-pressed", String(i === LS.i)));
+      LS.subs.add(markSw); markSw();
+      sw.addEventListener("click", e => { const b = e.target.closest(".lsw"); if (!b) return; LS.set(+b.dataset.i); burstAt(big.querySelector(".ls-dome"), 12, true, 60); toast(`✧ ${LS.colors[LS.i][0]} light`); });
+
+      /* the crowd: little lightsticks in two rows */
+      const N = innerWidth < 640 ? 12 : 22;
+      const fans = Array.from({ length: N }, (_, i) => { const row = i % 2, x = ((i + .5) / N) * 100; return { x, row, el: null, j: 0 }; });
+      crowd.innerHTML = fans.map((f, i) => `<span class="fan-ls r${f.row}" style="left:${f.x.toFixed(1)}%;--k:${i}"><i></i><img src="images/lightstick/lightstick-sm.png" alt=""></span>`).join("");
+      fans.forEach((f, i) => { f.el = crowd.children[i]; });
+      const paintCrowd = () => fans.forEach((f, i) => f.el.style.setProperty("--c", LS.color(i * 22)));
+      LS.subs.add(paintCrowd); paintCrowd();
+
+      /* sky dots */
+      $(".ls-stars").innerHTML = Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37 % 100)}%;top:${(i * 23 % 70)}%;animation-delay:-${(i * .37 % 3).toFixed(2)}s"></i>`).join("");
+
+      let ang = 0, va = 0, tgt = 0, power = 0, dragging = false, moved = 0, last = 0, run = false, on = false, cheers = store.get("illitCheers", 0);
+      const hist = new Float32Array(90); let hi = 0;
+      const aim = e => { const r = stage.getBoundingClientRect(); tgt = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * .36), -1, 1) * 34; start(); };
+      stage.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || dragging) { moved += Math.abs(e.movementX || 0); aim(e); } });
+      stage.addEventListener("pointerleave", () => { if (!dragging) tgt = 0; });
+      stage.addEventListener("pointerdown", e => { dragging = true; moved = 0; aim(e); });
+      addEventListener("pointerup", () => { if (dragging) { dragging = false; tgt = 0; start(); } });
+      big.addEventListener("click", () => { if (moved > 30) return; LS.set(LS.i + 1); burstAt(big.querySelector(".ls-dome"), 14, true, 70); toast(`✧ ${LS.colors[LS.i][0]} light`); });
+      big.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); va += e.key === "ArrowLeft" ? -260 : 260; power = Math.min(1, power + .05); start(); } });
+
+      const shout = ["ILLIT!", "GLLIT ♡", "magnetic!", "I'll like you ♡", "super real me ✧", "yunah · minju · moka · wonhee · iroha"];
+      const fanchant = () => {
+        cheers++; store.set("illitCheers", cheers);
+        stage.classList.add("party"); setTimeout(() => stage.classList.remove("party"), 2600);
+        const r = stage.getBoundingClientRect();
+        if (!reduced) for (let k = 0; k < 6; k++) setTimeout(() => burst(r.left + r.width * (.15 + Math.random() * .7), r.top + r.height * (.1 + Math.random() * .4), 16, true, 90), k * 220);
+        shout.forEach((w, k) => setTimeout(() => {
+          const s = document.createElement("b"); s.textContent = w; s.style.cssText = `left:${10 + Math.random() * 60}%;top:${8 + (k % 3) * 18}%;--c:${LS.color(k * 50)}`;
+          words.appendChild(s); setTimeout(() => s.remove(), 2200);
+        }, k * 260));
+        toast(cheers === 1 ? "✧ fanchant! you lit up the GLLIT ocean" : `✧ fanchant no.${cheers}! the ocean glows ${LS.colors[LS.i][0]}`);
+      };
+
+      const step = now => {
+        const dt = last ? Math.min(.033, (now - last) / 1000) : .016; last = now;
+        va += (-90 * (ang - tgt) - 7 * va) * dt; ang += va * dt;
+        hist[hi = (hi + 1) % 90] = ang;
+        power = clamp(power + Math.abs(va) * dt * .0011 - dt * .06, 0, 1);
+        if (power >= 1) { power = 0; fanchant(); }
+        big.style.transform = `rotate(${ang.toFixed(2)}deg)`;
+        big.style.setProperty("--wave", Math.min(1, Math.abs(va) / 260).toFixed(2));
+        pow.style.width = (power * 100).toFixed(1) + "%";
+        fans.forEach((f, i) => {
+          const lag = Math.round(Math.abs(f.x - 50) / 50 * 40) + f.row * 6, a2 = hist[(hi - lag + 90) % 90];
+          f.el.style.transform = `translateX(-50%) rotate(${(a2 * .9).toFixed(1)}deg) translateY(${(-Math.abs(a2) * .25).toFixed(1)}px)`;
+        });
+        const moving = Math.abs(va) + Math.abs(ang - tgt) > .05 || power > .001;
+        run = on && moving && !reduced;
+        if (run) requestAnimationFrame(step); else last = 0;
+      };
+      function start() { if (!run && on && !reduced) { run = true; requestAnimationFrame(step); } }
+      new IntersectionObserver(([en]) => { on = en.isIntersecting; if (on) start(); }).observe(stage);
+
+      /* concert mode: the whole page goes dark and your lightstick is the spotlight */
+      const setConcert = v => {
+        document.body.classList.toggle("concert", v); cbtn.setAttribute("aria-pressed", String(v));
+        cbtn.textContent = v ? "☀ lights on" : "☾ concert mode";
+      };
+      /* the shade lives inside .page so the stage can shine above it */
+      if (!$(".concert-dark")) (stage.closest(".page") || document.body).insertAdjacentHTML("beforeend", '<div class="concert-dark" aria-hidden="true"></div>');
+      cbtn.addEventListener("click", () => { const v = !document.body.classList.contains("concert"); setConcert(v); toast(v ? "☾ lights down… wave your lightstick" : "☀ lights back on"); });
+      addEventListener("keydown", e => { if (e.key === "Escape" && document.body.classList.contains("concert")) setConcert(false); });
     }
   }
 
