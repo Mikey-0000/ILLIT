@@ -365,3 +365,48 @@ footer p { margin: 0 0 6px; }
 .linkish:focus-visible { outline: 3px solid var(--pink2); outline-offset: 2px; }
 [hidden] { display: none !important; }
 @container (max-width: 140px) { .pc .front .date, .pc .rar { display: none; } .pc .front .tag { font-size: 12px; } }
+
+/* ---------- dreamcore sky (v3): blue haze, drifting clouds, twinkles, checker floor ---------- */
+body { background: linear-gradient(180deg, #cfe2f6 0%, #e4ecfa 30%, #f3e8f6 62%, #fdf0f3 100%) fixed; }
+.haze { background: radial-gradient(45% 30% at 50% 6%, #ffffffd0, transparent 70%), radial-gradient(40% 50% at 0% 40%, #ffffff70, transparent 70%), radial-gradient(40% 50% at 100% 70%, #fde9f170, transparent 70%); }
+.cloud { position: absolute; left: 0; width: calc(240px * var(--s, 1)); height: calc(64px * var(--s, 1)); border-radius: 999px; background: #fff; opacity: .92; box-shadow: inset 0 -12px 20px #dfe8f6, 0 10px 30px -10px #b8c9e680; animation: cloud linear infinite; }
+.cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
+.cloud::before { left: 16%; bottom: 30%; width: 42%; height: 150%; }
+.cloud::after { left: 48%; bottom: 26%; width: 32%; height: 115%; }
+@keyframes cloud { from { transform: translateX(-30vw); } to { transform: translateX(110vw); } }
+.twinkle { position: absolute; width: 10px; height: 10px; background: var(--c); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation: twinkle 3.6s ease-in-out infinite; filter: drop-shadow(0 0 4px #fff); }
+@keyframes twinkle { 0%, 100% { transform: scale(.3); opacity: .2; } 50% { transform: scale(1.2) rotate(45deg); opacity: 1; } }
+.flyby { position: absolute; top: 12%; left: 0; width: 96px; animation: flyby 46s linear infinite; animation-delay: -12s; }
+.flyby svg { position: relative; z-index: 1; width: 100%; animation: bob 2.4s ease-in-out infinite; }
+.flyby .cloud.mini { position: absolute; left: -14px; top: 52%; width: 120px; height: 30px; animation: none; --s: .5; }
+@keyframes flyby { from { transform: translateX(-20vw); } to { transform: translateX(115vw); } }
+.floor { position: fixed; z-index: 0; left: -40%; right: -40%; bottom: -6vh; height: 46vh; pointer-events: none; background: conic-gradient(#f9dbe6 25%, #ffffff 0 50%, #f9dbe6 0 75%, #ffffff 0) 0 0 / 90px 90px; transform: perspective(420px) rotateX(64deg); transform-origin: 50% 100%; opacity: .6; -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 85%); mask-image: linear-gradient(to top, #000 0%, transparent 85%); }
+.letter { background: #ffffffcc; box-shadow: 0 40px 80px -40px #7b8fb890, 0 0 0 1px #ffffffa0, inset 0 0 0 6px #ffffff80, 0 0 60px #ffffff90; }
+.hud { font-size: 14px; color: #c9718b; background: #fff; padding: 6px 12px; border-radius: 10px; box-shadow: inset 0 0 0 2px #f7cdd8, 3px 3px 0 #f7cdd8; letter-spacing: .04em; }
+.hud span { letter-spacing: .1em; }
+.top { gap: 10px 12px; }
+.top .logo { margin-right: auto; }
+.halo { box-shadow: 0 30px 60px -30px #7b8fb8a0, 0 0 0 6px #ffffffb0, 0 0 40px #ffffff; }
+.sec-head h2 { text-shadow: 2px 2px 0 #fbe1e8, 4px 4px 0 #e4ecfa; }
+
+/* pills: filter buttons */
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.binder .pills { margin: 4px 0 14px; }
+.pill { all: unset; box-sizing: border-box; cursor: pointer; min-height: 40px; padding: 8px 16px; border-radius: 999px; font: 700 14px "Zen Maru Gothic", sans-serif; background: #fff; box-shadow: inset 0 0 0 2px #e7def3, 0 4px 10px -6px #8a6fc0; scale: var(--sx, 1) var(--sy, 1); }
+.pill[aria-pressed=true] { background: radial-gradient(120% 80% at 30% 18%, #ffffff 0 16%, transparent 40%), linear-gradient(180deg, #faf6ff, #dcc9f7); box-shadow: inset 0 -4px 8px #9a7fd030, 0 6px 12px -6px #8a6fc0; }
+.pill:focus-visible { outline: 3px solid var(--pink2); outline-offset: 3px; }
+
+/* concept cards */
+.pc[data-set=concept] .front { background: linear-gradient(160deg, #eef4ff, #fff, #f6eefc); }
+.pc .set { position: absolute; z-index: 3; top: 7%; left: 8%; font: 400 11px "DotGothic16"; padding: 2px 8px; border-radius: 99px; background: #ffffffe6; color: #8a6fc0; }
+@container (max-width: 140px) { .pc .set { font-size: 9px; padding: 1px 5px; } }
+
+/* polaroids: washi tape + doodle hearts */
+.pol::before { top: -10px; width: 58px; height: 20px; margin-left: -29px; border-radius: 2px; background: repeating-linear-gradient(90deg, #f7cdd8cc 0 8px, #fde9eecc 8px 16px); box-shadow: none; rotate: -4deg; }
+.pol.heart::after { content: "♡"; position: absolute; right: 10px; bottom: 6px; color: #eaa6b9; font-size: 18px; }
+.string { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pc-side .fan { flex-wrap: wrap; row-gap: 14px; }
+.pc-side .pc-mini { margin: 0 -8px; }
+@media (max-width: 900px) { .string { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .string { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hud { font-size: 12px; } .floor { opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .flyby { display: none; } }

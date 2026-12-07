@@ -16,15 +16,24 @@ const MEMBERS = [
 ];
 const MEM = Object.fromEntries(MEMBERS.map(m => [m.id, m]));
 
-/* Photocards: real photos from Wikimedia Commons. [id, photographer, licence, when] */
-const KP = "K-POPIT 케이팝잇", TV = "TV10", MS = "theMEGASTUDY";
+/* Photocards. Real photos from Wikimedia Commons: [id, photographer, licence, when].
+   Concept cards (id ends in -c1, -c2…) are official concept photos © BELIFT LAB, shared for fan use. */
+const KP = "K-POPIT 케이팝잇", TV = "TV10", MS = "theMEGASTUDY", TB = "티비텐 TV10", CO = ["BELIFT LAB", "official concept photo", "concept"];
 const CARDS = [
-  ["yunah-1", TV, "CC BY 3.0", "Feb 2024"], ["yunah-2", MS, "CC BY 4.0", "Nov 2025"], ["yunah-3", KP, "CC BY 4.0", "Oct 2026"],
+  ["yunah-1", TV, "CC BY 3.0", "Feb 2024"], ["yunah-2", MS, "CC BY 4.0", "Nov 2025"], ["yunah-3", KP, "CC BY 4.0", "Oct 2026"], ["yunah-4", "티비텐", "CC BY 3.0", "Dec 2024"],
+  ["yunah-c1", ...CO], ["yunah-c2", ...CO], ["yunah-c3", ...CO],
   ["minju-1", KP, "CC BY 4.0", "Jul 2026"], ["minju-2", TV, "CC BY 3.0", "Feb 2024"], ["minju-3", KP, "CC BY 4.0", "Jul 2026"], ["minju-4", MS, "CC BY 4.0", "Nov 2025"],
-  ["moka-1", KP, "CC BY 4.0", "Feb 2026"], ["moka-2", "티비텐 TV10", "CC BY 4.0", "Estée Lauder"], ["moka-3", MS, "CC BY 4.0", "Nov 2025"], ["moka-4", KP, "CC BY 4.0", "Feb 2026"],
+  ["minju-5", KP, "CC BY 4.0", "Jul 2026"], ["minju-6", KP, "CC BY 4.0", "Jul 2026"], ["minju-7", KP, "CC BY 4.0", "Aug 2026"],
+  ["minju-c1", ...CO], ["minju-c2", ...CO], ["minju-c3", ...CO],
+  ["moka-1", KP, "CC BY 4.0", "Feb 2026"], ["moka-2", TB, "CC BY 4.0", "Estée Lauder"], ["moka-3", MS, "CC BY 4.0", "Nov 2025"], ["moka-4", KP, "CC BY 4.0", "Feb 2026"],
+  ["moka-5", KP, "CC BY 4.0", "Feb 2026"], ["moka-6", KP, "CC BY 4.0", "Feb 2026"], ["moka-7", KP, "CC BY 4.0", "Feb 2026"],
+  ["moka-c1", ...CO], ["moka-c2", ...CO], ["moka-c3", ...CO],
   ["wonhee-1", KP, "CC BY 4.0", "2026"], ["wonhee-2", TV, "CC BY 3.0", "Apr 2024"], ["wonhee-3", MS, "CC BY 4.0", "Nov 2025"], ["wonhee-4", TV, "CC BY 3.0", "Mar 2024"],
-  ["iroha-1", MS, "CC BY 4.0", "Nov 2025"], ["iroha-2", KP, "CC BY 4.0", "Aug 2026"], ["iroha-3", KP, "CC BY 4.0", "Aug 2026"]
-].map(([id, by, lic, when]) => ({ id, m: id.split("-")[0], src: `images/members/${id}.jpg`, by, lic, when }));
+  ["wonhee-5", KP, "CC BY 4.0", "Oct 2026"], ["wonhee-6", KP, "CC BY 4.0", "May 2026"], ["wonhee-7", KP, "CC BY 4.0", "May 2026"],
+  ["wonhee-c1", ...CO], ["wonhee-c2", ...CO], ["wonhee-c3", ...CO],
+  ["iroha-1", MS, "CC BY 4.0", "Nov 2025"], ["iroha-2", KP, "CC BY 4.0", "Aug 2026"], ["iroha-3", KP, "CC BY 4.0", "Aug 2026"],
+  ["iroha-c1", ...CO], ["iroha-c2", ...CO], ["iroha-c3", ...CO]
+].map(([id, by, lic, when]) => { const concept = /-c\d$/.test(id); return { id, m: id.split("-")[0], src: concept ? `images/concepts/${id}.jpg` : `images/members/${id}.jpg`, by, lic, when, concept }; });
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const cardsOf = m => CARDS.filter(c => c.m === m);
 const RAR = { normal: "dream", holo: "holo ✧", angel: "angel ♡" };
@@ -45,14 +54,25 @@ const ALBUMS = [
     tr: ["Super in Love", "More", "You're Under Arrest", "Pop"], lead: 2 }
 ];
 
-/* To add a concept photo: save it in images/concepts/ and add a line here. */
+/* To add a concept photo: save it in images/concepts/ and add a line here (tag "concept" or "out"). */
+const BL = "Official concept photo © BELIFT LAB";
 const PHOTOS = [
-  { src: "images/concepts/white-room.jpg", cap: "In the white room", cr: "Official concept photo © BELIFT LAB", r: -2 },
-  { src: "images/group.jpg", cap: "All in white", cr: "Photo: TV10, CC BY 4.0, via Wikimedia Commons", r: 2 },
-  { src: "images/magnetic-showcase.jpg", cap: "Magnetic debut week, 26 Mar 2024", cr: "Photo: TV10, CC BY 3.0, via Wikimedia Commons", r: -3 },
-  { src: "images/magnetic-musicbank.jpg", cap: "Heart hands, Music Bank, 29 Mar 2024", cr: "Photo: K-POPIT 케이팝잇, CC BY 3.0, via Wikimedia Commons", r: 3 },
-  { src: "images/group2.jpg", cap: "Off to the 2024 MAMA Awards", cr: "Photo: K-POPIT 케이팝잇, CC BY 3.0, via Wikimedia Commons", r: -1 },
-  { src: "images/covers/super-real-me.jpg", cap: "Super Real Me cover", cr: "Album cover © BELIFT LAB", r: 2 }
+  { src: "images/concepts/white-room.jpg", cap: "In the white room", cr: BL, r: -2, tag: "concept" },
+  { src: "images/concepts/ily-group-1.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 2, tag: "concept" },
+  { src: "images/concepts/ily-group-2.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -1, tag: "concept" },
+  { src: "images/concepts/ily-group-3.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 3, tag: "concept" },
+  { src: "images/concepts/ily-group-4.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -3, tag: "concept" },
+  { src: "images/concepts/srm-group-1.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 2, tag: "concept" },
+  { src: "images/concepts/srm-group-2.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: -2, tag: "concept" },
+  { src: "images/concepts/srm-group-3.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 1, tag: "concept" },
+  { src: "images/group-jan2026.jpg", cap: "Dreamy in white, January 2026", cr: "Photo: TV10, CC BY 4.0, via Wikimedia Commons", r: -1, tag: "out" },
+  { src: "images/group-canadagoose.jpg", cap: "Photo call, 11 Dec 2024", cr: "Photo: 티비텐, CC BY 3.0, via Wikimedia Commons", r: 2, tag: "out" },
+  { src: "images/group-commute.jpg", cap: "On the way to the radio, 26 Mar 2024", cr: "Photo: 티비텐, CC BY 3.0, via Wikimedia Commons", r: -2, tag: "out" },
+  { src: "images/group.jpg", cap: "All in white", cr: "Photo: TV10, CC BY 4.0, via Wikimedia Commons", r: 2, tag: "out" },
+  { src: "images/magnetic-showcase.jpg", cap: "Magnetic debut week, 26 Mar 2024", cr: "Photo: TV10, CC BY 3.0, via Wikimedia Commons", r: -3, tag: "out" },
+  { src: "images/magnetic-musicbank.jpg", cap: "Heart hands, Music Bank, 29 Mar 2024", cr: "Photo: K-POPIT 케이팝잇, CC BY 3.0, via Wikimedia Commons", r: 3, tag: "out" },
+  { src: "images/group2.jpg", cap: "Off to the 2024 MAMA Awards", cr: "Photo: K-POPIT 케이팝잇, CC BY 3.0, via Wikimedia Commons", r: -1, tag: "out" },
+  { src: "images/covers/super-real-me.jpg", cap: "Super Real Me cover", cr: "Album cover © BELIFT LAB", r: 2, tag: "concept" }
 ];
 
 /* ================= drawings ================= */
@@ -89,7 +109,7 @@ const page = document.body.dataset.page;
 draw(document);
 
 /* ================= squish engine: every soft thing wobbles like jelly ================= */
-const SQ = ".jelly,.bubble,.album,.pol,.pack,.slot,.chip,.pc-mini,.mochi,.reveal,.jar";
+const SQ = ".jelly,.bubble,.album,.pol,.pack,.slot,.chip,.pill,.pc-mini,.mochi,.reveal,.jar";
 const springs = new Map();
 let sqRaf = 0, sqLast = 0, held = null;
 const spring = el => { let s = springs.get(el); if (!s) { s = { x: 1, y: 1, vx: 0, vy: 0, tx: 1, ty: 1 }; springs.set(el, s); } return s; };
@@ -119,7 +139,11 @@ addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e
   const sky = $("#sky");
   const feathers = Array.from({ length: reduced ? 0 : 9 }, () => `<span class="feather" style="left:${(r() * 96).toFixed(1)}%;animation-duration:${(16 + r() * 14).toFixed(1)}s;animation-delay:-${(r() * 30).toFixed(1)}s;width:${(18 + r() * 14).toFixed(0)}px">${SVG.feather}</span>`).join("");
   const drifts = [["moon", 4, 18], ["star", 92, 12], ["star", 6, 70], ["unicorn", 88, 62], ["moon", 94, 86]].map(([k, x, y], i) => `<span class="drift" style="left:${x}%;top:${y}%;animation-delay:-${i * 1.4}s;${k === "unicorn" ? "width:64px" : ""}">${SVG[k]}</span>`).join("");
-  sky.innerHTML = feathers + (innerWidth > 980 ? drifts : "");
+  const clouds = [[8, 1.2, 70], [22, .8, 95], [38, 1.5, 120], [55, .9, 80], [72, 1.3, 110], [86, .7, 90]].map(([y, s, d], i) => `<span class="cloud" style="top:${y}%;--s:${s};animation-duration:${d}s;animation-delay:-${(r() * d).toFixed(0)}s"></span>`).join("");
+  const twinkles = Array.from({ length: 16 }, () => `<span class="twinkle" style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:-${(r() * 4).toFixed(1)}s;--c:${["#fff", "#f7cdd8", "#c8aaf2", "#f2d36b"][Math.floor(r() * 4)]}"></span>`).join("");
+  const flyby = reduced ? "" : `<span class="flyby">${SVG.unicorn}<span class="cloud mini"></span></span>`;
+  sky.innerHTML = clouds + twinkles + feathers + flyby + (innerWidth > 980 ? drifts : "");
+  document.body.insertAdjacentHTML("afterbegin", '<div class="floor" aria-hidden="true"></div>');
 }
 
 /* ================= sparkles + hearts ================= */
@@ -163,9 +187,9 @@ addEventListener("pointerdown", e => { if (e.target.closest("input,textarea,dial
 /* ================= photocards ================= */
 function pcHTML(c, r = "normal") {
   const m = MEM[c.m];
-  return `<span class="pc" data-r="${r}" data-id="${c.id}" style="--mc:${m.c}">
-    <span class="side front"><img src="${c.src}" alt="${m.n} photocard" loading="lazy"><span class="tag">${m.n}</span><span class="date">${esc(c.when)}</span>${r !== "normal" ? `<span class="rar">${RAR[r]}</span>` : ""}<span class="holo"></span></span>
-    <span class="side back"><span class="note"><b>${m.n} ${m.ko}</b>ILLIT · ${esc(c.when)}<br>Photo: ${esc(c.by)}, ${c.lic}, via Wikimedia Commons</span></span></span>`;
+  return `<span class="pc" data-r="${r}" data-id="${c.id}"${c.concept ? ' data-set="concept"' : ""} style="--mc:${m.c}">
+    <span class="side front"><img src="${c.src}" alt="${m.n} photocard" loading="lazy">${c.concept ? `<span class="set">concept ✧</span>` : ""}<span class="tag">${m.n}</span><span class="date">${esc(c.when)}</span>${r !== "normal" ? `<span class="rar">${RAR[r]}</span>` : ""}<span class="holo"></span></span>
+    <span class="side back"><span class="note"><b>${m.n} ${m.ko}</b>${c.concept ? "ILLIT · concept card<br>Official concept photo © BELIFT LAB" : `ILLIT · ${esc(c.when)}<br>Photo: ${esc(c.by)}, ${c.lic}, via Wikimedia Commons`}</span></span></span>`;
 }
 let collection = store.get("illitCards", {});
 const rollRarity = () => { const x = Math.random(); return x < .08 ? "angel" : x < .3 ? "holo" : "normal"; };
@@ -361,10 +385,16 @@ if (page === "home") {
 
   /* photocard packs + binder */
   const pack = $("#pack"), reveal = $("#reveal"), openBtn = $("#openPack"), again = $("#again"), result = $("#result");
-  let pulled = null;
+  let pulled = null, binderTab = "all";
+  const TABS = [["all", "All"], ...MEMBERS.map(m => [m.id, m.n]), ["concept", "Concept ✧"]];
+  $("#binderTabs").innerHTML = TABS.map(([k, n]) => `<button class="pill" type="button" data-k="${k}" aria-pressed="${k === "all"}">${n}</button>`).join("");
+  $("#binderTabs").addEventListener("click", e => { const b = e.target.closest(".pill"); if (!b) return; binderTab = b.dataset.k; $$("#binderTabs .pill").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderBinder(); });
   const renderBinder = () => {
     const owned = CARDS.filter(c => collection[c.id]).length;
-    $("#slots").innerHTML = CARDS.map(c => collection[c.id]
+    const shown = CARDS.filter(c => binderTab === "all" || (binderTab === "concept" ? c.concept : c.m === binderTab));
+    const hud = $("#hud");
+    if (hud) { const lv = Math.round(owned / CARDS.length * 5); hud.innerHTML = `<span aria-hidden="true">${"♥".repeat(lv)}${"♡".repeat(5 - lv)}</span> dream lv.${owned}`; hud.setAttribute("aria-label", `${owned} of ${CARDS.length} photocards collected`); }
+    $("#slots").innerHTML = shown.map(c => collection[c.id]
       ? `<button class="slot" type="button" data-id="${c.id}" style="--mc:${MEM[c.m].c}" aria-label="${MEM[c.m].n}, ${RAR[collection[c.id]]} card. Open it">${pcHTML(c, collection[c.id])}</button>`
       : `<span class="slot empty" style="--mc:${MEM[c.m].c}" title="${MEM[c.m].n}: not pulled yet"><span>?</span><span class="sr">${MEM[c.m].n}: not pulled yet</span></span>`).join("");
     $("#binderCount").textContent = `${owned} / ${CARDS.length} collected`;
@@ -374,11 +404,17 @@ if (page === "home") {
   $("#slots").addEventListener("click", e => { const s = e.target.closest(".slot[data-id]"); if (s) inspect(s.dataset.id); });
   $("#clearBinder").addEventListener("click", () => { if (!confirm("Empty your binder? Your cards will be gone from this browser.")) return; collection = {}; store.set("illitCards", collection); renderBinder(); toast("binder emptied ☁"); });
 
-  const openPack = () => {
-    if (pack.classList.contains("torn")) return;
+  const pullOne = () => {
     const c = CARDS[Math.floor(Math.random() * CARDS.length)], r = rollRarity();
     const isNew = !collection[c.id], better = !isNew && RANK[r] > RANK[collection[c.id]];
     if (isNew || better) collection[c.id] = r;
+    return { c, r, isNew, better };
+  };
+  const openPack = (n = 1) => {
+    if (pack.classList.contains("torn")) return;
+    const pulls = Array.from({ length: n }, pullOne);
+    const best = pulls.reduce((a, b) => (RANK[b.r] > RANK[a.r] || (b.isNew && !a.isNew && RANK[b.r] === RANK[a.r])) ? b : a);
+    const { c, r, isNew, better } = best;
     const ok = store.set("illitCards", collection);
     pulled = { c, r };
     pack.classList.add("torn");
@@ -389,19 +425,22 @@ if (page === "home") {
       setTimeout(() => burstAt(reveal, r === "normal" ? 12 : 26, true, r === "angel" ? 130 : 70), reduced ? 0 : 700);
     }, reduced ? 0 : 200);
     const m = MEM[c.m];
-    result.textContent = `${r === "angel" ? "✧ an ANGEL card! " : r === "holo" ? "✧ holo! " : ""}${m.n} · ${isNew ? "new for your binder" : better ? "upgraded in your binder" : "you already have this one"}${ok ? "" : " (this browser can't save it)"}`;
-    toast(`${m.n} ${RAR[r]} card ♡`);
-    openBtn.hidden = true; again.hidden = false; again.focus({ preventScroll: true });
+    result.textContent = n === 1
+      ? `${r === "angel" ? "✧ an ANGEL card! " : r === "holo" ? "✧ holo! " : ""}${m.n}${c.concept ? " concept card" : ""} · ${isNew ? "new for your binder" : better ? "upgraded in your binder" : "you already have this one"}${ok ? "" : " (this browser can't save it)"}`
+      : `5 cards: ${pulls.map(p => `${MEM[p.c.m].n}${p.r !== "normal" ? " (" + p.r + ")" : ""}${p.isNew ? " new" : ""}`).join(", ")}. Showing your best one ♡${ok ? "" : " (this browser can't save them)"}`;
+    toast(n === 1 ? `${m.n} ${RAR[r]} card ♡` : `✧ 5 cards! ${pulls.filter(p => p.isNew).length} new for your binder`);
+    openBtn.hidden = true; $("#open5").hidden = true; again.hidden = false; again.focus({ preventScroll: true });
     renderBinder();
   };
-  pack.addEventListener("click", openPack);
-  openBtn.addEventListener("click", openPack);
+  pack.addEventListener("click", () => openPack(1));
+  openBtn.addEventListener("click", () => openPack(1));
+  $("#open5").addEventListener("click", () => openPack(5));
   reveal.addEventListener("click", () => pulled && inspect(pulled.c.id, pulled.r));
   reveal.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && pulled) { e.preventDefault(); inspect(pulled.c.id, pulled.r); } });
   again.addEventListener("click", () => {
     reveal.classList.remove("show"); reveal.innerHTML = ""; pulled = null;
     pack.classList.remove("torn"); result.textContent = "";
-    again.hidden = true; openBtn.hidden = false; openBtn.focus({ preventScroll: true });
+    again.hidden = true; openBtn.hidden = false; $("#open5").hidden = false; openBtn.focus({ preventScroll: true });
   });
 
   /* albums: flip cards */
@@ -417,10 +456,16 @@ if (page === "home") {
   }));
 
   /* dream photos + lightbox */
-  $("#photoList").innerHTML = PHOTOS.map((p, i) => `<button class="pol" type="button" data-i="${i}" style="--r:${p.r}deg" aria-label="Open photo: ${esc(p.cap)}"><img src="${p.src}" alt="" loading="lazy"><span>${esc(p.cap)}</span></button>`).join("");
+  let view = PHOTOS;
+  const renderPhotos = tag => {
+    view = tag === "all" ? PHOTOS : PHOTOS.filter(p => p.tag === tag);
+    $("#photoList").innerHTML = view.map((p, i) => `<button class="pol${i % 4 === 1 ? " heart" : ""}" type="button" data-i="${i}" style="--r:${p.r}deg" aria-label="Open photo: ${esc(p.cap)}"><img src="${p.src}" alt="" loading="lazy"><span>${esc(p.cap)}</span></button>`).join("");
+  };
+  renderPhotos("all");
+  $("#photoFilter").addEventListener("click", e => { const b = e.target.closest(".pill"); if (!b) return; $$("#photoFilter .pill").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderPhotos(b.dataset.k); });
   const lb = $("#lightbox"); let li = 0;
-  const open = i => { li = (i + PHOTOS.length) % PHOTOS.length; const p = PHOTOS[li]; $("#lbImg").src = p.src; $("#lbImg").alt = p.cap; $("#lbCap").innerHTML = `${esc(p.cap)}<small>${esc(p.cr)}</small>`; if (!lb.open) lb.showModal(); };
-  $$(".pol").forEach(b => b.addEventListener("click", () => open(+b.dataset.i)));
+  const open = i => { li = (i + view.length) % view.length; const p = view[li]; $("#lbImg").src = p.src; $("#lbImg").alt = p.cap; $("#lbCap").innerHTML = `${esc(p.cap)}<small>${esc(p.cr)}</small>`; if (!lb.open) lb.showModal(); };
+  $("#photoList").addEventListener("click", e => { const b = e.target.closest(".pol"); if (b) open(+b.dataset.i); });
   $("#lbPrev").addEventListener("click", () => open(li - 1));
   $("#lbNext").addEventListener("click", () => open(li + 1));
   $("#lbClose").addEventListener("click", () => lb.close());
@@ -505,7 +550,7 @@ if (page === "member") {
   $("#member").innerHTML = `<div class="halo-wrap" style="position:relative">
       <div class="ring" aria-hidden="true"></div>
       <span class="wing l" aria-hidden="true">${SVG.wing}</span><span class="wing r" aria-hidden="true">${SVG.wing}</span>
-      <div class="halo"><img src="${mine[0].src}" alt="${m.n}"></div>
+      <div class="halo"><img src="${(mine.find(c => c.concept) || mine[0]).src}" alt="${m.n}"></div>
       <span class="hero-sticker a" aria-hidden="true">${i % 2 ? SVG.moon : SVG.star}</span>
     </div>
     <div>
@@ -519,12 +564,12 @@ if (page === "member") {
   const saved = store.get("illitHolder", "");
   holder = makeHolder($("#holderMount"), saved.startsWith(m.id + "-") && CARD[saved] ? saved : mine[1 % mine.length].id,
     c => $$("#fan .pc-mini").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === c.id))));
-  $("#fan").innerHTML = mine.map((c, k) => `<button class="pc-mini" type="button" data-id="${c.id}" aria-pressed="${c.id === holder.card.id}" aria-label="Put ${m.n}'s ${esc(c.when)} card in the holder" style="--r:${((k - (mine.length - 1) / 2) * 7).toFixed(1)}deg">${pcHTML(c, collection[c.id] || "normal")}</button>`).join("");
+  $("#fan").innerHTML = mine.map((c, k) => `<button class="pc-mini" type="button" data-id="${c.id}" aria-pressed="${c.id === holder.card.id}" aria-label="Put ${m.n}'s ${esc(c.when)} card in the holder" style="--r:${(((k % 4) - 1.5) * 6).toFixed(1)}deg">${pcHTML(c, collection[c.id] || "normal")}</button>`).join("");
   $("#fan").addEventListener("click", e => { const b = e.target.closest(".pc-mini"); if (b) holder.set(b.dataset.id); });
   $("#closer").addEventListener("click", () => inspect(holder.card.id));
 
   $("#others").innerHTML = MEMBERS.filter(x => x.id !== m.id).map(x => `<a class="mem" href="${x.id}.html" style="--mc:${x.c}" aria-label="${x.n}'s page"><span class="bubble"><img src="images/members/${x.id}-1.jpg" alt=""></span><b>${x.n}</b></a>`).join("");
-  $("#credit").innerHTML = "Photos via Wikimedia Commons: " + mine.map((c, k) => `${k + 1}. ${esc(c.by)}, ${c.lic}`).join(" · ") + ".";
+  $("#credit").innerHTML = "Photos via Wikimedia Commons: " + mine.filter(c => !c.concept).map(c => `${esc(c.when)}: ${esc(c.by)}, ${c.lic}`).join(" · ") + ". Concept photos © BELIFT LAB, shared for fan use.";
   setTimeout(() => toast(`✧ you're visiting ${m.n}`), 400);
 }
 }

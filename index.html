@@ -36,7 +36,8 @@
   <article class="letter">
     <header class="top">
       <a class="logo" href="index.html"><span data-svg="halo"></span>ILLIT</a>
-      <span class="stamp">dream letter no.1</span>
+      <span class="hud pixel" id="hud" role="status">♡♡♡♡♡ dream lv.0</span>
+      <span class="stamp">dream letter no.2</span>
     </header>
     <nav class="tabs" aria-label="Sections">
       <a class="jelly" href="#members">Members</a>
@@ -86,13 +87,14 @@
         </div>
         <div class="pull-side">
           <h3>open a dream pack</h3>
-          <p>Every pack has one real photo card. Most are dreamy, some are <b>holo</b>, and a lucky few are <b>angel</b> cards with a golden halo.</p>
-          <div class="row"><button class="jelly lilac" id="openPack" type="button">Tear it open</button><button class="jelly" id="again" type="button" hidden>Another pack ♡</button></div>
+          <p>Every pack has one card from 43: real photos plus official <b>concept</b> cards. Most are dreamy, some are <b>holo</b>, and a lucky few are <b>angel</b> cards with a golden halo.</p>
+          <div class="row"><button class="jelly lilac" id="openPack" type="button">Tear it open</button><button class="jelly blue" id="open5" type="button">Open 5 at once ✧</button><button class="jelly" id="again" type="button" hidden>Another pack ♡</button></div>
           <p class="result" id="result" aria-live="polite"></p>
         </div>
       </div>
       <div class="binder">
-        <div class="binder-head"><h3>my binder</h3><span id="binderCount">0 / 18 collected</span></div>
+        <div class="binder-head"><h3>my binder</h3><span id="binderCount">0 / 43 collected</span></div>
+        <div class="pills" id="binderTabs" aria-label="Show cards"></div>
         <div class="slots" id="slots"></div>
         <p class="tiny">Tap a card to tilt it in the light and flip it over. Your binder stays in this browser. <button class="linkish" id="clearBinder" type="button" hidden>Empty binder</button></p>
       </div>
@@ -106,6 +108,7 @@
 
     <section class="sec" id="photos">
       <div class="sec-head"><h2>dream photos ☁</h2><span>tap one to see it bigger</span></div>
+      <div class="pills" id="photoFilter" aria-label="Filter photos"><button class="pill" type="button" data-k="all" aria-pressed="true">All</button><button class="pill" type="button" data-k="concept" aria-pressed="false">Concept photos ✧</button><button class="pill" type="button" data-k="out" aria-pressed="false">Out &amp; about</button></div>
       <div class="string" id="photoList"></div>
     </section>
 
@@ -152,7 +155,7 @@
 
     <footer>
       <p>An unofficial fan site made with love by a GLLIT. Not affiliated with ILLIT, BELIFT LAB or HYBE.</p>
-      <p>Album covers and concept photos © BELIFT LAB, shared for non-commercial fan use. Member photos and photocards are from Wikimedia Commons under CC BY licences (credits on the back of each card and on each member page).</p>
+      <p>Album covers and official concept photos © BELIFT LAB, shared for non-commercial fan use. Member photos and photocards are from Wikimedia Commons under CC BY licences (credits on the back of each card and on each member page).</p>
     </footer>
   </article>
 </main>
