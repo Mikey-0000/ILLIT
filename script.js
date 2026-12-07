@@ -21,18 +21,18 @@ const MEM = Object.fromEntries(MEMBERS.map(m => [m.id, m]));
 const KP = "K-POPIT 케이팝잇", TV = "TV10", MS = "theMEGASTUDY", TB = "티비텐 TV10", CO = ["BELIFT LAB", "official concept photo", "concept"];
 const CARDS = [
   ["yunah-1", TV, "CC BY 3.0", "Feb 2024"], ["yunah-2", MS, "CC BY 4.0", "Nov 2025"], ["yunah-3", KP, "CC BY 4.0", "Oct 2026"], ["yunah-4", "티비텐", "CC BY 3.0", "Dec 2024"],
-  ["yunah-c1", ...CO], ["yunah-c2", ...CO], ["yunah-c3", ...CO],
+  ["yunah-c1", ...CO], ["yunah-c2", ...CO], ["yunah-c3", ...CO], ["yunah-c4", ...CO], ["yunah-c5", ...CO],
   ["minju-1", KP, "CC BY 4.0", "Jul 2026"], ["minju-2", TV, "CC BY 3.0", "Feb 2024"], ["minju-3", KP, "CC BY 4.0", "Jul 2026"], ["minju-4", MS, "CC BY 4.0", "Nov 2025"],
   ["minju-5", KP, "CC BY 4.0", "Jul 2026"], ["minju-6", KP, "CC BY 4.0", "Jul 2026"], ["minju-7", KP, "CC BY 4.0", "Aug 2026"],
-  ["minju-c1", ...CO], ["minju-c2", ...CO], ["minju-c3", ...CO],
+  ["minju-c1", ...CO], ["minju-c2", ...CO], ["minju-c3", ...CO], ["minju-c4", ...CO], ["minju-c5", ...CO],
   ["moka-1", KP, "CC BY 4.0", "Feb 2026"], ["moka-2", TB, "CC BY 4.0", "Estée Lauder"], ["moka-3", MS, "CC BY 4.0", "Nov 2025"], ["moka-4", KP, "CC BY 4.0", "Feb 2026"],
   ["moka-5", KP, "CC BY 4.0", "Feb 2026"], ["moka-6", KP, "CC BY 4.0", "Feb 2026"], ["moka-7", KP, "CC BY 4.0", "Feb 2026"],
-  ["moka-c1", ...CO], ["moka-c2", ...CO], ["moka-c3", ...CO],
+  ["moka-c1", ...CO], ["moka-c2", ...CO], ["moka-c3", ...CO], ["moka-c4", ...CO], ["moka-c5", ...CO],
   ["wonhee-1", KP, "CC BY 4.0", "2026"], ["wonhee-2", TV, "CC BY 3.0", "Apr 2024"], ["wonhee-3", MS, "CC BY 4.0", "Nov 2025"], ["wonhee-4", TV, "CC BY 3.0", "Mar 2024"],
   ["wonhee-5", KP, "CC BY 4.0", "Oct 2026"], ["wonhee-6", KP, "CC BY 4.0", "May 2026"], ["wonhee-7", KP, "CC BY 4.0", "May 2026"],
-  ["wonhee-c1", ...CO], ["wonhee-c2", ...CO], ["wonhee-c3", ...CO],
+  ["wonhee-c1", ...CO], ["wonhee-c2", ...CO], ["wonhee-c3", ...CO], ["wonhee-c4", ...CO], ["wonhee-c5", ...CO],
   ["iroha-1", MS, "CC BY 4.0", "Nov 2025"], ["iroha-2", KP, "CC BY 4.0", "Aug 2026"], ["iroha-3", KP, "CC BY 4.0", "Aug 2026"],
-  ["iroha-c1", ...CO], ["iroha-c2", ...CO], ["iroha-c3", ...CO]
+  ["iroha-c1", ...CO], ["iroha-c2", ...CO], ["iroha-c3", ...CO], ["iroha-c4", ...CO], ["iroha-c5", ...CO]
 ].map(([id, by, lic, when]) => { const concept = /-c\d$/.test(id); return { id, m: id.split("-")[0], src: concept ? `images/concepts/${id}.jpg` : `images/members/${id}.jpg`, by, lic, when, concept }; });
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const cardsOf = m => CARDS.filter(c => c.m === m);
@@ -62,6 +62,12 @@ const PHOTOS = [
   { src: "images/concepts/ily-group-2.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -1, tag: "concept" },
   { src: "images/concepts/ily-group-3.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 3, tag: "concept" },
   { src: "images/concepts/ily-group-4.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -3, tag: "concept" },
+  { src: "images/concepts/ily-group-5.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 1, tag: "concept" },
+  { src: "images/concepts/ily-group-6.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -2, tag: "concept" },
+  { src: "images/concepts/srm-group-4.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 3, tag: "concept" },
+  { src: "images/concepts/srm-group-5.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: -1, tag: "concept" },
+  { src: "images/concepts/srm-group-6.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 2, tag: "concept" },
+  { src: "images/concepts/srm-group-7.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: -3, tag: "concept" },
   { src: "images/concepts/srm-group-1.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 2, tag: "concept" },
   { src: "images/concepts/srm-group-2.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: -2, tag: "concept" },
   { src: "images/concepts/srm-group-3.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 1, tag: "concept" },
@@ -142,8 +148,22 @@ addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e
   const clouds = [[8, 1.2, 70], [22, .8, 95], [38, 1.5, 120], [55, .9, 80], [72, 1.3, 110], [86, .7, 90]].map(([y, s, d], i) => `<span class="cloud" style="top:${y}%;--s:${s};animation-duration:${d}s;animation-delay:-${(r() * d).toFixed(0)}s"></span>`).join("");
   const twinkles = Array.from({ length: 16 }, () => `<span class="twinkle" style="left:${(r() * 100).toFixed(1)}%;top:${(r() * 100).toFixed(1)}%;animation-delay:-${(r() * 4).toFixed(1)}s;--c:${["#fff", "#f7cdd8", "#c8aaf2", "#f2d36b"][Math.floor(r() * 4)]}"></span>`).join("");
   const flyby = reduced ? "" : `<span class="flyby">${SVG.unicorn}<span class="cloud mini"></span></span>`;
-  sky.innerHTML = clouds + twinkles + feathers + flyby + (innerWidth > 980 ? drifts : "");
+  const hearts = Array.from({ length: reduced ? 0 : 5 }, () => `<span class="feather fheart" style="left:${(r() * 96).toFixed(1)}%;animation-duration:${(18 + r() * 12).toFixed(1)}s;animation-delay:-${(r() * 30).toFixed(1)}s">♡</span>`).join("");
+  sky.innerHTML = clouds + twinkles + feathers + hearts + flyby + (innerWidth > 980 ? drifts : "");
   document.body.insertAdjacentHTML("afterbegin", '<div class="floor" aria-hidden="true"></div>');
+}
+
+/* ================= night (sleepy dream) mode ================= */
+{
+  const top = $(".top");
+  if (top) {
+    top.insertAdjacentHTML("beforeend", `<button class="pill moon-btn" id="night" type="button" aria-pressed="false">☾ sleepy mode</button>`);
+    const btn = $("#night");
+    const set = on => { document.body.classList.toggle("night", on); btn.setAttribute("aria-pressed", String(on)); btn.textContent = on ? "☀ wake up" : "☾ sleepy mode"; store.set("illitNight", on); };
+    set(store.get("illitNight", false));
+    btn.addEventListener("click", () => { const on = !document.body.classList.contains("night"); set(on); toast(on ? "☾ sweet dreams, GLLIT" : "☀ good morning, GLLIT"); });
+  }
+  $$(".sec-head h2").forEach(h => h.insertAdjacentHTML("afterbegin", `<span class="hbow" aria-hidden="true">${SVG.bow}</span>`));
 }
 
 /* ================= sparkles + hearts ================= */
@@ -161,6 +181,31 @@ function burst(x, y, n = 10, hearts = false, far = 40) {
 }
 const burstAt = (el, n, hearts, far) => { const b = el.getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2, n, hearts, far); };
 addEventListener("pointerdown", e => { if (e.target.closest("input,textarea,dialog,.swing")) return; burst(e.clientX, e.clientY, 8, !!e.target.closest(SQ)); });
+
+/* ================= soap bubbles you can pop ================= */
+if (!reduced) {
+  const layer = document.createElement("div");
+  layer.className = "bubbles"; layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+  let pops = store.get("illitPops", 0);
+  const blow = () => {
+    if (document.hidden || layer.childElementCount > 9) return;
+    const b = document.createElement("span"), size = 26 + Math.random() * 46;
+    b.className = "soap";
+    b.style.cssText = `left:${(Math.random() * 94).toFixed(1)}%;width:${size.toFixed(0)}px;height:${size.toFixed(0)}px;animation-duration:${(12 + Math.random() * 10).toFixed(1)}s;--sw:${(Math.random() * 60 - 30).toFixed(0)}px`;
+    b.addEventListener("pointerdown", e => {
+      e.stopPropagation();
+      burst(e.clientX, e.clientY, 10, true, 40);
+      b.classList.add("pop"); setTimeout(() => b.remove(), 250);
+      pops++; store.set("illitPops", pops);
+      if (pops % 10 === 0) toast(`✧ ${pops} bubbles popped`);
+    });
+    b.addEventListener("animationend", e => { if (e.animationName === "rise") b.remove(); });
+    layer.appendChild(b);
+  };
+  for (let i = 0; i < 3; i++) setTimeout(blow, i * 900);
+  setInterval(blow, 2600);
+}
 
 /* ================= angel cat cursor + a little star trail ================= */
 {
@@ -364,6 +409,19 @@ if (page === "home") {
     addEventListener("keydown", e => { if (e.key === "Escape" && document.body.contains(intro)) close(); });
   }
 
+  /* hero: dreamy crossfade through concept photos */
+  {
+    const halo = $(".hero .halo"), SLIDES = ["images/concepts/white-room.jpg", "images/concepts/ily-group-3.jpg", "images/concepts/ily-group-1.jpg", "images/concepts/ily-group-2.jpg", "images/concepts/ily-group-6.jpg"];
+    if (halo && !reduced) {
+      halo.insertAdjacentHTML("beforeend", SLIDES.slice(1).map(s => `<img class="slide" src="${s}" alt="" loading="lazy">`).join(""));
+      const imgs = [halo.querySelector("img"), ...halo.querySelectorAll(".slide")];
+      let k = 0;
+      setInterval(() => { if (document.hidden) return; imgs[k].classList.remove("on"); k = (k + 1) % imgs.length; imgs[k].classList.add("on"); }, 5200);
+      imgs[0].classList.add("on");
+      halo.classList.add("slideshow");
+    }
+  }
+
   /* members */
   $("#memberList").innerHTML = MEMBERS.map(m => `<a class="mem" href="${m.id}.html" style="--mc:${m.c}"><span class="bubble"><img src="images/members/${m.id}-1.jpg" alt=""></span><b>${m.n}</b><small>${m.ko}</small></a>`).join("");
 
@@ -459,7 +517,7 @@ if (page === "home") {
   let view = PHOTOS;
   const renderPhotos = tag => {
     view = tag === "all" ? PHOTOS : PHOTOS.filter(p => p.tag === tag);
-    $("#photoList").innerHTML = view.map((p, i) => `<button class="pol${i % 4 === 1 ? " heart" : ""}" type="button" data-i="${i}" style="--r:${p.r}deg" aria-label="Open photo: ${esc(p.cap)}"><img src="${p.src}" alt="" loading="lazy"><span>${esc(p.cap)}</span></button>`).join("");
+    $("#photoList").innerHTML = view.map((p, i) => `<button class="pol${i % 4 === 1 ? " heart" : ""}" type="button" data-i="${i}" style="--r:${p.r}deg;animation-delay:-${(i * .7).toFixed(1)}s" aria-label="Open photo: ${esc(p.cap)}"><img src="${p.src}" alt="" loading="lazy"><span>${esc(p.cap)}</span></button>`).join("");
   };
   renderPhotos("all");
   $("#photoFilter").addEventListener("click", e => { const b = e.target.closest(".pill"); if (!b) return; $$("#photoFilter .pill").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderPhotos(b.dataset.k); });
