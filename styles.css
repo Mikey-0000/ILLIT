@@ -49,30 +49,39 @@ h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.1; }
 /* ---------- squish (JS springs drive the scale property) ---------- */
 .jelly, .bubble, .album, .pol, .pack, .slot, .chip, .pc-mini, .mochi { scale: var(--sx, 1) var(--sy, 1); }
 
-/* ---------- envelope intro ---------- */
-.intro { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: radial-gradient(60% 50% at 50% 40%, #ffffff, var(--mist) 80%); transition: opacity .7s ease .9s, visibility 0s 1.6s; }
+/* ---------- envelope intro: a winged letter in the clouds ---------- */
+.intro { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; overflow: hidden; background: radial-gradient(50% 40% at 50% 42%, #ffffff 0 30%, transparent 75%), linear-gradient(180deg, #cfe2f6 0%, #e6eefb 40%, #f7e9f3 75%, #fdf0f3 100%); transition: opacity .8s ease 1s, visibility 0s 1.9s; }
 .intro.done { opacity: 0; visibility: hidden; }
-.intro p { position: absolute; bottom: max(8vh, 40px); left: 0; right: 0; text-align: center; color: var(--soft); margin: 0; font-size: 15px; }
-.env { all: unset; position: relative; width: min(440px, 86vw); aspect-ratio: 1.45; cursor: pointer; perspective: 900px; animation: hover 3s ease-in-out infinite; }
-@keyframes hover { 50% { transform: translateY(-8px) rotate(-1deg); } }
-.env:focus-visible { outline: 3px solid var(--pink2); outline-offset: 10px; border-radius: 12px; }
-.env-back { position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(160deg, #ffffff, #f3f1ee); box-shadow: 0 30px 60px -30px #6c7b7880, inset 0 0 0 1px #ece8e4; }
-.env-letter { position: absolute; left: 8%; right: 8%; top: 10%; bottom: 10%; border-radius: 6px; background: #fff; display: grid; place-items: center; box-shadow: 0 2px 8px #0000000f; transition: transform .8s cubic-bezier(.3, 1.4, .5, 1) .45s; }
-.env-letter span { font: 400 clamp(26px, 6vw, 40px) "DotGothic16"; color: var(--ink); }
-.env-front { position: absolute; inset: 0; border-radius: 10px; background: linear-gradient(160deg, #fffefd, #f5f2ef); clip-path: polygon(0 32%, 50% 62%, 100% 32%, 100% 100%, 0 100%); box-shadow: inset 0 0 0 1px #ece8e4; }
-.env-flap { position: absolute; left: 0; right: 0; top: 0; height: 62%; background: linear-gradient(180deg, #f9d6de, var(--pink)); clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .6s ease .25s; z-index: 2; }
-.ribbon-v { position: absolute; z-index: 3; left: 46%; top: -2%; bottom: -2%; width: 8%; background: linear-gradient(90deg, #f3c4cf, #fde3e9 45%, #efb7c4); box-shadow: 0 2px 6px #c97a8f30; transform: rotate(-8deg); transition: transform .5s ease, opacity .4s ease; }
-.ribbon-h { position: absolute; z-index: 3; left: -2%; right: -2%; top: 50%; height: 10%; background: linear-gradient(180deg, #f3c4cf, #fde3e9 45%, #efb7c4); box-shadow: 0 2px 6px #c97a8f30; transform: rotate(-4deg); transition: transform .5s ease, opacity .4s ease; }
-.bow { position: absolute; z-index: 4; left: 50%; top: 52%; width: 34%; transform: translate(-50%, -50%) rotate(-6deg); transition: transform .5s ease, opacity .4s ease; filter: drop-shadow(0 4px 6px #c97a8f50); }
-.stk { position: absolute; z-index: 4; width: 13%; }
-.stk.moon { left: 12%; bottom: 14%; }
-.stk.star { right: 10%; top: 40%; width: 15%; }
-.stk.uni { left: 22%; top: 18%; width: 18%; }
-.env.open .ribbon-v { transform: rotate(-8deg) translateY(-120%); opacity: 0; }
-.env.open .ribbon-h { transform: rotate(-4deg) translateX(120%); opacity: 0; }
-.env.open .bow { transform: translate(-50%, -260%) rotate(30deg) scale(.6); opacity: 0; }
-.env.open .env-flap { transform: rotateX(180deg); z-index: 0; }
-.env.open .env-letter { transform: translateY(-58%); }
+.intro .cloud { position: absolute; z-index: 0; }
+.intro p { position: absolute; bottom: max(8vh, 40px); left: 0; right: 0; text-align: center; color: var(--soft); margin: 0; font-size: 15px; z-index: 2; }
+.env { all: unset; position: relative; z-index: 1; width: min(360px, 66vw); aspect-ratio: 1.42; cursor: pointer; perspective: 900px; animation: hover 3.2s ease-in-out infinite; transition: transform 1s cubic-bezier(.5, 0, .3, 1); }
+@keyframes hover { 50% { translate: 0 -10px; rotate: -1.5deg; } }
+.env:focus-visible { outline: 3px solid var(--pink2); outline-offset: 14px; border-radius: 16px; }
+.env-wing { position: absolute; z-index: 0; top: -14%; width: 52%; pointer-events: none; filter: drop-shadow(0 8px 10px #9fb2d860); animation: eflap 1.6s ease-in-out infinite; }
+.env-wing svg { width: 100%; display: block; }
+.env-wing.l { left: -40%; transform-origin: 92% 30%; }
+.env-wing.r { right: -40%; transform-origin: 8% 30%; scale: -1 1; }
+@keyframes eflap { 50% { rotate: -16deg; } }
+.env.open .env-wing { animation-duration: .32s; }
+.env-back { position: absolute; inset: 0; z-index: 1; border-radius: 16px; background: linear-gradient(170deg, #f7c6d3, #f3b3c5); box-shadow: 0 30px 50px -26px #9a7fb880; }
+.env-letter { position: absolute; z-index: 2; left: 7%; right: 7%; top: 6%; height: 86%; border-radius: 10px; display: flex; flex-direction: column; align-items: center; padding-top: 7%; gap: 2px; background: repeating-linear-gradient(180deg, transparent 0 21px, #eef0fa 21px 22px), #fff; box-shadow: 0 2px 10px #0000001a; transition: transform 1s cubic-bezier(.3, 1.35, .5, 1) .55s; }
+.env-letter b { font: 400 clamp(30px, 8vw, 44px)/1 "DotGothic16"; color: var(--ink); letter-spacing: .06em; }
+.env-letter em { font: italic 400 clamp(13px, 3.4vw, 17px) "Instrument Serif", serif; color: var(--soft); }
+.lt-halo { width: 34%; height: 12px; border-radius: 50%; border: 3px solid #f2d36b; box-shadow: 0 0 10px #fff3b0; margin-bottom: 6px; }
+.env-front { position: absolute; inset: 0; z-index: 3; border-radius: 16px; clip-path: polygon(0 36%, 50% 70%, 100% 36%, 100% 100%, 0 100%); background: radial-gradient(circle, #fbd6e0 1.6px, transparent 2px) 0 0 / 16px 16px, linear-gradient(170deg, #fffafb, #fdeef2); }
+.env-flap { position: absolute; z-index: 4; left: 0; right: 0; top: 0; height: 64%; border-radius: 16px 16px 0 0; clip-path: polygon(0 0, 100% 0, 50% 100%); background: linear-gradient(180deg, #fde3ea, #f9cbd8); transform-origin: 50% 0; transition: transform .65s ease .1s, z-index 0s .42s; }
+.seal { position: absolute; z-index: 5; left: 50%; top: 58%; width: 24%; translate: -50% -50%; filter: drop-shadow(0 4px 6px #d0809860); animation: beat 1.4s ease-in-out infinite; transition: scale .35s cubic-bezier(.5, -0.6, .5, 1), opacity .35s; }
+.seal svg { width: 100%; display: block; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.14); } 30% { transform: scale(.98); } 45% { transform: scale(1.08); } }
+.env:hover .seal { scale: 1.08; }
+.stk { position: absolute; z-index: 5; width: 13%; animation: bob 4s ease-in-out infinite; }
+.stk.moon { left: 8%; bottom: 10%; }
+.stk.star { right: 8%; bottom: 14%; width: 14%; animation-delay: -2s; }
+.env.open .seal { scale: 0; opacity: 0; }
+.env.open .env-flap { transform: rotateX(180deg); z-index: 1; }
+.env.open .env-letter { transform: translateY(-62%); }
+.intro.done .env { transform: translateY(-75vh) scale(.5) rotate(-8deg); }
+@media (max-width: 480px) { .env { width: 62vw; } .env-wing { width: 56%; } .env-wing.l { left: -44%; } .env-wing.r { right: -44%; } }
 
 /* ---------- letter panel with lace edge ---------- */
 .page { position: relative; z-index: 2; padding: clamp(28px, 5vw, 64px) 16px 40px; }
@@ -447,3 +456,25 @@ body.night .letter { background: #fbf8ffe0; box-shadow: 0 40px 80px -40px #1c184
 body.night .sky::before { content: ""; position: absolute; right: 8%; top: 7%; width: 90px; height: 90px; border-radius: 50%; box-shadow: 18px -10px 0 0 #fff6c4; filter: drop-shadow(0 0 18px #fff6c4); }
 @media (max-width: 640px) { .hbow { width: 30px; } .soap { max-width: 50px; max-height: 50px; } }
 @media (prefers-reduced-motion: reduce) { .pol, .hbow { animation: none; } }
+
+/* ---------- v5: magnetic hearts + fluffier wings ---------- */
+.magnets { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.mag { position: absolute; width: 22px; height: 20px; margin: -10px 0 0 -11px; background: var(--c); clip-path: path("M11 19C4 14 0 10 0 6 0 2.6 2.6 0 5.6 0 7.8 0 9.8 1.2 11 3.2 12.2 1.2 14.2 0 16.4 0 19.4 0 22 2.6 22 6c0 4-4 8-11 13z"); filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 2px #fff); will-change: transform; }
+.mag:nth-child(3n) { width: 16px; height: 15px; margin: -7px 0 0 -8px; clip-path: path("M8 14C3 10.4 0 7.4 0 4.4 0 2 1.9 0 4.1 0 5.7 0 7.1.9 8 2.3 8.9.9 10.3 0 11.9 0 14.1 0 16 2 16 4.4c0 3-3 6-8 9.6z"); }
+.magnet-tip { text-align: center; margin: 14px 0 0; font-size: 14px; color: #c9718b; letter-spacing: .06em; }
+.magnet-tip span { display: block; font: 13px "Zen Maru Gothic", sans-serif; color: var(--soft); letter-spacing: 0; }
+.wing { width: 27%; top: 6%; filter: drop-shadow(0 8px 12px #8fa3c860); }
+.wing.l { left: -18%; }
+.wing.r { right: -18%; }
+.mp .wing { width: 34%; top: 20%; }
+.mp .wing.l { left: -25%; } .mp .wing.r { right: -25%; }
+@media (max-width: 640px) { .wing { width: 30%; } .wing.l { left: -12%; } .wing.r { right: -12%; } }
+/* envelope wing + letter fixes */
+.env-wing { top: -26%; width: 66%; }
+.env-wing.l { left: -56%; transform-origin: 90% 30%; }
+.env-wing.r { right: -56%; transform-origin: 10% 30%; scale: none; animation-name: eflapR; }
+.env-wing.r svg { transform: scaleX(-1); }
+@keyframes eflapR { 50% { rotate: 16deg; } }
+.env-letter > * { opacity: 0; transition: opacity .3s ease .75s; }
+.env.open .env-letter > * { opacity: 1; }
+@media (max-width: 480px) { .env-wing { width: 58%; } .env-wing.l { left: -46%; } .env-wing.r { right: -46%; } }

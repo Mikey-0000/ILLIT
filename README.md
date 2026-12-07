@@ -5,11 +5,12 @@ An unofficial, fan-made ILLIT site: a soft white, dreamcore letter for GLLIT. Ma
 Live site: https://mikey-0000.github.io/ILLIT/
 
 ## What's inside
-- **Envelope intro:** a ribboned letter with moon, star and unicorn stickers; tap to untie it and open the site (once per visit)
+- **Envelope intro:** a winged letter floats in the clouds; tap its heart seal and the letter rises out before it flies away (once per visit)
+- **Magnetic hearts:** pink, blue and lilac hearts in the hero drift towards your cursor or finger like magnets
 - **Dream hero:** the official white concept photo under a glowing halo, with flapping angel wings
 - **Members:** squishy photo bubbles linking to a page for each member (`yunah.html`, `minju.html`, `moka.html`, `wonhee.html`, `iroha.html`), each with her own holder and a fan of her photocards
 - **Photocard holder:** a lace holder with fluffy heart wings, pearls, little angel wings and a satin bow, hanging on a ball chain. Drag it, tap it or scroll past and it sways; pick a member to slide her card in
-- **Dream packs:** tear open one pack or five at once to pull from 53 photocards (real photos plus official concept cards): dreamy, holo or a rare golden-halo angel card
+- **Dream packs:** tear open one pack or five at once to pull from 55 photocards (real photos plus official concept cards): dreamy, holo or a rare golden-halo angel card
 - **Binder:** tabs for each member and for concept cards; every card you pull is saved in your binder (in your own browser). Tap a card to tilt it in the light and flip it over
 - **Squishy mochi:** press and hold to squish it; it keeps count and changes colour for each member
 - **Albums:** official covers from Super Real Me to Break Even; tap one to flip it to its tracklist
@@ -37,7 +38,7 @@ Save the photo in `images/concepts/`, then add a line to the `PHOTOS` list at th
   - 티비텐 TV10 (CC BY 4.0): moka-2
   - theMEGASTUDY (CC BY 4.0): yunah-2, minju-4, moka-3, wonhee-3, iroha-1
   - K-POPIT 케이팝잇 (CC BY 4.0): yunah-3, minju-1, minju-3, minju-5, minju-6, minju-7, moka-1, moka-4, moka-5, moka-6, moka-7, wonhee-1, wonhee-5, wonhee-6, wonhee-7, iroha-2, iroha-3
-- Concept cards (`images/concepts/<member>-c1…c5.jpg`) and group concept photos (`ily-group-*`, `srm-group-*`, `white-room.jpg`): official photos © BELIFT LAB, shared for non-commercial fan use. Member labels follow the kprofiles concept photo archive.
+- Concept cards (`images/concepts/<member>-c1…c6.jpg`) and group concept photos (`ily-group-*`, `srm-group-*`, `white-room.jpg`): official photos © BELIFT LAB, shared for non-commercial fan use. Member labels for c1–c5 follow the kprofiles concept photo archive; SUPER ME (`superme-*`, `wonhee-c6`, `iroha-c6`), I'LL LIKE YOU TO/WITH (`ily-to-*`, `ily-with-*`) and bomb (`bomb-*`) photos come from THE FIRST TIMES news articles, which name each version.
 - `group-jan2026.jpg`: TV10, CC BY 4.0; `group-canadagoose.jpg` and `group-commute.jpg`: 티비텐, CC BY 3.0, via Wikimedia Commons.
 - `group2.jpg` and `magnetic-musicbank.jpg`: K-POPIT 케이팝잇, CC BY 3.0, via Wikimedia Commons.
 - `magnetic-showcase.jpg`: TV10, CC BY 3.0; `group.jpg`: TV10, CC BY 4.0, via Wikimedia Commons.

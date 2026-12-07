@@ -17,19 +17,21 @@
 <div id="cat" data-svg="cat" aria-hidden="true"></div>
 
 <div class="intro" id="intro">
+  <span class="cloud" style="top:12%;--s:1.2;animation-duration:80s;animation-delay:-20s"></span>
+  <span class="cloud" style="top:62%;--s:.9;animation-duration:95s;animation-delay:-60s"></span>
+  <span class="cloud" style="top:82%;--s:1.4;animation-duration:110s;animation-delay:-5s"></span>
   <button class="env" id="env" type="button" aria-label="Open the letter from ILLIT">
+    <span class="env-wing l" data-svg="wing"></span>
+    <span class="env-wing r" data-svg="wing"></span>
     <span class="env-back"></span>
-    <span class="env-letter"><span>ILLIT</span></span>
+    <span class="env-letter"><span class="lt-halo"></span><b>ILLIT</b><em>a dream letter for GLLIT ♡</em></span>
     <span class="env-front"></span>
     <span class="env-flap"></span>
-    <span class="ribbon-v"></span>
-    <span class="ribbon-h"></span>
-    <span class="bow" data-svg="bow"></span>
-    <span class="stk uni" data-svg="unicorn"></span>
-    <span class="stk moon" data-svg="moon"></span>
+    <span class="seal" data-svg="seal"></span>
     <span class="stk star" data-svg="star"></span>
+    <span class="stk moon" data-svg="moon"></span>
   </button>
-  <p>a letter arrived for you. tap to untie the ribbon ♡</p>
+  <p>a letter floated down from the clouds. tap the heart to open it ♡</p>
 </div>
 
 <main class="page">
@@ -57,6 +59,7 @@
       <span class="hero-sticker a" data-svg="star" aria-hidden="true"></span>
       <span class="hero-sticker b" data-svg="moon" aria-hidden="true"></span>
     </section>
+    <p class="magnet-tip pixel">♡ magnetic ♡ <span>move close and the hearts follow you</span></p>
 
     <div class="hello">
       <h1>hello, GLLIT <em>welcome to the dream</em></h1>
@@ -87,13 +90,13 @@
         </div>
         <div class="pull-side">
           <h3>open a dream pack</h3>
-          <p>Every pack has one card from 53: real photos plus official <b>concept</b> cards. Most are dreamy, some are <b>holo</b>, and a lucky few are <b>angel</b> cards with a golden halo.</p>
+          <p>Every pack has one card from 55: real photos plus official <b>concept</b> cards. Most are dreamy, some are <b>holo</b>, and a lucky few are <b>angel</b> cards with a golden halo.</p>
           <div class="row"><button class="jelly lilac" id="openPack" type="button">Tear it open</button><button class="jelly blue" id="open5" type="button">Open 5 at once ✧</button><button class="jelly" id="again" type="button" hidden>Another pack ♡</button></div>
           <p class="result" id="result" aria-live="polite"></p>
         </div>
       </div>
       <div class="binder">
-        <div class="binder-head"><h3>my binder</h3><span id="binderCount">0 / 53 collected</span></div>
+        <div class="binder-head"><h3>my binder</h3><span id="binderCount">0 / 55 collected</span></div>
         <div class="pills" id="binderTabs" aria-label="Show cards"></div>
         <div class="slots" id="slots"></div>
         <p class="tiny">Tap a card to tilt it in the light and flip it over. Your binder stays in this browser. <button class="linkish" id="clearBinder" type="button" hidden>Empty binder</button></p>
@@ -108,7 +111,7 @@
 
     <section class="sec" id="photos">
       <div class="sec-head"><h2>dream photos ☁</h2><span>tap one to see it bigger</span></div>
-      <div class="pills" id="photoFilter" aria-label="Filter photos"><button class="pill" type="button" data-k="all" aria-pressed="true">All</button><button class="pill" type="button" data-k="concept" aria-pressed="false">Concept photos ✧</button><button class="pill" type="button" data-k="out" aria-pressed="false">Out &amp; about</button></div>
+      <div class="pills" id="photoFilter" aria-label="Filter photos"><button class="pill" type="button" data-k="all" aria-pressed="true">All</button><button class="pill" type="button" data-k="srm" aria-pressed="false">SUPER REAL ME ✧</button><button class="pill" type="button" data-k="ily" aria-pressed="false">I'LL LIKE YOU ♡</button><button class="pill" type="button" data-k="bomb" aria-pressed="false">bomb</button><button class="pill" type="button" data-k="out" aria-pressed="false">Out &amp; about</button></div>
       <div class="string" id="photoList"></div>
     </section>
 

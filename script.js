@@ -30,9 +30,9 @@ const CARDS = [
   ["moka-c1", ...CO], ["moka-c2", ...CO], ["moka-c3", ...CO], ["moka-c4", ...CO], ["moka-c5", ...CO],
   ["wonhee-1", KP, "CC BY 4.0", "2026"], ["wonhee-2", TV, "CC BY 3.0", "Apr 2024"], ["wonhee-3", MS, "CC BY 4.0", "Nov 2025"], ["wonhee-4", TV, "CC BY 3.0", "Mar 2024"],
   ["wonhee-5", KP, "CC BY 4.0", "Oct 2026"], ["wonhee-6", KP, "CC BY 4.0", "May 2026"], ["wonhee-7", KP, "CC BY 4.0", "May 2026"],
-  ["wonhee-c1", ...CO], ["wonhee-c2", ...CO], ["wonhee-c3", ...CO], ["wonhee-c4", ...CO], ["wonhee-c5", ...CO],
+  ["wonhee-c1", ...CO], ["wonhee-c2", ...CO], ["wonhee-c3", ...CO], ["wonhee-c4", ...CO], ["wonhee-c5", ...CO], ["wonhee-c6", ...CO],
   ["iroha-1", MS, "CC BY 4.0", "Nov 2025"], ["iroha-2", KP, "CC BY 4.0", "Aug 2026"], ["iroha-3", KP, "CC BY 4.0", "Aug 2026"],
-  ["iroha-c1", ...CO], ["iroha-c2", ...CO], ["iroha-c3", ...CO], ["iroha-c4", ...CO], ["iroha-c5", ...CO]
+  ["iroha-c1", ...CO], ["iroha-c2", ...CO], ["iroha-c3", ...CO], ["iroha-c4", ...CO], ["iroha-c5", ...CO], ["iroha-c6", ...CO]
 ].map(([id, by, lic, when]) => { const concept = /-c\d$/.test(id); return { id, m: id.split("-")[0], src: concept ? `images/concepts/${id}.jpg` : `images/members/${id}.jpg`, by, lic, when, concept }; });
 const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const cardsOf = m => CARDS.filter(c => c.m === m);
@@ -56,21 +56,42 @@ const ALBUMS = [
 
 /* To add a concept photo: save it in images/concepts/ and add a line here (tag "concept" or "out"). */
 const BL = "Official concept photo © BELIFT LAB";
+const SM = "SUPER ME concept · SUPER REAL ME", TO = "I'LL LIKE YOU · TO version", WI = "I'LL LIKE YOU · WITH version", BO = "bomb concept";
 const PHOTOS = [
-  { src: "images/concepts/white-room.jpg", cap: "In the white room", cr: BL, r: -2, tag: "concept" },
-  { src: "images/concepts/ily-group-1.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 2, tag: "concept" },
-  { src: "images/concepts/ily-group-2.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -1, tag: "concept" },
-  { src: "images/concepts/ily-group-3.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 3, tag: "concept" },
-  { src: "images/concepts/ily-group-4.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -3, tag: "concept" },
-  { src: "images/concepts/ily-group-5.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 1, tag: "concept" },
-  { src: "images/concepts/ily-group-6.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -2, tag: "concept" },
-  { src: "images/concepts/srm-group-4.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 3, tag: "concept" },
-  { src: "images/concepts/srm-group-5.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: -1, tag: "concept" },
-  { src: "images/concepts/srm-group-6.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 2, tag: "concept" },
-  { src: "images/concepts/srm-group-7.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: -3, tag: "concept" },
-  { src: "images/concepts/srm-group-1.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 2, tag: "concept" },
-  { src: "images/concepts/srm-group-2.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: -2, tag: "concept" },
-  { src: "images/concepts/srm-group-3.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 1, tag: "concept" },
+  { src: "images/concepts/superme-1.jpg", cap: SM, cr: BL, r: -2, tag: "srm" },
+  { src: "images/concepts/superme-5.jpg", cap: "Wonhee on a cloud bed · SUPER ME", cr: BL, r: 2, tag: "srm" },
+  { src: "images/concepts/superme-6.jpg", cap: "Iroha and the floral unicorn · SUPER ME", cr: BL, r: -1, tag: "srm" },
+  { src: "images/concepts/superme-4.jpg", cap: SM, cr: BL, r: 3, tag: "srm" },
+  { src: "images/concepts/superme-3.jpg", cap: SM, cr: BL, r: -3, tag: "srm" },
+  { src: "images/concepts/superme-2.jpg", cap: SM, cr: BL, r: 1, tag: "srm" },
+  { src: "images/concepts/superme-7.jpg", cap: SM, cr: BL, r: -2, tag: "srm" },
+  { src: "images/concepts/ily-to-7.jpg", cap: TO, cr: BL, r: 2, tag: "ily" },
+  { src: "images/concepts/ily-to-6.jpg", cap: TO, cr: BL, r: -1, tag: "ily" },
+  { src: "images/concepts/ily-to-1.jpg", cap: TO, cr: BL, r: 3, tag: "ily" },
+  { src: "images/concepts/ily-to-2.jpg", cap: TO, cr: BL, r: -3, tag: "ily" },
+  { src: "images/concepts/ily-to-3.jpg", cap: TO, cr: BL, r: 1, tag: "ily" },
+  { src: "images/concepts/ily-to-4.jpg", cap: TO, cr: BL, r: -2, tag: "ily" },
+  { src: "images/concepts/ily-to-5.jpg", cap: TO, cr: BL, r: 2, tag: "ily" },
+  { src: "images/concepts/ily-with-2.jpg", cap: WI, cr: BL, r: -1, tag: "ily" },
+  { src: "images/concepts/ily-with-1.jpg", cap: WI, cr: BL, r: 3, tag: "ily" },
+  { src: "images/concepts/ily-with-3.jpg", cap: WI, cr: BL, r: -3, tag: "ily" },
+  { src: "images/concepts/bomb-1.jpg", cap: BO, cr: BL, r: 2, tag: "bomb" },
+  { src: "images/concepts/bomb-2.jpg", cap: BO, cr: BL, r: -2, tag: "bomb" },
+  { src: "images/concepts/bomb-3.jpg", cap: BO, cr: BL, r: 1, tag: "bomb" },
+  { src: "images/concepts/white-room.jpg", cap: "In the white room", cr: BL, r: -2, tag: "srm" },
+  { src: "images/concepts/ily-group-1.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 2, tag: "ily" },
+  { src: "images/concepts/ily-group-2.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -1, tag: "ily" },
+  { src: "images/concepts/ily-group-3.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 3, tag: "ily" },
+  { src: "images/concepts/ily-group-4.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -3, tag: "ily" },
+  { src: "images/concepts/ily-group-5.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 1, tag: "ily" },
+  { src: "images/concepts/ily-group-6.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -2, tag: "ily" },
+  { src: "images/concepts/srm-group-4.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 3, tag: "srm" },
+  { src: "images/concepts/srm-group-5.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: -1, tag: "srm" },
+  { src: "images/concepts/srm-group-6.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 2, tag: "srm" },
+  { src: "images/concepts/srm-group-7.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: -3, tag: "srm" },
+  { src: "images/concepts/srm-group-1.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 2, tag: "srm" },
+  { src: "images/concepts/srm-group-2.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: -2, tag: "srm" },
+  { src: "images/concepts/srm-group-3.jpg", cap: "SUPER REAL ME era", cr: "© BELIFT LAB", r: 1, tag: "srm" },
   { src: "images/group-jan2026.jpg", cap: "Dreamy in white, January 2026", cr: "Photo: TV10, CC BY 4.0, via Wikimedia Commons", r: -1, tag: "out" },
   { src: "images/group-canadagoose.jpg", cap: "Photo call, 11 Dec 2024", cr: "Photo: 티비텐, CC BY 3.0, via Wikimedia Commons", r: 2, tag: "out" },
   { src: "images/group-commute.jpg", cap: "On the way to the radio, 26 Mar 2024", cr: "Photo: 티비텐, CC BY 3.0, via Wikimedia Commons", r: -2, tag: "out" },
@@ -78,7 +99,7 @@ const PHOTOS = [
   { src: "images/magnetic-showcase.jpg", cap: "Magnetic debut week, 26 Mar 2024", cr: "Photo: TV10, CC BY 3.0, via Wikimedia Commons", r: -3, tag: "out" },
   { src: "images/magnetic-musicbank.jpg", cap: "Heart hands, Music Bank, 29 Mar 2024", cr: "Photo: K-POPIT 케이팝잇, CC BY 3.0, via Wikimedia Commons", r: 3, tag: "out" },
   { src: "images/group2.jpg", cap: "Off to the 2024 MAMA Awards", cr: "Photo: K-POPIT 케이팝잇, CC BY 3.0, via Wikimedia Commons", r: -1, tag: "out" },
-  { src: "images/covers/super-real-me.jpg", cap: "Super Real Me cover", cr: "Album cover © BELIFT LAB", r: 2, tag: "concept" }
+  { src: "images/covers/super-real-me.jpg", cap: "Super Real Me cover", cr: "Album cover © BELIFT LAB", r: 2, tag: "srm" }
 ];
 
 /* ================= drawings ================= */
@@ -96,6 +117,14 @@ const SVG = {
   satin: `<svg viewBox="0 0 160 130"><g stroke="#ead9df" stroke-width="2" stroke-linejoin="round"><path d="M80 40C58 6 12 4 10 34c-2 24 34 30 70 14z" fill="#fff"/><path d="M80 40C102 6 148 4 150 34c2 24-34 30-70 14z" fill="#fff"/><path d="M74 50L44 112l18-6 10 12 8-62zM86 50l30 62-18-6-10 12-8-62z" fill="#fbf7f8"/></g><path d="M24 30c12-14 34-10 48 6M136 30c-12-14-34-10-48 6" stroke="#fbe1e8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 42c10 6 26 8 40 4M130 42c-10 6-26 8-40 4M60 100l10-40M100 100L90 60" stroke="#f1e4e8" stroke-width="2" fill="none"/><rect x="68" y="32" width="24" height="24" rx="10" fill="#fff" stroke="#ead9df" stroke-width="2"/><path d="M73 38c3-2 8-2 12 0" stroke="#fbe1e8" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 56v16" stroke="#e3c46a" stroke-width="2"/><circle cx="80" cy="72" r="2.5" fill="#f3dc8e"/><path d="M80 106c-14-9-20-16-20-23 0-6 5-10 10-10 4 0 7 2 10 6 3-4 6-6 10-6 5 0 10 4 10 10 0 7-6 14-20 23z" fill="#f4a3bf" stroke="#fff" stroke-width="3"/><path d="M67 82c1-3 3-5 6-5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
   mochi: `<svg viewBox="0 0 130 112"><defs><radialGradient id="mg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" style="stop-color:var(--mc, #fbe4ea)"/></radialGradient></defs><ellipse cx="65" cy="106" rx="44" ry="5" fill="#e7d9de" opacity=".7"/><ellipse cx="65" cy="10" rx="20" ry="6" fill="none" stroke="#f2d36b" stroke-width="3"/><path d="M10 90C4 58 30 20 65 20s61 38 55 70c-2 10-20 14-55 14S12 100 10 90z" fill="url(#mg)" stroke="#efdfe5" stroke-width="2"/><path d="M30 46c6-10 16-16 26-17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="74" rx="9" ry="5" fill="#f7c3d0" opacity=".8"/><ellipse cx="92" cy="74" rx="9" ry="5" fill="#f7c3d0" opacity=".8"/><g class="e1" fill="#4b4858"><circle cx="48" cy="64" r="4"/><circle cx="82" cy="64" r="4"/><circle cx="49.5" cy="62.5" r="1.3" fill="#fff"/><circle cx="83.5" cy="62.5" r="1.3" fill="#fff"/></g><g class="e2" stroke="#4b4858" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M42 59l9 5-9 5M88 59l-9 5 9 5"/></g><path d="M58 74q3.5 4 7 0 3.5 4 7 0" stroke="#4b4858" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`
 };
+/* fluffy angel wing: rows of rounded feathers under a cloud of coverts */
+SVG.wing = (() => {
+  const pri = Array.from({ length: 6 }, (_, i) => { const x = 102 - i * 12, y = 40 + i * 2.2, ry = 18 + i * 2.6; return `<ellipse cx="${x}" cy="${(y + ry * .55).toFixed(1)}" rx="8.5" ry="${ry.toFixed(1)}" transform="rotate(${15 + i * 6} ${x} ${y.toFixed(1)})"/>`; }).join("");
+  const sec = Array.from({ length: 5 }, (_, i) => { const x = 106 - i * 13, y = 32 + i * 1.5, ry = 12 + i * 2; return `<ellipse cx="${x}" cy="${(y + ry * .5).toFixed(1)}" rx="9.5" ry="${ry}" transform="rotate(${10 + i * 6} ${x} ${y})"/>`; }).join("");
+  const cov = k => Array.from({ length: 7 }, (_, i) => `<circle cx="${114 - i * 12}" cy="${(24 + i * 1.6).toFixed(1)}" r="${(11.5 - i * .7 - k).toFixed(1)}"/>`).join("");
+  return `<svg viewBox="0 0 126 112"><g fill="#fff" stroke="#e2e0f1" stroke-width="1.6">${pri}</g><g fill="#fdfcff" stroke="#e7e3f3" stroke-width="1.5">${sec}</g><g fill="#fff" stroke="#e9e4f3" stroke-width="1.6">${cov(0)}</g><g fill="#fff">${cov(1.6)}</g><g fill="#fbe1e8" opacity=".9"><circle cx="92" cy="26" r="3.2"/><circle cx="70" cy="30" r="2.4"/></g><path d="M108 18c-3-4-9-1-6 4l6 5 6-5c3-5-3-8-6-4z" fill="#f4a3bf"/></svg>`;
+})();
+SVG.seal = `<svg viewBox="0 0 80 74"><path d="M40 70C14 52 2 38 2 22 2 10 11 2 22 2c8 0 14 4 18 11C44 6 50 2 58 2c11 0 20 8 20 20 0 16-12 30-38 48z" fill="#f4a3bf" stroke="#fff" stroke-width="4"/><path d="M40 58C22 45 14 35 14 24c0-6 4-11 10-11 6 0 11 4 16 12 5-8 10-12 16-12 6 0 10 5 10 11 0 11-8 21-26 34z" fill="#f7b8cb"/><path d="M20 18c3-4 8-5 12-3" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="40" y="42" text-anchor="middle" font-family="DotGothic16, monospace" font-size="13" fill="#fff">ILLIT</text></svg>`;
 const draw = root => root.querySelectorAll("[data-svg]").forEach(el => { el.innerHTML = SVG[el.dataset.svg] || ""; });
 
 /* ================= helpers ================= */
@@ -403,15 +432,16 @@ if (page === "home") {
     env.addEventListener("click", () => {
       if (env.classList.contains("open")) return;
       env.classList.add("open");
-      burstAt(env, 18, true, 80);
-      setTimeout(() => { close(); toast("✧ welcome to the dream, GLLIT"); }, 1400);
+      burstAt(env.querySelector(".seal"), 22, true, 90);
+      setTimeout(() => burstAt(env, 16, true, 140), 900);
+      setTimeout(() => { close(); toast("✧ welcome to the dream, GLLIT"); }, 2300);
     });
     addEventListener("keydown", e => { if (e.key === "Escape" && document.body.contains(intro)) close(); });
   }
 
   /* hero: dreamy crossfade through concept photos */
   {
-    const halo = $(".hero .halo"), SLIDES = ["images/concepts/white-room.jpg", "images/concepts/ily-group-3.jpg", "images/concepts/ily-group-1.jpg", "images/concepts/ily-group-2.jpg", "images/concepts/ily-group-6.jpg"];
+    const halo = $(".hero .halo"), SLIDES = ["images/concepts/white-room.jpg", "images/concepts/superme-1.jpg", "images/concepts/superme-5.jpg", "images/concepts/ily-to-7.jpg", "images/concepts/superme-6.jpg", "images/concepts/ily-to-6.jpg", "images/concepts/superme-7.jpg"];
     if (halo && !reduced) {
       halo.insertAdjacentHTML("beforeend", SLIDES.slice(1).map(s => `<img class="slide" src="${s}" alt="" loading="lazy">`).join(""));
       const imgs = [halo.querySelector("img"), ...halo.querySelectorAll(".slide")];
@@ -419,6 +449,42 @@ if (page === "home") {
       setInterval(() => { if (document.hidden) return; imgs[k].classList.remove("on"); k = (k + 1) % imgs.length; imgs[k].classList.add("on"); }, 5200);
       imgs[0].classList.add("on");
       halo.classList.add("slideshow");
+    }
+  }
+
+  /* magnetic hearts: they drift to your cursor or finger like magnets */
+  {
+    const hero = $(".hero");
+    if (hero && !reduced) {
+      const box = document.createElement("div"); box.className = "magnets"; box.setAttribute("aria-hidden", "true");
+      const HS = Array.from({ length: 14 }, (_, i) => ({ hx: 6 + (i * 37 % 88), hy: 8 + (i * 53 % 84), x: 0, y: 0, vx: 0, vy: 0, el: null, c: i % 3 === 0 ? "#9ec9f2" : i % 3 === 1 ? "#f4a3bf" : "#c8aaf2" }));
+      box.innerHTML = HS.map(h => `<span class="mag" style="left:${h.hx}%;top:${h.hy}%;--c:${h.c}"></span>`).join("");
+      hero.appendChild(box);
+      HS.forEach((h, i) => { h.el = box.children[i]; });
+      let px = -1e4, py = -1e4, strong = 0, run = false, on = true;
+      const move = e => { const r = hero.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; start(); };
+      addEventListener("pointermove", move, { passive: true });
+      hero.addEventListener("pointerdown", e => { move(e); strong = 1; burst(e.clientX, e.clientY, 8, true); });
+      addEventListener("pointerup", () => { strong = 0; });
+      new IntersectionObserver(([en]) => { on = en.isIntersecting; if (on) start(); }).observe(hero);
+      let last = 0;
+      const step = now => {
+        const dt = last ? Math.min(.033, (now - last) / 1000) : .016; last = now;
+        const r = hero.getBoundingClientRect(); let moving = false;
+        HS.forEach(h => {
+          const hx = h.hx / 100 * r.width, hy = h.hy / 100 * r.height, cx = hx + h.x, cy = hy + h.y;
+          const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy), reach = strong ? 520 : 170;
+          let fx = -26 * h.x, fy = -26 * h.y;
+          if (d < reach && d > 8) { const f = (strong ? 2600 : 1500) * (1 - d / reach); fx += dx / d * f; fy += dy / d * f; }
+          h.vx = (h.vx + fx * dt) * .9; h.vy = (h.vy + fy * dt) * .9; h.x += h.vx * dt; h.y += h.vy * dt;
+          h.el.style.transform = `translate(${h.x.toFixed(1)}px,${h.y.toFixed(1)}px) rotate(${(h.vx * .05).toFixed(1)}deg)`;
+          if (Math.abs(h.vx) + Math.abs(h.vy) + Math.abs(h.x) + Math.abs(h.y) > .5) moving = true;
+        });
+        run = on && (moving || px > -1e3);
+        if (run) requestAnimationFrame(step); else last = 0;
+      };
+      function start() { if (!run && on) { run = true; requestAnimationFrame(step); } }
+      addEventListener("pointerleave", () => { px = py = -1e4; });
     }
   }
 
