@@ -484,7 +484,7 @@ body.night .sky::before { content: ""; position: absolute; right: 8%; top: 7%; w
 .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* the lightstick cursor */
-html.ls-cursor, html.ls-cursor * { cursor: url(images/lightstick/lightstick-cursor.png) 8 3, auto !important; }
+html.ls-cursor, html.ls-cursor * { cursor: url(images/lightstick/lightstick-cursor.png) 7 3, auto !important; }
 html.ls-cursor :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]), textarea) { cursor: text !important; }
 .ls-glow { position: fixed; left: 0; top: 0; z-index: 86; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none; opacity: 0; background: radial-gradient(circle, #fff 0 10%, color-mix(in srgb, var(--ls) 85%, #fff) 28%, color-mix(in srgb, var(--ls) 40%, transparent) 52%, transparent 70%); mix-blend-mode: multiply; transition: opacity .3s; }
 .ls-glow::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: inherit; transition: scale .25s cubic-bezier(.3, 1.6, .5, 1); }
@@ -528,7 +528,7 @@ svg .tw { transform-box: fill-box; transform-origin: center; animation: twinkle 
   background: radial-gradient(70% 50% at 50% 30%, color-mix(in srgb, var(--ls) 30%, transparent), transparent 70%), radial-gradient(120% 60% at 50% 110%, #f6b9d6 0, #a98ad8 35%, transparent 70%), linear-gradient(180deg, #1d1838 0, #2d2658 45%, #574488 100%);
   box-shadow: inset 0 0 0 3px #ffffff40, inset 0 -40px 60px -30px #ffffff50, 0 24px 50px -24px #4b3a7a; transition: background .6s; }
 .ls-stars i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px #fff; animation: twinkle 3s ease-in-out infinite; }
-.ls-big { all: unset; position: absolute; left: 50%; bottom: 4%; width: clamp(96px, 14vw, 140px); margin-left: calc(clamp(96px, 14vw, 140px) / -2); aspect-ratio: 162 / 520; transform-origin: 50% 96%; z-index: 3; cursor: pointer; --wave: 0; will-change: transform; }
+.ls-big { all: unset; position: absolute; left: 50%; bottom: 4%; width: clamp(96px, 14vw, 140px); margin-left: calc(clamp(96px, 14vw, 140px) / -2); aspect-ratio: 345 / 1061; transform-origin: 50% 96%; z-index: 3; cursor: pointer; --wave: 0; will-change: transform; }
 .ls-big:focus-visible { outline: 3px dashed #fff; outline-offset: 8px; border-radius: 20px; }
 .ls-big img { position: relative; z-index: 2; display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; filter: drop-shadow(0 0 8px #ffffff90); }
 .ls-dome { position: absolute; z-index: 3; left: 8%; right: 8%; top: 6%; height: 28%; border-radius: 48% 48% 20% 20%; pointer-events: none; mix-blend-mode: screen;
@@ -649,7 +649,7 @@ html { overflow-x: clip; }
 @keyframes rainbowSlide { to { background-position: 0 0, 300% 0; } }
 
 /* ---- winged lightstick ---- */
-.wls { --w: 60px; position: relative; display: inline-block; width: var(--w); aspect-ratio: 162 / 520; vertical-align: middle; }
+.wls { --w: 60px; position: relative; display: inline-block; width: var(--w); aspect-ratio: 345 / 1061; vertical-align: middle; }
 .wls img { position: relative; z-index: 2; display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 6px #fff) drop-shadow(0 8px 10px #8a6fc040); user-select: none; -webkit-user-drag: none; }
 .wls .wl { position: absolute; z-index: 1; top: -2%; width: 170%; animation: wflapL 1.4s ease-in-out infinite; filter: drop-shadow(0 4px 6px #8f7fc850); }
 .wls .wl svg { display: block; width: 100%; overflow: visible; }
@@ -803,3 +803,17 @@ body.magical .pol { box-shadow: 0 0 0 3px #fff, 0 0 18px 2px #f7cdd8aa, 0 14px 2
 .mk-sign span { color: #f4a3bf; }
 @media (max-width: 600px) { .mk-badge { left: 8px; bottom: 10px; scale: .85; transform-origin: left bottom; } .mk-badge:hover { scale: .9; } }
 @media (prefers-reduced-motion: reduce) { .mk-badge, .mk-w, .mk-txt i { animation: none !important; } }
+
+/* ---- performance ---- */
+/* sections scrolled out of view stop animating */
+.zz, .zz * { animation-play-state: paused !important; }
+/* the grain stays still: it covered the whole screen and repainted every frame */
+.grain { animation: none; inset: 0; }
+/* no live blur behind the big letter card: it re-blurred the moving sky every frame */
+.letter { -webkit-backdrop-filter: none; backdrop-filter: none; background: #fffffff0; }
+body.night .letter { background: #fbf8fff2; }
+/* magical sky: slide a big gradient layer (GPU) instead of repainting the whole screen */
+body.magical .sky::after { inset: -60%; background-size: 100% 100%; animation: magicSky2 14s ease-in-out infinite; }
+@keyframes magicSky2 { 50% { translate: 18% 18%; } }
+/* magical halo: keep the big glow still instead of repainting its shadows every frame */
+body.magical .halo { animation: none; }

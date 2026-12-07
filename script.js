@@ -348,6 +348,12 @@ let transform = null;
   }
 }
 
+/* ================= performance: pause what you can't see ================= */
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle("zz", !en.isIntersecting)), { rootMargin: "200px 0px" });
+  $$(".page section, .page footer").forEach(s => io.observe(s));
+}
+
 /* ================= mikey0000's little signature ================= */
 {
   const wingSm = `<svg viewBox="0 0 24 16" aria-hidden="true"><path d="M23 9C18 1 8 0 1 3c3 1 4 2 4 3-2 0-3 1-3 2 2 0 3 1 3 2-1 0-2 1-1 2 5 1 13 1 19-3z" fill="#fff" stroke="#d9a3e0" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
@@ -371,6 +377,19 @@ function burst(x, y, n = 10, hearts = false, far = 40) {
     setTimeout(() => sp.remove(), 900);
   }
 }
+/* cached element positions. Reading layout (getBoundingClientRect) inside pointermove or an
+   animation loop forced the browser to restyle every running animation first: ~40ms a time. */
+const rectOf = (() => {
+  const m = new Map(), clear = () => m.clear();
+  addEventListener("resize", clear);
+  if ("ResizeObserver" in window) new ResizeObserver(clear).observe(document.body);
+  return el => {
+    let c = m.get(el);
+    if (!c) { const b = el.getBoundingClientRect(); c = [b.left + scrollX, b.top + scrollY, b.width, b.height]; m.set(el, c); }
+    const left = c[0] - scrollX, top = c[1] - scrollY;
+    return { left, top, width: c[2], height: c[3], right: left + c[2], bottom: top + c[3] };
+  };
+})();
 const burstAt = (el, n, hearts, far) => { const b = el.getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2, n, hearts, far); };
 addEventListener("pointerdown", e => { if (e.target.closest("input,textarea,dialog,.swing")) return; burst(e.clientX, e.clientY, 8, !!e.target.closest(SQ)); });
 
@@ -415,7 +434,8 @@ const LS = {
 LS.paint();
 {
   let rafA = 0;
-  const auroraTick = () => { LS.hue = (LS.hue + 1.2) % 360; LS.paint(); rafA = LS.aurora && !reduced ? requestAnimationFrame(auroraTick) : 0; };
+  /* --ls lives on <html>, so each change restyles the whole page: step it 10x a second, not every frame */
+  const auroraTick = () => { LS.hue = (LS.hue + 9) % 360; if (!document.hidden) LS.paint(); rafA = LS.aurora && !reduced ? setTimeout(auroraTick, 110) : 0; };
   LS.subs.add(() => { if (LS.aurora && !rafA) auroraTick(); });
   if (LS.aurora) auroraTick();
 }
@@ -448,7 +468,13 @@ LS.paint();
     document.addEventListener("mouseleave", () => glow.classList.remove("on"));
   }
   /* the spotlight for concert mode follows any pointer */
-  addEventListener("pointermove", e => { const s = document.documentElement.style; s.setProperty("--px", e.clientX + "px"); s.setProperty("--py", e.clientY + "px"); }, { passive: true });
+  /* (written to the shade itself, once a frame and only in concert mode: writing it on <html> restyled the whole page on every mouse move) */
+  let spot = 0, spx = 0, spy = 0;
+  addEventListener("pointermove", e => {
+    if (!document.body.classList.contains("concert")) return;
+    spx = e.clientX; spy = e.clientY;
+    if (!spot) spot = requestAnimationFrame(() => { spot = 0; const el = $(".concert-dark"); if (el) { el.style.setProperty("--px", spx + "px"); el.style.setProperty("--py", spy + "px"); } });
+  }, { passive: true });
 }
 
 /* ================= stickers you can play with ================= */
@@ -515,13 +541,15 @@ $("#inspFlip").addEventListener("click", flipInsp);
 $("#inspClose").addEventListener("click", () => insp.close());
 $("#inspHold").addEventListener("click", () => { insp.close(); if (holder && inspCard) { holder.set(inspCard.id); holder.el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); } });
 insp.addEventListener("click", e => { if (e.target === insp) insp.close(); });
+let tiltBox = null;
+tilt.addEventListener("pointerenter", () => { tiltBox = null; });
 tilt.addEventListener("pointermove", e => {
-  const b = tilt.getBoundingClientRect(), x = clamp((e.clientX - b.left) / b.width, 0, 1), y = clamp((e.clientY - b.top) / b.height, 0, 1);
+  const b = tiltBox || (tiltBox = tilt.getBoundingClientRect()), x = clamp((e.clientX - b.left) / b.width, 0, 1), y = clamp((e.clientY - b.top) / b.height, 0, 1);
   if (!reduced) tilt.style.transform = `rotateX(${((.5 - y) * 26).toFixed(1)}deg) rotateY(${((x - .5) * 30).toFixed(1)}deg)`;
   const pc = tilt.querySelector(".pc"); if (!pc) return;
   pc.style.setProperty("--mx", (x * 100).toFixed(0) + "%"); pc.style.setProperty("--my", (y * 100).toFixed(0) + "%"); pc.style.setProperty("--hx", (x * 100).toFixed(0) + "%");
 });
-tilt.addEventListener("pointerleave", () => { tilt.style.transform = ""; });
+tilt.addEventListener("pointerleave", () => { tilt.style.transform = ""; tiltBox = null; });
 
 /* ================= the swaying photocard holder ================= */
 function scallop(cx, cy, a, b, n, pow = 4) {
@@ -620,8 +648,8 @@ function makeHolder(mount, startId, onChange) {
   sw.addEventListener("pointerup", up); sw.addEventListener("pointercancel", up);
 
   if (fine) addEventListener("pointermove", e => {
-    if (drag) return;
-    const r = hang.getBoundingClientRect();
+    if (drag || !on) return;
+    const r = rectOf(hang);
     if (e.clientX > r.left - 20 && e.clientX < r.right + 20 && e.clientY > r.top && e.clientY < r.bottom) { w -= e.movementX * .9; start(); }
   });
   let lastY = scrollY;
@@ -688,7 +716,7 @@ if (page === "home") {
       hero.appendChild(box);
       HS.forEach((h, i) => { h.el = box.children[i]; });
       let px = -1e4, py = -1e4, strong = 0, run = false, on = true;
-      const move = e => { const r = hero.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; start(); };
+      const move = e => { if (!on && e.type === "pointermove") return; const r = rectOf(hero); px = e.clientX - r.left; py = e.clientY - r.top; start(); };
       addEventListener("pointermove", move, { passive: true });
       hero.addEventListener("pointerdown", e => { move(e); strong = 1; burst(e.clientX, e.clientY, 8, true); });
       addEventListener("pointerup", () => { strong = 0; });
@@ -696,7 +724,7 @@ if (page === "home") {
       let last = 0;
       const step = now => {
         const dt = last ? Math.min(.033, (now - last) / 1000) : .016; last = now;
-        const r = hero.getBoundingClientRect(); let moving = false;
+        const r = rectOf(hero); let moving = false;
         HS.forEach(h => {
           const hx = h.hx / 100 * r.width, hy = h.hy / 100 * r.height, cx = hx + h.x, cy = hy + h.y;
           const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy), reach = strong ? 520 : 170;
@@ -737,7 +765,7 @@ if (page === "home") {
 
       let ang = 0, va = 0, tgt = 0, power = 0, dragging = false, moved = 0, last = 0, run = false, on = false, cheers = store.get("illitCheers", 0);
       const hist = new Float32Array(90); let hi = 0;
-      const aim = e => { const r = stage.getBoundingClientRect(); tgt = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * .36), -1, 1) * 34; start(); };
+      const aim = e => { const r = rectOf(stage); tgt = clamp((e.clientX - (r.left + r.width / 2)) / (r.width * .36), -1, 1) * 34; start(); };
       stage.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || dragging) { moved += Math.abs(e.movementX || 0); aim(e); } });
       stage.addEventListener("pointerleave", () => { if (!dragging) tgt = 0; });
       stage.addEventListener("pointerdown", e => { dragging = true; moved = 0; aim(e); });
