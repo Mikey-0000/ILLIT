@@ -348,6 +348,16 @@ let transform = null;
   }
 }
 
+/* ================= mikey0000's little signature ================= */
+{
+  const wingSm = `<svg viewBox="0 0 24 16" aria-hidden="true"><path d="M23 9C18 1 8 0 1 3c3 1 4 2 4 3-2 0-3 1-3 2 2 0 3 1 3 2-1 0-2 1-1 2 5 1 13 1 19-3z" fill="#fff" stroke="#d9a3e0" stroke-width="1.8" stroke-linejoin="round"/></svg>`;
+  document.body.insertAdjacentHTML("beforeend", `<button class="mk-badge" type="button" aria-label="Site made by mikey0000"><span class="mk-w l">${wingSm}</span><span class="mk-halo"></span><span class="mk-txt">made by <b>mikey0000</b> <i>♡</i></span><span class="mk-w r">${wingSm}</span></button>`);
+  const mk = $(".mk-badge"), says = ["hi from mikey0000 ♡", "thanks for visiting ✧", "made with love by a GLLIT", "stay magical ☁", "ILLIT forever ♡"];
+  let n = 0;
+  mk.addEventListener("click", () => { const r = mk.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 14, true, 90); toast(says[n++ % says.length]); mk.classList.remove("boing"); void mk.offsetWidth; mk.classList.add("boing"); });
+  $$("footer").forEach(f => f.insertAdjacentHTML("beforeend", `<p class="mk-sign">✧ site made with <span>♡</span> by <b>mikey0000</b> ✧</p>`));
+}
+
 /* ================= sparkles + hearts ================= */
 const COLORS = ["#f7cdd8", "#c8aaf2", "#f2d36b", "#cfe2f7", "#ffffff"];
 function burst(x, y, n = 10, hearts = false, far = 40) {
@@ -1035,7 +1045,7 @@ if (page === "home") {
       try { await document.fonts.load('400 56px "DotGothic16"'); } catch (e) {}
       g.fillStyle = "#4b4858"; g.font = '400 56px "DotGothic16", monospace'; g.textAlign = "center"; g.textBaseline = "middle";
       g.fillText(cap.value.trim() || "ILLIT ♡", W / 2, 1172);
-      g.font = '400 22px "DotGothic16", monospace'; g.fillStyle = "#a59fb5"; g.fillText("dream photo · © BELIFT LAB · decorated by a GLLIT", W / 2, 1268);
+      g.font = '400 22px "DotGothic16", monospace'; g.fillStyle = "#a59fb5"; g.fillText("dream photo · © BELIFT LAB · decorated by a GLLIT · mikey0000", W / 2, 1268);
       for (const it of items) {
         const im = await stickerImg(it.k); if (!im) continue;
         const w = (BASE[it.k.split(":")[0]] || 16) * it.s / 100 * W, h = w * im.height / im.width;

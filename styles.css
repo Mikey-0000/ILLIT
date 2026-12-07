@@ -778,3 +778,28 @@ body.magical .pol { box-shadow: 0 0 0 3px #fff, 0 0 18px 2px #f7cdd8aa, 0 14px 2
   .tray-btn { padding: 5px; border-radius: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .tfx { display: none; } .wls .wl, .wls-btn .wls { animation: none !important; } }
+
+/* ---- mikey0000 signature ---- */
+.mk-badge { all: unset; box-sizing: border-box; position: fixed; left: 16px; bottom: 16px; z-index: 75; cursor: pointer; display: flex; align-items: center; gap: 2px; rotate: -5deg; animation: mkBob 3.2s ease-in-out infinite; filter: drop-shadow(0 6px 10px #8a6fc038); }
+.mk-txt { position: relative; z-index: 1; padding: 6px 13px 7px; border-radius: 999px; font: 400 14px/1 "DotGothic16", monospace; letter-spacing: .02em; color: #9a86c4; background: radial-gradient(120% 90% at 30% 15%, #fff 0 22%, transparent 55%), linear-gradient(115deg, #fde3ec, #efe4ff 50%, #def0fb); box-shadow: inset 0 0 0 2px #fff, inset 0 -3px 6px #c8aaf233; }
+.mk-txt b { font-weight: 400; color: #ec8db1; }
+.mk-txt i { font-style: normal; color: #f4a3bf; display: inline-block; animation: mkBeat 1.6s ease-in-out infinite; }
+.mk-halo { position: absolute; z-index: 2; left: 50%; top: -6px; width: 30px; height: 8px; margin-left: -15px; border-radius: 50%; border: 2px solid #f6dc8a; box-shadow: 0 0 6px #fff3c4, inset 0 0 3px #fff3c4; }
+.mk-w { width: 28px; margin-top: -8px; display: block; transform-origin: 100% 60%; animation: mkFlap 1.3s ease-in-out infinite; }
+.mk-w svg { display: block; width: 100%; }
+.mk-w.r { transform-origin: 0 60%; animation-name: mkFlapR; }
+.mk-w.r svg { transform: scaleX(-1); }
+.mk-badge:hover { scale: 1.08; }
+.mk-badge:hover .mk-w { animation-duration: .45s; }
+.mk-badge:focus-visible .mk-txt { outline: 2px dashed var(--ink); outline-offset: 3px; }
+.mk-badge.boing { animation: mkBoing .5s cubic-bezier(.3, 1.8, .5, 1), mkBob 3.2s ease-in-out .5s infinite; }
+@keyframes mkBob { 50% { translate: 0 -4px; } }
+@keyframes mkFlap { 50% { rotate: 16deg; } }
+@keyframes mkFlapR { 50% { rotate: -16deg; } }
+@keyframes mkBeat { 15%, 45% { scale: 1.3; } 30% { scale: 1; } }
+@keyframes mkBoing { 0% { scale: 1; } 35% { scale: 1.25 .85; } 70% { scale: .92 1.1; } 100% { scale: 1; } }
+.mk-sign { margin-top: 14px; font: 400 14px "DotGothic16", monospace; color: #a59fb5; }
+.mk-sign b { font-weight: 400; color: #ec8db1; }
+.mk-sign span { color: #f4a3bf; }
+@media (max-width: 600px) { .mk-badge { left: 8px; bottom: 10px; scale: .85; transform-origin: left bottom; } .mk-badge:hover { scale: .9; } }
+@media (prefers-reduced-motion: reduce) { .mk-badge, .mk-w, .mk-txt i { animation: none !important; } }
