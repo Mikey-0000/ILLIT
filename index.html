@@ -40,9 +40,11 @@
     </header>
     <nav class="tabs" aria-label="Sections">
       <a class="jelly" href="#members">Members</a>
+      <a class="jelly lilac" href="#cards">Photocards</a>
       <a class="jelly blue" href="#albums">Albums</a>
       <a class="jelly lilac" href="#photos">Dream photos</a>
       <a class="jelly blue" href="#wish">Wish jar</a>
+      <a class="jelly lilac" href="#mochi-sec">Mochi</a>
       <a class="jelly" href="#music">Music box</a>
     </nav>
 
@@ -57,12 +59,43 @@
 
     <div class="hello">
       <h1>hello, GLLIT <em>welcome to the dream</em></h1>
-      <p>Yunah, Minju, Moka, Wonhee and Iroha: five magical girls in soft white. Tap a member to visit her page, squish an album to see its tracks, and leave a wish before you wake up.</p>
+      <p>Yunah, Minju, Moka, Wonhee and Iroha: five magical girls in soft white. Visit each member, hang a photocard in your lace holder, tear open dream packs to fill your binder, squish the mochi and leave a wish before you wake up.</p>
     </div>
 
     <section class="sec" id="members">
       <div class="sec-head"><h2>members ✧</h2><span>tap a bubble to visit her page</span></div>
       <div class="members" id="memberList"></div>
+    </section>
+
+    <section class="sec" id="cards">
+      <div class="sec-head"><h2>photocards ♡</h2><span>drag the holder and watch it sway</span></div>
+      <div class="pc-stage">
+        <div id="holderMount"></div>
+        <div class="pc-side">
+          <h3>my photocard holder</h3>
+          <p>Lace, pearls, fluffy heart wings and a satin bow. Pick a member to slide her card in; tap her again for her next card.</p>
+          <div class="chips" id="chips"></div>
+          <button class="jelly blue" id="closer" type="button">Look closer ✧</button>
+          <p class="tiny">Tip: drag it sideways, tap it, or just scroll past and it swings.</p>
+        </div>
+      </div>
+      <div class="pull">
+        <div class="pack-zone">
+          <button class="pack" id="pack" type="button" aria-label="Tear open a dream pack"><span class="tear" aria-hidden="true"></span><span><b>ILLIT</b><small>dream pack · 1 card</small></span></button>
+          <div class="reveal" id="reveal" role="button" tabindex="0"></div>
+        </div>
+        <div class="pull-side">
+          <h3>open a dream pack</h3>
+          <p>Every pack has one real photo card. Most are dreamy, some are <b>holo</b>, and a lucky few are <b>angel</b> cards with a golden halo.</p>
+          <div class="row"><button class="jelly lilac" id="openPack" type="button">Tear it open</button><button class="jelly" id="again" type="button" hidden>Another pack ♡</button></div>
+          <p class="result" id="result" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="binder">
+        <div class="binder-head"><h3>my binder</h3><span id="binderCount">0 / 18 collected</span></div>
+        <div class="slots" id="slots"></div>
+        <p class="tiny">Tap a card to tilt it in the light and flip it over. Your binder stays in this browser. <button class="linkish" id="clearBinder" type="button" hidden>Empty binder</button></p>
+      </div>
     </section>
 
     <section class="sec" id="albums">
@@ -92,6 +125,17 @@
       </div>
     </section>
 
+    <section class="sec" id="mochi-sec">
+      <div class="mochi-box">
+        <button class="mochi" id="mochi" type="button" aria-label="Squish the mochi" data-svg="mochi"></button>
+        <div>
+          <h3>squishy mochi</h3>
+          <p>A little angel mochi. Press and hold to squish it, let go and watch it wobble. It changes colour for each member.</p>
+          <p class="count" id="mochiCount" aria-live="polite">0 squishes so far</p>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="music">
       <div class="music">
         <div class="cd" id="cd" aria-hidden="true"></div>
@@ -108,7 +152,7 @@
 
     <footer>
       <p>An unofficial fan site made with love by a GLLIT. Not affiliated with ILLIT, BELIFT LAB or HYBE.</p>
-      <p>Album covers and concept photos © BELIFT LAB, shared for non-commercial fan use. Other photos from Wikimedia Commons (credits on each photo).</p>
+      <p>Album covers and concept photos © BELIFT LAB, shared for non-commercial fan use. Member photos and photocards are from Wikimedia Commons under CC BY licences (credits on the back of each card and on each member page).</p>
     </footer>
   </article>
 </main>

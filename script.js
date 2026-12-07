@@ -14,7 +14,21 @@ const MEMBERS = [
   { id: "iroha", n: "Iroha", ko: "이로하", ja: "いろは", c: "#cfeee2", from: "Japan",
     hl: ["La Roche-Posay Tone Up UV ambassador with Moka (February 2025)"] }
 ];
-const PORTRAIT_CREDIT = "Photo: K-POPIT 케이팝잇, CC BY 3.0, via Wikimedia Commons";
+const MEM = Object.fromEntries(MEMBERS.map(m => [m.id, m]));
+
+/* Photocards: real photos from Wikimedia Commons. [id, photographer, licence, when] */
+const KP = "K-POPIT 케이팝잇", TV = "TV10", MS = "theMEGASTUDY";
+const CARDS = [
+  ["yunah-1", TV, "CC BY 3.0", "Feb 2024"], ["yunah-2", MS, "CC BY 4.0", "Nov 2025"], ["yunah-3", KP, "CC BY 4.0", "Oct 2026"],
+  ["minju-1", KP, "CC BY 4.0", "Jul 2026"], ["minju-2", TV, "CC BY 3.0", "Feb 2024"], ["minju-3", KP, "CC BY 4.0", "Jul 2026"], ["minju-4", MS, "CC BY 4.0", "Nov 2025"],
+  ["moka-1", KP, "CC BY 4.0", "Feb 2026"], ["moka-2", "티비텐 TV10", "CC BY 4.0", "Estée Lauder"], ["moka-3", MS, "CC BY 4.0", "Nov 2025"], ["moka-4", KP, "CC BY 4.0", "Feb 2026"],
+  ["wonhee-1", KP, "CC BY 4.0", "2026"], ["wonhee-2", TV, "CC BY 3.0", "Apr 2024"], ["wonhee-3", MS, "CC BY 4.0", "Nov 2025"], ["wonhee-4", TV, "CC BY 3.0", "Mar 2024"],
+  ["iroha-1", MS, "CC BY 4.0", "Nov 2025"], ["iroha-2", KP, "CC BY 4.0", "Aug 2026"], ["iroha-3", KP, "CC BY 4.0", "Aug 2026"]
+].map(([id, by, lic, when]) => ({ id, m: id.split("-")[0], src: `images/members/${id}.jpg`, by, lic, when }));
+const CARD = Object.fromEntries(CARDS.map(c => [c.id, c]));
+const cardsOf = m => CARDS.filter(c => c.m === m);
+const RAR = { normal: "dream", holo: "holo ✧", angel: "angel ♡" };
+const RANK = { normal: 0, holo: 1, angel: 2 };
 
 const ALBUMS = [
   { id: "super-real-me", t: "SUPER REAL ME", kind: "1st mini album", date: "25 Mar 2024", ac: "#dfeaf0",
@@ -51,24 +65,53 @@ const SVG = {
   bow: `<svg viewBox="0 0 120 90"><path d="M60 42C40 10 6 12 10 34c3 18 30 18 50 8z" fill="#f7cdd8" stroke="#eaa6b9" stroke-width="2"/><path d="M60 42C80 10 114 12 110 34c-3 18-30 18-50 8z" fill="#f7cdd8" stroke="#eaa6b9" stroke-width="2"/><path d="M28 26c10 0 20 6 28 14M92 26c-10 0-20 6-28 14" stroke="#fde6ec" stroke-width="3" fill="none"/><path d="M56 46L38 86l12-4 8 6zM64 46l18 40-12-4-8 6z" fill="#f3c0cc" stroke="#eaa6b9" stroke-width="2"/><rect x="50" y="34" width="20" height="18" rx="8" fill="#f9d6de" stroke="#eaa6b9" stroke-width="2"/></svg>`,
   halo: `<svg viewBox="0 0 40 40" width="34" height="34"><ellipse cx="20" cy="12" rx="13" ry="5" fill="none" stroke="#f2d36b" stroke-width="3"/><path d="M20 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#c8aaf2"/></svg>`,
   cat: `<svg viewBox="0 0 80 70"><path d="M18 30C2 18 2 6 10 4c4 10 12 16 14 22zM62 30c16-12 16-24 8-26-4 10-12 16-14 22z" fill="#fff" stroke="#e8eeec" stroke-width="1.5"/><path d="M24 64c-4-14 0-30 16-30s20 16 16 30z" fill="#fff"/><circle cx="40" cy="30" r="14" fill="#fff"/><path d="M28 22l2-12 8 8M52 22l-2-12-8 8" fill="#fff"/><circle cx="35" cy="30" r="1.8" fill="#8c8a9c"/><circle cx="45" cy="30" r="1.8" fill="#8c8a9c"/><path d="M38 35q2 2 4 0" stroke="#e7a1b5" stroke-width="1.5" fill="none"/><path d="M56 60c10 2 14-6 10-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
-  jar: `<svg viewBox="0 0 100 116"><rect x="26" y="4" width="48" height="12" rx="4" fill="#f7cdd8"/><path d="M30 16h40v8c14 6 20 18 20 34v38c0 10-8 16-18 16H28c-10 0-18-6-18-16V58c0-16 6-28 20-34z" fill="#ffffff90" stroke="#d9d2ee" stroke-width="2.5"/><g id="jarStars"></g><path d="M22 60c0-10 4-18 12-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`
+  jar: `<svg viewBox="0 0 100 116"><rect x="26" y="4" width="48" height="12" rx="4" fill="#f7cdd8"/><path d="M30 16h40v8c14 6 20 18 20 34v38c0 10-8 16-18 16H28c-10 0-18-6-18-16V58c0-16 6-28 20-34z" fill="#ffffff90" stroke="#d9d2ee" stroke-width="2.5"/><g id="jarStars"></g><path d="M22 60c0-10 4-18 12-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+  clasp: `<svg viewBox="0 0 22 34"><circle cx="11" cy="4" r="3" fill="none" stroke="#b7bfbd" stroke-width="2"/><path d="M11 8c-7 0-9 8-9 13s4 11 9 11 9-5 9-11-2-13-9-13z" fill="#eef1f0" stroke="#aeb6b4" stroke-width="1.5"/><path d="M10 12c-3 1-5 5-5 9s2 7 5 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M15 14l3 4" stroke="#aeb6b4" stroke-width="2" stroke-linecap="round"/></svg>`,
+  satin: `<svg viewBox="0 0 160 130"><g stroke="#ead9df" stroke-width="2" stroke-linejoin="round"><path d="M80 40C58 6 12 4 10 34c-2 24 34 30 70 14z" fill="#fff"/><path d="M80 40C102 6 148 4 150 34c2 24-34 30-70 14z" fill="#fff"/><path d="M74 50L44 112l18-6 10 12 8-62zM86 50l30 62-18-6-10 12-8-62z" fill="#fbf7f8"/></g><path d="M24 30c12-14 34-10 48 6M136 30c-12-14-34-10-48 6" stroke="#fbe1e8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 42c10 6 26 8 40 4M130 42c-10 6-26 8-40 4M60 100l10-40M100 100L90 60" stroke="#f1e4e8" stroke-width="2" fill="none"/><rect x="68" y="32" width="24" height="24" rx="10" fill="#fff" stroke="#ead9df" stroke-width="2"/><path d="M73 38c3-2 8-2 12 0" stroke="#fbe1e8" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 56v16" stroke="#e3c46a" stroke-width="2"/><circle cx="80" cy="72" r="2.5" fill="#f3dc8e"/><path d="M80 106c-14-9-20-16-20-23 0-6 5-10 10-10 4 0 7 2 10 6 3-4 6-6 10-6 5 0 10 4 10 10 0 7-6 14-20 23z" fill="#f4a3bf" stroke="#fff" stroke-width="3"/><path d="M67 82c1-3 3-5 6-5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+  mochi: `<svg viewBox="0 0 130 112"><defs><radialGradient id="mg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" style="stop-color:var(--mc, #fbe4ea)"/></radialGradient></defs><ellipse cx="65" cy="106" rx="44" ry="5" fill="#e7d9de" opacity=".7"/><ellipse cx="65" cy="10" rx="20" ry="6" fill="none" stroke="#f2d36b" stroke-width="3"/><path d="M10 90C4 58 30 20 65 20s61 38 55 70c-2 10-20 14-55 14S12 100 10 90z" fill="url(#mg)" stroke="#efdfe5" stroke-width="2"/><path d="M30 46c6-10 16-16 26-17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="74" rx="9" ry="5" fill="#f7c3d0" opacity=".8"/><ellipse cx="92" cy="74" rx="9" ry="5" fill="#f7c3d0" opacity=".8"/><g class="e1" fill="#4b4858"><circle cx="48" cy="64" r="4"/><circle cx="82" cy="64" r="4"/><circle cx="49.5" cy="62.5" r="1.3" fill="#fff"/><circle cx="83.5" cy="62.5" r="1.3" fill="#fff"/></g><g class="e2" stroke="#4b4858" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M42 59l9 5-9 5M88 59l-9 5 9 5"/></g><path d="M58 74q3.5 4 7 0 3.5 4 7 0" stroke="#4b4858" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`
 };
 const draw = root => root.querySelectorAll("[data-svg]").forEach(el => { el.innerHTML = SVG[el.dataset.svg] || ""; });
 
 /* ================= helpers ================= */
 const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const store = {
   get(k, d, s = localStorage) { try { const v = s.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v, s = localStorage) { try { s.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 };
-const toast = t => { const e = $("#toast"); if (!e) return; e.textContent = t; e.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("show"), 2400); };
-const squish = el => { el.classList.remove("squish"); void el.offsetWidth; el.classList.add("squish"); };
+const toast = t => { const e = $("#toast"); if (!e) return; e.textContent = t; e.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("show"), 2600); };
 const page = document.body.dataset.page;
 
 draw(document);
+
+/* ================= squish engine: every soft thing wobbles like jelly ================= */
+const SQ = ".jelly,.bubble,.album,.pol,.pack,.slot,.chip,.pc-mini,.mochi,.reveal,.jar";
+const springs = new Map();
+let sqRaf = 0, sqLast = 0, held = null;
+const spring = el => { let s = springs.get(el); if (!s) { s = { x: 1, y: 1, vx: 0, vy: 0, tx: 1, ty: 1 }; springs.set(el, s); } return s; };
+const runSq = () => { if (!sqRaf && !reduced) sqRaf = requestAnimationFrame(sqTick); };
+function sqTick(now) {
+  const dt = sqLast ? Math.min(.032, (now - sqLast) / 1000) : .016; sqLast = now;
+  let alive = false;
+  springs.forEach((s, el) => {
+    s.vx += (-420 * (s.x - s.tx) - 12 * s.vx) * dt; s.vy += (-420 * (s.y - s.ty) - 12 * s.vy) * dt;
+    s.x += s.vx * dt; s.y += s.vy * dt;
+    if (s.tx === 1 && Math.abs(s.x - 1) + Math.abs(s.y - 1) + Math.abs(s.vx) + Math.abs(s.vy) < .003) { el.style.scale = ""; springs.delete(el); }
+    else { el.style.scale = `${s.x.toFixed(4)} ${s.y.toFixed(4)}`; alive = true; }
+  });
+  sqRaf = alive ? requestAnimationFrame(sqTick) : 0;
+  if (!alive) sqLast = 0;
+}
+const press = el => { const s = spring(el), k = el.classList.contains("mochi") ? .3 : .09; s.tx = 1 + k; s.ty = 1 - k; runSq(); };
+const release = el => { const s = springs.get(el); if (s) { s.tx = 1; s.ty = 1; runSq(); } };
+const poke = (el, k = 1) => { if (!el) return; const s = spring(el); s.vx += 4 * k; s.vy -= 4 * k; runSq(); };
+addEventListener("pointerdown", e => { held = e.target.closest(SQ); if (held) press(held); });
+["pointerup", "pointercancel"].forEach(t => addEventListener(t, () => { if (held) { release(held); held = null; } }));
+addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest) poke(e.target.closest(SQ)); });
 
 /* ================= sky: feathers + floating stickers ================= */
 {
@@ -79,30 +122,205 @@ draw(document);
   sky.innerHTML = feathers + (innerWidth > 980 ? drifts : "");
 }
 
-/* ================= sparkle burst on click ================= */
+/* ================= sparkles + hearts ================= */
 const COLORS = ["#f7cdd8", "#c8aaf2", "#f2d36b", "#cfe2f7", "#ffffff"];
-function burst(x, y, n = 10) {
+function burst(x, y, n = 10, hearts = false, far = 40) {
   if (reduced) return;
   for (let i = 0; i < n; i++) {
     const sp = document.createElement("span");
-    const a = (Math.PI * 2 * i) / n + Math.random() * .4, d = 30 + Math.random() * 40;
-    sp.className = "spark";
-    sp.style.cssText = `left:${x - 6}px;top:${y - 6}px;--c:${COLORS[i % COLORS.length]};--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px`;
+    const a = (Math.PI * 2 * i) / n + Math.random() * .4, d = 30 + Math.random() * far;
+    sp.className = "spark" + (hearts && i % 2 === 0 ? " heart" : "");
+    sp.style.cssText = `left:${x - 6}px;top:${y - 6}px;--c:${hearts && i % 2 === 0 ? "#f4a3bf" : COLORS[i % COLORS.length]};--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d).toFixed(0)}px`;
     document.body.appendChild(sp);
     setTimeout(() => sp.remove(), 900);
   }
 }
-addEventListener("pointerdown", e => { if (e.target.closest("input,textarea,dialog")) return; burst(e.clientX, e.clientY, 8); });
+const burstAt = (el, n, hearts, far) => { const b = el.getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2, n, hearts, far); };
+addEventListener("pointerdown", e => { if (e.target.closest("input,textarea,dialog,.swing")) return; burst(e.clientX, e.clientY, 8, !!e.target.closest(SQ)); });
 
-/* ================= angel cat cursor ================= */
+/* ================= angel cat cursor + a little star trail ================= */
 {
   const cat = $("#cat");
   if (cat && fine && !reduced) {
-    let mx = -100, my = -100, cx = -100, cy = -100;
-    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; });
-    const loop = () => { cx += (mx + 20 - cx) * .14; cy += (my + 18 - cy) * .14; cat.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) rotate(${Math.max(-12, Math.min(12, (mx + 20 - cx) * .3)).toFixed(1)}deg)`; requestAnimationFrame(loop); };
+    let mx = -100, my = -100, cx = -100, cy = -100, lastTrail = 0;
+    addEventListener("pointermove", e => {
+      mx = e.clientX; my = e.clientY;
+      const now = performance.now();
+      if (now - lastTrail > 70) {
+        lastTrail = now;
+        const sp = document.createElement("span");
+        sp.className = "spark";
+        sp.style.cssText = `left:${mx - 4}px;top:${my - 4}px;width:8px;height:8px;--c:${COLORS[(now / 70 | 0) % 4]};--dx:${(Math.random() * 16 - 8).toFixed(0)}px;--dy:${(10 + Math.random() * 14).toFixed(0)}px`;
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 900);
+      }
+    });
+    const loop = () => { cx += (mx + 20 - cx) * .14; cy += (my + 18 - cy) * .14; cat.style.transform = `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px) rotate(${clamp((mx + 20 - cx) * .3, -12, 12).toFixed(1)}deg)`; requestAnimationFrame(loop); };
     loop();
   } else if (cat) cat.remove();
+}
+
+/* ================= photocards ================= */
+function pcHTML(c, r = "normal") {
+  const m = MEM[c.m];
+  return `<span class="pc" data-r="${r}" data-id="${c.id}" style="--mc:${m.c}">
+    <span class="side front"><img src="${c.src}" alt="${m.n} photocard" loading="lazy"><span class="tag">${m.n}</span><span class="date">${esc(c.when)}</span>${r !== "normal" ? `<span class="rar">${RAR[r]}</span>` : ""}<span class="holo"></span></span>
+    <span class="side back"><span class="note"><b>${m.n} ${m.ko}</b>ILLIT · ${esc(c.when)}<br>Photo: ${esc(c.by)}, ${c.lic}, via Wikimedia Commons</span></span></span>`;
+}
+let collection = store.get("illitCards", {});
+const rollRarity = () => { const x = Math.random(); return x < .08 ? "angel" : x < .3 ? "holo" : "normal"; };
+
+/* inspect dialog: tilt, shine and flip a card */
+document.body.insertAdjacentHTML("beforeend", `<dialog class="inspect" id="inspect" aria-label="Photocard">
+  <div class="stage3d"><div class="tilt" id="tilt"></div></div>
+  <p class="cap" id="inspCap"></p>
+  <div class="bar"><button class="jelly blue" id="inspFlip" type="button">Flip</button><button class="jelly" id="inspHold" type="button">Put in my holder</button><button class="jelly lilac" id="inspClose" type="button">Close</button></div>
+</dialog>`);
+const insp = $("#inspect"), tilt = $("#tilt");
+let inspCard = null;
+function inspect(id, r) {
+  inspCard = CARD[id]; if (!inspCard) return;
+  r = r || collection[id] || "normal";
+  tilt.innerHTML = pcHTML(inspCard, r);
+  $("#inspCap").textContent = `${MEM[inspCard.m].n} · ${RAR[r]} card · drag to tilt, tap to flip`;
+  $("#inspHold").hidden = !holder;
+  if (!insp.open) insp.showModal();
+}
+const flipInsp = () => { const pc = tilt.querySelector(".pc"); if (pc) pc.classList.toggle("flip"); };
+tilt.addEventListener("click", flipInsp);
+$("#inspFlip").addEventListener("click", flipInsp);
+$("#inspClose").addEventListener("click", () => insp.close());
+$("#inspHold").addEventListener("click", () => { insp.close(); if (holder && inspCard) { holder.set(inspCard.id); holder.el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); } });
+insp.addEventListener("click", e => { if (e.target === insp) insp.close(); });
+tilt.addEventListener("pointermove", e => {
+  const b = tilt.getBoundingClientRect(), x = clamp((e.clientX - b.left) / b.width, 0, 1), y = clamp((e.clientY - b.top) / b.height, 0, 1);
+  if (!reduced) tilt.style.transform = `rotateX(${((.5 - y) * 26).toFixed(1)}deg) rotateY(${((x - .5) * 30).toFixed(1)}deg)`;
+  const pc = tilt.querySelector(".pc"); if (!pc) return;
+  pc.style.setProperty("--mx", (x * 100).toFixed(0) + "%"); pc.style.setProperty("--my", (y * 100).toFixed(0) + "%"); pc.style.setProperty("--hx", (x * 100).toFixed(0) + "%");
+});
+tilt.addEventListener("pointerleave", () => { tilt.style.transform = ""; });
+
+/* ================= the swaying photocard holder ================= */
+function scallop(cx, cy, a, b, n, pow = 4) {
+  // even points around a squircle, joined with outward bumps
+  const raw = []; let len = [0];
+  for (let i = 0; i <= 400; i++) {
+    const t = i / 400 * Math.PI * 2, c = Math.cos(t), s = Math.sin(t);
+    raw.push([cx + a * Math.sign(c) * Math.abs(c) ** (2 / pow), cy + b * Math.sign(s) * Math.abs(s) ** (2 / pow)]);
+    if (i) len.push(len[i - 1] + Math.hypot(raw[i][0] - raw[i - 1][0], raw[i][1] - raw[i - 1][1]));
+  }
+  const total = len[400], pts = [];
+  for (let k = 0, j = 0; k < n; k++) { const want = k / n * total; while (len[j + 1] < want) j++; pts.push(raw[j]); }
+  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  pts.forEach((p, i) => { const q = pts[(i + 1) % n], r = (Math.hypot(q[0] - p[0], q[1] - p[1]) * .56).toFixed(1); d += `A${r} ${r} 0 0 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`; });
+  return { d: d + "Z", pts };
+}
+const RUFFLE = (() => {
+  const o = scallop(39.5, 51, 36, 46, 40), i = scallop(39.5, 51, 30, 39.5, 32);
+  const pleats = i.pts.map(([x, y]) => `M${(39.5 + (x - 39.5) * .78).toFixed(1)} ${(51 + (y - 51) * .78).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+  const opleats = o.pts.map(([x, y]) => `M${(39.5 + (x - 39.5) * .86).toFixed(1)} ${(51 + (y - 51) * .86).toFixed(1)}L${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+  return `<svg class="ruffle" viewBox="0 0 79 100" aria-hidden="true"><path d="${o.d}" fill="#ffffffd9" stroke="#f0dbe2" stroke-width=".5"/><path d="${opleats}" stroke="#f6e7ec" stroke-width=".4"/><path d="${i.d}" fill="#fde7ed" stroke="#f3c6d2" stroke-width=".5"/><path d="${pleats}" stroke="#f8d4de" stroke-width=".45"/></svg>`;
+})();
+function fluffHeart(fill, edge, seed) {
+  let s = seed; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const pts = [];
+  for (let i = 0; i < 36; i++) { const t = i / 36 * Math.PI * 2; pts.push([50 + 16 * Math.sin(t) ** 3 * 2.3, 46 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 2.3]); }
+  const rs = pts.map(() => 6 + r() * 3.5);
+  const ring = k => pts.map(([x, y], i) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(rs[i] - k).toFixed(1)}"/>`).join("");
+  const heart = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("") + "Z";
+  const tufts = Array.from({ length: 14 }, () => `<circle cx="${(30 + r() * 40).toFixed(1)}" cy="${(30 + r() * 40).toFixed(1)}" r="${(3 + r() * 3).toFixed(1)}"/>`).join("");
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="${edge}">${ring(0)}<path d="${heart}"/></g><g fill="${fill}">${ring(1.6)}<path d="${heart}"/></g><g fill="#ffffff" opacity=".55">${tufts}</g>
+    <g transform="translate(50 40)"><path d="M0 0C-6-8-15-7-14 0s9 6 14 0C6-8 15-7 14 0S5 6 0 0z" fill="#fff" stroke="#ecd9df" stroke-width="1.2"/><path d="M-1 1l-5 11 4-1 2 3zM1 1l5 11-4-1-2 3z" fill="#fff" stroke="#ecd9df" stroke-width="1"/><circle r="3.6" fill="#fbf6ee" stroke="#e6dccd" stroke-width=".8"/><circle cx="-1" cy="-1" r="1.1" fill="#fff"/></g></svg>`;
+}
+const PEARLS = (() => {
+  const dots = [], big = [];
+  const xs = [6, 56, 102, 152];
+  for (let k = 0; k < 3; k++) {
+    const x0 = xs[k], x1 = xs[k + 1], xm = (x0 + x1) / 2, hw = (x1 - x0) / 2;
+    for (let x = x0 + 5; x < x1 - 3; x += 5) dots.push([x, 4 + 11 * (1 - ((x - xm) / hw) ** 2)]);
+  }
+  xs.forEach(x => big.push([x, 4]));
+  const pearl = ([x, y], r) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#pearl)"/>`;
+  return `<svg class="pearls" viewBox="0 0 158 22" aria-hidden="true"><defs><radialGradient id="pearl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f8f3ee"/><stop offset="1" stop-color="#dcd3cb"/></radialGradient></defs>${dots.map(p => pearl(p, 2.4)).join("")}${big.map(p => pearl(p, 3.6)).join("")}</svg>`;
+})();
+const EARS = `<div class="ears"><span class="ear l">${fluffHeart("#f9d3dd", "#f0b3c3", 11)}</span><span class="ear r">${fluffHeart("#ffffff", "#ecdfe4", 29)}</span></div>`;
+
+let holder = null;
+function makeHolder(mount, startId, onChange) {
+  mount.innerHTML = `<div class="hang">
+    <span class="hook" aria-hidden="true"></span>
+    <div class="swing" role="img" aria-label="Photocard holder with lace, fluffy heart wings, pearls and a satin bow. Drag or tap it to make it sway.">
+      <div class="chain" aria-hidden="true"></div><span class="clasp" aria-hidden="true">${SVG.clasp}</span>
+      <div class="holder">${RUFFLE}${EARS}
+        <span class="nameplate"></span>
+        <div class="frame"><span class="frill" aria-hidden="true"></span><div class="window"><img alt=""></div></div>
+        ${PEARLS}
+        <span class="side-wing l" aria-hidden="true">${SVG.wing}</span><span class="side-wing r" aria-hidden="true">${SVG.wing}</span>
+        <span class="bigbow" aria-hidden="true">${SVG.satin}</span>
+      </div>
+    </div></div>`;
+  const hang = mount.querySelector(".hang"), sw = hang.querySelector(".swing"), bow = hang.querySelector(".bigbow"), body = hang.querySelector(".holder");
+  const img = hang.querySelector(".window img"), plate = hang.querySelector(".nameplate");
+  let th = 0, w = 0, b = 0, bw = 0, t = 0, last = 0, drag = null, on = true, raf = 0, cur = null;
+
+  const show = id => { cur = CARD[id] || CARDS[0]; const m = MEM[cur.m]; img.src = cur.src; img.alt = `${m.n} photocard`; plate.textContent = `${m.n} ♡`; hang.style.setProperty("--mc", m.c); };
+  const set = id => {
+    if (cur && cur.id === id) { kick(80); return; }
+    store.set("illitHolder", id);
+    if (reduced) { show(id); onChange && onChange(cur); return; }
+    img.classList.add("out");
+    setTimeout(() => { show(id); img.classList.add("in"); img.classList.remove("out"); requestAnimationFrame(() => requestAnimationFrame(() => img.classList.remove("in"))); onChange && onChange(cur); }, 260);
+    kick(140); burstAt(img, 12, true, 60);
+  };
+  const kick = v => { w += v; start(); };
+
+  const pivot = () => { const r = hang.querySelector(".hook").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  const ang = e => { const [px, py] = pivot(); return -Math.atan2(e.clientX - px, Math.max(40, e.clientY - py)) * 180 / Math.PI; };
+  sw.addEventListener("pointerdown", e => { drag = { a0: ang(e) - th, x: e.clientX, y: e.clientY, moved: false, lt: performance.now() }; try { sw.setPointerCapture(e.pointerId); } catch (_) {} });
+  sw.addEventListener("pointermove", e => {
+    if (!drag) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) drag.moved = true;
+    if (!drag.moved || reduced) return;
+    const now = performance.now(), nt = clamp(ang(e) - drag.a0, -40, 40), dt = Math.max(8, now - drag.lt) / 1000;
+    w = w * .5 + ((nt - th) / dt) * .5; th = nt; drag.lt = now; start();
+  });
+  const up = e => {
+    if (!drag) return;
+    if (!drag.moved) {
+      const r = sw.getBoundingClientRect();
+      kick((e.clientX > r.left + r.width / 2 ? -1 : 1) * 160);
+      burst(e.clientX, e.clientY, 10, true);
+      poke(body, .6);
+    }
+    w = clamp(w, -500, 500); drag = null;
+  };
+  sw.addEventListener("pointerup", up); sw.addEventListener("pointercancel", up);
+
+  if (fine) addEventListener("pointermove", e => {
+    if (drag) return;
+    const r = hang.getBoundingClientRect();
+    if (e.clientX > r.left - 20 && e.clientX < r.right + 20 && e.clientY > r.top && e.clientY < r.bottom) { w -= e.movementX * .9; start(); }
+  });
+  let lastY = scrollY;
+  addEventListener("scroll", () => { const dy = scrollY - lastY; lastY = scrollY; if (on) { w += clamp(dy * .35, -30, 30); start(); } }, { passive: true });
+
+  function step(now) {
+    const dt = last ? Math.min(.033, (now - last) / 1000) : .016; last = now; t += dt;
+    if (!drag) { const idle = 2.4 * Math.sin(t * 1.3); w += (-30 * (th - idle) - 1.3 * w) * dt; th += w * dt; th = clamp(th, -50, 50); }
+    const bt = clamp(-w * .05, -25, 25); bw += (-110 * (b - bt) - 5 * bw) * dt; b += bw * dt;
+    sw.style.transform = `rotate(${th.toFixed(2)}deg)`;
+    bow.style.rotate = `${b.toFixed(2)}deg`;
+    const sq = Math.min(.035, Math.abs(w) / 6000);
+    if (!springs.has(body)) body.style.scale = `${(1 + sq).toFixed(4)} ${(1 - sq).toFixed(4)}`;
+    raf = on ? requestAnimationFrame(step) : 0;
+    if (!raf) last = 0;
+  }
+  function start() { if (!raf && on && !reduced) raf = requestAnimationFrame(step); }
+  new IntersectionObserver(([en]) => { on = en.isIntersecting; if (on) start(); }).observe(hang);
+
+  show(startId);
+  start();
+  return { el: hang, set, kick, get card() { return cur; } };
 }
 
 /* ================= home page ================= */
@@ -116,22 +334,83 @@ if (page === "home") {
     env.addEventListener("click", () => {
       if (env.classList.contains("open")) return;
       env.classList.add("open");
-      const b = env.getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2, 16);
+      burstAt(env, 18, true, 80);
       setTimeout(() => { close(); toast("✧ welcome to the dream, GLLIT"); }, 1400);
     });
     addEventListener("keydown", e => { if (e.key === "Escape" && document.body.contains(intro)) close(); });
   }
 
   /* members */
-  $("#memberList").innerHTML = MEMBERS.map(m => `<a class="mem" href="${m.id}.html" style="--mc:${m.c}"><span class="bubble"><img src="images/${m.id}.jpg" alt=""></span><b>${m.n}</b><small>${m.ko}</small></a>`).join("");
+  $("#memberList").innerHTML = MEMBERS.map(m => `<a class="mem" href="${m.id}.html" style="--mc:${m.c}"><span class="bubble"><img src="images/members/${m.id}-1.jpg" alt=""></span><b>${m.n}</b><small>${m.ko}</small></a>`).join("");
+
+  /* holder + member chips */
+  const saved = store.get("illitHolder", "minju-1");
+  const chips = $("#chips");
+  const markChip = c => chips.querySelectorAll(".chip").forEach(ch => ch.setAttribute("aria-pressed", String(ch.dataset.m === c.m)));
+  holder = makeHolder($("#holderMount"), CARD[saved] ? saved : "minju-1", markChip);
+  chips.innerHTML = MEMBERS.map(m => `<button class="chip" type="button" data-m="${m.id}" aria-pressed="false" style="--mc:${m.c}"><img src="images/members/${m.id}-1.jpg" alt="">${m.n}</button>`).join("");
+  markChip(holder.card);
+  chips.addEventListener("click", e => {
+    const ch = e.target.closest(".chip"); if (!ch) return;
+    const list = cardsOf(ch.dataset.m), cur = holder.card;
+    const next = cur.m === ch.dataset.m ? list[(list.indexOf(cur) + 1) % list.length] : list[0];
+    holder.set(next.id);
+    toast(`${MEM[next.m].n} is in your holder ♡`);
+  });
+  $("#closer").addEventListener("click", () => inspect(holder.card.id, collection[holder.card.id]));
+
+  /* photocard packs + binder */
+  const pack = $("#pack"), reveal = $("#reveal"), openBtn = $("#openPack"), again = $("#again"), result = $("#result");
+  let pulled = null;
+  const renderBinder = () => {
+    const owned = CARDS.filter(c => collection[c.id]).length;
+    $("#slots").innerHTML = CARDS.map(c => collection[c.id]
+      ? `<button class="slot" type="button" data-id="${c.id}" style="--mc:${MEM[c.m].c}" aria-label="${MEM[c.m].n}, ${RAR[collection[c.id]]} card. Open it">${pcHTML(c, collection[c.id])}</button>`
+      : `<span class="slot empty" style="--mc:${MEM[c.m].c}" title="${MEM[c.m].n}: not pulled yet"><span>?</span><span class="sr">${MEM[c.m].n}: not pulled yet</span></span>`).join("");
+    $("#binderCount").textContent = `${owned} / ${CARDS.length} collected`;
+    $("#clearBinder").hidden = !owned;
+  };
+  renderBinder();
+  $("#slots").addEventListener("click", e => { const s = e.target.closest(".slot[data-id]"); if (s) inspect(s.dataset.id); });
+  $("#clearBinder").addEventListener("click", () => { if (!confirm("Empty your binder? Your cards will be gone from this browser.")) return; collection = {}; store.set("illitCards", collection); renderBinder(); toast("binder emptied ☁"); });
+
+  const openPack = () => {
+    if (pack.classList.contains("torn")) return;
+    const c = CARDS[Math.floor(Math.random() * CARDS.length)], r = rollRarity();
+    const isNew = !collection[c.id], better = !isNew && RANK[r] > RANK[collection[c.id]];
+    if (isNew || better) collection[c.id] = r;
+    const ok = store.set("illitCards", collection);
+    pulled = { c, r };
+    pack.classList.add("torn");
+    reveal.innerHTML = pcHTML(c, r);
+    reveal.setAttribute("aria-label", `${MEM[c.m].n}, ${RAR[r]} card. Look closer`);
+    setTimeout(() => {
+      reveal.classList.add("show");
+      setTimeout(() => burstAt(reveal, r === "normal" ? 12 : 26, true, r === "angel" ? 130 : 70), reduced ? 0 : 700);
+    }, reduced ? 0 : 200);
+    const m = MEM[c.m];
+    result.textContent = `${r === "angel" ? "✧ an ANGEL card! " : r === "holo" ? "✧ holo! " : ""}${m.n} · ${isNew ? "new for your binder" : better ? "upgraded in your binder" : "you already have this one"}${ok ? "" : " (this browser can't save it)"}`;
+    toast(`${m.n} ${RAR[r]} card ♡`);
+    openBtn.hidden = true; again.hidden = false; again.focus({ preventScroll: true });
+    renderBinder();
+  };
+  pack.addEventListener("click", openPack);
+  openBtn.addEventListener("click", openPack);
+  reveal.addEventListener("click", () => pulled && inspect(pulled.c.id, pulled.r));
+  reveal.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && pulled) { e.preventDefault(); inspect(pulled.c.id, pulled.r); } });
+  again.addEventListener("click", () => {
+    reveal.classList.remove("show"); reveal.innerHTML = ""; pulled = null;
+    pack.classList.remove("torn"); result.textContent = "";
+    again.hidden = true; openBtn.hidden = false; openBtn.focus({ preventScroll: true });
+  });
 
   /* albums: flip cards */
   $("#albumList").innerHTML = ALBUMS.map(a => `<div class="album" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(a.t)}: show tracklist" style="--ac:${a.ac}">
     <span class="inner"><span class="face front"><img src="images/covers/${a.id}.jpg" alt="${esc(a.t)} cover" loading="lazy"></span>
     <span class="face back"><h3>${esc(a.t)}</h3><span class="when">${a.kind} · ${a.date}</span><ol>${a.tr.map((t, i) => `<li${i === a.lead ? ' class="lead"' : ""}>${esc(t)}</li>`).join("")}</ol></span></span>
     <p><b>${esc(a.t)}</b><span>${a.date.slice(-4)}</span></p></div>`).join("");
-  document.querySelectorAll(".album").forEach(b => b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); } }));
-  document.querySelectorAll(".album").forEach(b => b.addEventListener("click", () => {
+  $$(".album").forEach(b => b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); } }));
+  $$(".album").forEach(b => b.addEventListener("click", () => {
     const on = b.classList.toggle("flip");
     b.setAttribute("aria-pressed", String(on));
     b.setAttribute("aria-label", `${b.querySelector("h3").textContent}: ${on ? "show cover" : "show tracklist"}`);
@@ -141,7 +420,7 @@ if (page === "home") {
   $("#photoList").innerHTML = PHOTOS.map((p, i) => `<button class="pol" type="button" data-i="${i}" style="--r:${p.r}deg" aria-label="Open photo: ${esc(p.cap)}"><img src="${p.src}" alt="" loading="lazy"><span>${esc(p.cap)}</span></button>`).join("");
   const lb = $("#lightbox"); let li = 0;
   const open = i => { li = (i + PHOTOS.length) % PHOTOS.length; const p = PHOTOS[li]; $("#lbImg").src = p.src; $("#lbImg").alt = p.cap; $("#lbCap").innerHTML = `${esc(p.cap)}<small>${esc(p.cr)}</small>`; if (!lb.open) lb.showModal(); };
-  document.querySelectorAll(".pol").forEach(b => b.addEventListener("click", () => open(+b.dataset.i)));
+  $$(".pol").forEach(b => b.addEventListener("click", () => open(+b.dataset.i)));
   $("#lbPrev").addEventListener("click", () => open(li - 1));
   $("#lbNext").addEventListener("click", () => open(li + 1));
   $("#lbClose").addEventListener("click", () => lb.close());
@@ -163,18 +442,34 @@ if (page === "home") {
     const from = inp.getBoundingClientRect(), to = $("#jar").getBoundingClientRect();
     const st = document.createElement("span");
     st.className = "spark";
-    st.style.cssText = `left:${from.left + 20}px;top:${from.top + 10}px;width:22px;height:22px;--c:#f2d36b;--dx:${(to.left + to.width / 2 - from.left - 30).toFixed(0)}px;--dy:${(to.top + to.height / 2 - from.top - 20).toFixed(0)}px;animation-duration:.9s;box-shadow:none`;
+    st.style.cssText = `left:${from.left + 20}px;top:${from.top + 10}px;width:22px;height:22px;--c:#f2d36b;--dx:${(to.left + to.width / 2 - from.left - 30).toFixed(0)}px;--dy:${(to.top + to.height / 2 - from.top - 20).toFixed(0)}px;animation-duration:.9s`;
     document.body.appendChild(st);
     setTimeout(() => {
       st.remove();
       wishes.push({ t, d: Date.now() });
       wishes = wishes.slice(-200);
       const ok = store.set("illitWishes", wishes);
-      jarStars(); squish($("#jar"));
+      jarStars(); poke($("#jar"), 1.4);
       toast(ok ? "✧ your wish became a star" : "✧ your wish became a star (it won't be saved in this browser)");
     }, reduced ? 0 : 850);
     inp.value = "";
   });
+
+  /* squishy mochi */
+  const mochi = $("#mochi");
+  let squishes = store.get("illitMochi", 0);
+  const LINES = { 1: "boing ♡", 10: "the mochi likes you", 25: "mochi is blushing", 50: "fifty squishes! mochi is your bestie", 100: "100 squishes ✧ certified GLLIT hands", 250: "the mochi has ascended ☁" };
+  const showCount = () => { $("#mochiCount").textContent = `${squishes} ${squishes === 1 ? "squish" : "squishes"} so far`; };
+  showCount();
+  const squishMochi = () => {
+    squishes++; store.set("illitMochi", squishes); showCount();
+    mochi.style.setProperty("--mc", MEMBERS[squishes % 5].c);
+    burstAt(mochi, 8, true, 50);
+    if (LINES[squishes]) toast(LINES[squishes]);
+  };
+  mochi.addEventListener("pointerdown", () => mochi.classList.add("on"));
+  ["pointerup", "pointerleave", "pointercancel"].forEach(t => mochi.addEventListener(t, () => mochi.classList.remove("on")));
+  mochi.addEventListener("click", squishMochi);
 
   /* music box */
   let ctx, playing = false, timer;
@@ -205,12 +500,12 @@ if (page === "home") {
 /* ================= member page ================= */
 if (page === "member") {
   const i = Math.max(0, MEMBERS.findIndex(m => m.id === document.body.dataset.member));
-  const m = MEMBERS[i], prev = MEMBERS[(i + 4) % 5], next = MEMBERS[(i + 1) % 5];
+  const m = MEMBERS[i], prev = MEMBERS[(i + 4) % 5], next = MEMBERS[(i + 1) % 5], mine = cardsOf(m.id);
   document.body.style.setProperty("--mc", m.c);
   $("#member").innerHTML = `<div class="halo-wrap" style="position:relative">
       <div class="ring" aria-hidden="true"></div>
       <span class="wing l" aria-hidden="true">${SVG.wing}</span><span class="wing r" aria-hidden="true">${SVG.wing}</span>
-      <div class="halo"><img src="images/${m.id}.jpg" alt="${m.n}"></div>
+      <div class="halo"><img src="${mine[0].src}" alt="${m.n}"></div>
       <span class="hero-sticker a" aria-hidden="true">${i % 2 ? SVG.moon : SVG.star}</span>
     </div>
     <div>
@@ -220,8 +515,16 @@ if (page === "member") {
       <ul>${m.hl.map(h => `<li>${esc(h)}</li>`).join("")}</ul>
       <div class="mp-nav"><a class="jelly blue" href="${prev.id}.html">← ${prev.n}</a><a class="jelly" href="${next.id}.html">${next.n} →</a></div>
     </div>`;
-  $("#others").innerHTML = MEMBERS.filter(x => x.id !== m.id).map(x => `<a class="mem" href="${x.id}.html" style="--mc:${x.c}" aria-label="${x.n}'s page"><span class="bubble"><img src="images/${x.id}.jpg" alt=""></span><b>${x.n}</b></a>`).join("");
-  $("#credit").textContent = PORTRAIT_CREDIT + ".";
+
+  const saved = store.get("illitHolder", "");
+  holder = makeHolder($("#holderMount"), saved.startsWith(m.id + "-") && CARD[saved] ? saved : mine[1 % mine.length].id,
+    c => $$("#fan .pc-mini").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === c.id))));
+  $("#fan").innerHTML = mine.map((c, k) => `<button class="pc-mini" type="button" data-id="${c.id}" aria-pressed="${c.id === holder.card.id}" aria-label="Put ${m.n}'s ${esc(c.when)} card in the holder" style="--r:${((k - (mine.length - 1) / 2) * 7).toFixed(1)}deg">${pcHTML(c, collection[c.id] || "normal")}</button>`).join("");
+  $("#fan").addEventListener("click", e => { const b = e.target.closest(".pc-mini"); if (b) holder.set(b.dataset.id); });
+  $("#closer").addEventListener("click", () => inspect(holder.card.id));
+
+  $("#others").innerHTML = MEMBERS.filter(x => x.id !== m.id).map(x => `<a class="mem" href="${x.id}.html" style="--mc:${x.c}" aria-label="${x.n}'s page"><span class="bubble"><img src="images/members/${x.id}-1.jpg" alt=""></span><b>${x.n}</b></a>`).join("");
+  $("#credit").innerHTML = "Photos via Wikimedia Commons: " + mine.map((c, k) => `${k + 1}. ${esc(c.by)}, ${c.lic}`).join(" · ") + ".";
   setTimeout(() => toast(`✧ you're visiting ${m.n}`), 400);
 }
 }
