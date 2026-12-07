@@ -1,30 +1,30 @@
-# ILLIT Magnetic Dream Archive
+# ILLIT Dream Letter
 
-An unofficial, fan-made digital world for ILLIT (Yunah, Minju, Moka, Wonhee and Iroha), made by a GLLIT. Built around the Magnetic era, with touches of Super Real Me, Break Even and dreamcore.
+An unofficial, fan-made ILLIT site: a soft white, dreamcore letter for GLLIT. Made with plain HTML, CSS and JavaScript.
 
 Live site: https://mikey-0000.github.io/ILLIT/
 
 ## What's inside
-- **Hero:** animated ILLIT wordmark over magnetic field lines, with floating photos that follow the cursor and drift as you scroll
-- **Members:** an expanding photo lineup; each member opens her own page (`#yunah`, `#minju`, `#moka`, `#wonhee`, `#iroha`)
-- **Archive:** every release from *Super Real Me* (2024) to *Break Even* (2026) on a timeline, each with release info, tracklist and fan-made artwork. Each release has its own link, e.g. `#break-even`
-- **Concept dial:** switches the whole site between Magnetic, Super Real Me, Break Even and Dreamcore moods (remembered in your browser)
-- **Gallery:** a scrapbook of freely licensed photos with a full-size viewer and credits
-- **Fan diary:** pin notes with stickers (saved only in your own browser), plus the "dream transmissions" chat feed
-- **Music box:** an original Web Audio lullaby, or play your own MP3
-- Magnetic cursor, magnetic buttons and sparkle trail on desktop; touch-friendly on phones; motion turns off with "reduce motion"
+- **Envelope intro:** a ribboned letter with moon, star and unicorn stickers; tap to untie it and open the site (once per visit)
+- **Dream hero:** the official white concept photo under a glowing halo, with flapping angel wings
+- **Members:** squishy photo bubbles linking to a page for each member (`yunah.html`, `minju.html`, `moka.html`, `wonhee.html`, `iroha.html`)
+- **Albums:** official covers from Super Real Me to Break Even; tap one to flip it to its tracklist
+- **Dream photos:** polaroids on a string with a full-size viewer and credits
+- **Wish jar:** type a wish and it flies into the jar as a star (saved in your own browser)
+- **Music box:** an original lullaby, or play your own MP3
+- Falling angel feathers, sparkle bursts on every tap, and a glowing angel-cat that follows your cursor (inspired by the bomb cover)
 
-Plain HTML, CSS and JavaScript (`index.html`, `styles.css`, `script.js`). No build step: open `index.html` or serve the folder.
+## Adding more concept photos
+Save the photo in `images/concepts/`, then add a line to the `PHOTOS` list at the top of `script.js`, for example:
 
-## Facts and content
-- Member and release facts follow English Wikipedia (ILLIT, its EP articles and Wonhee) as of December 2026. Birthdays are only shown where Wikipedia gives them.
-- Album artwork on this site is fan-made, not the official covers.
-- Member colours, concept descriptions, sample diary notes and chat messages are fan-made and labelled as such.
+```js
+{ src: "images/concepts/my-world.jpg", cap: "My World", cr: "Official concept photo © BELIFT LAB", r: 2 },
+```
 
-## Photo credits
-From Wikimedia Commons under Creative Commons Attribution licences, with colour and haze effects added:
-- Member portraits, `group2.jpg` (Incheon Airport, Nov 2024) and `magnetic-musicbank.jpg` (Music Bank, Mar 2024): K-POPIT 케이팝잇, CC BY 3.0
-- `magnetic-showcase.jpg` (26 Mar 2024): TV10, CC BY 3.0
-- `group.jpg` (Jan 2026): TV10, CC BY 4.0
+## Credits
+- Album covers and concept photos © BELIFT LAB, shared for non-commercial fan use.
+- Member portraits, `group2.jpg` and `magnetic-musicbank.jpg`: K-POPIT 케이팝잇, CC BY 3.0, via Wikimedia Commons.
+- `magnetic-showcase.jpg`: TV10, CC BY 3.0; `group.jpg`: TV10, CC BY 4.0, via Wikimedia Commons.
+- Release facts and tracklists follow Wikipedia. Member colours are fan picks.
 
-Not affiliated with ILLIT, Belift Lab or Hybe.
+Not affiliated with ILLIT, BELIFT LAB or HYBE.

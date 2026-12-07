@@ -3,183 +3,124 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ILLIT Magnetic Dream Archive</title>
-<meta name="description" content="An unofficial, fan-made dream archive for ILLIT: members, releases, concepts, gallery and a fan diary.">
+<title>ILLIT Dream Letter</title>
+<meta name="description" content="An unofficial ILLIT fan site: a soft white dream letter with the members, albums and concept photos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=DotGothic16&family=Instrument+Serif:ital@0;1&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Instrument+Serif:ital@0;1&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
+<div class="haze" aria-hidden="true"></div>
+<div class="sky" id="sky" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
-<div class="stars" id="stars" aria-hidden="true"></div>
-<div id="ring" aria-hidden="true"></div>
-<a class="sr" href="#members">Skip to members</a>
+<div id="cat" data-svg="cat" aria-hidden="true"></div>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="logo" href="#top" data-mag>
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 4v12a8 8 0 0 0 16 0V4h-6v12a2 2 0 0 1-4 0V4z" fill="var(--a1)"/><rect x="8" y="4" width="6" height="5" fill="var(--a2)"/><rect x="18" y="4" width="6" height="5" fill="var(--a2)"/></svg>
-      ILLIT
-    </a>
-    <nav class="links" aria-label="Sections">
-      <a href="#members" data-mag>Members</a>
-      <a href="#archive" data-mag>Archive</a>
-      <a href="#concepts" data-mag>Concepts</a>
-      <a href="#gallery" data-mag>Gallery</a>
-      <a href="#diary" data-mag>Diary</a>
-      <a href="#musicbox" data-mag>Music box</a>
+<div class="intro" id="intro">
+  <button class="env" id="env" type="button" aria-label="Open the letter from ILLIT">
+    <span class="env-back"></span>
+    <span class="env-letter"><span>ILLIT</span></span>
+    <span class="env-front"></span>
+    <span class="env-flap"></span>
+    <span class="ribbon-v"></span>
+    <span class="ribbon-h"></span>
+    <span class="bow" data-svg="bow"></span>
+    <span class="stk uni" data-svg="unicorn"></span>
+    <span class="stk moon" data-svg="moon"></span>
+    <span class="stk star" data-svg="star"></span>
+  </button>
+  <p>a letter arrived for you. tap to untie the ribbon ♡</p>
+</div>
+
+<main class="page">
+  <article class="letter">
+    <header class="top">
+      <a class="logo" href="index.html"><span data-svg="halo"></span>ILLIT</a>
+      <span class="stamp">dream letter no.1</span>
+    </header>
+    <nav class="tabs" aria-label="Sections">
+      <a class="jelly" href="#members">Members</a>
+      <a class="jelly blue" href="#albums">Albums</a>
+      <a class="jelly lilac" href="#photos">Dream photos</a>
+      <a class="jelly blue" href="#wish">Wish jar</a>
+      <a class="jelly" href="#music">Music box</a>
     </nav>
-  </div>
-</header>
 
-<main id="top">
-  <section class="band" style="padding-top:0">
-    <div class="wrap hero">
-      <div class="hero-text">
-        <svg class="field" viewBox="0 0 600 500" aria-hidden="true">
-          <ellipse cx="300" cy="250" rx="120" ry="60"/><ellipse cx="300" cy="250" rx="200" ry="110"/><ellipse cx="300" cy="250" rx="280" ry="160"/><ellipse cx="300" cy="250" rx="360" ry="210"/>
-        </svg>
-        <p class="tape-label">● PLAY ▶ magnetic_dream_archive</p>
-        <h1 class="wordmark" aria-label="ILLIT"><span>I</span><span>L</span><span>L</span><span>I</span><span>T</span></h1>
-        <p class="cap">a GLLIT's dream archive</p>
-        <p class="lede">Five girls pulled into the same dream: <b>Yunah, Minju, Moka, Wonhee and Iroha</b>. Explore their releases from <i>Super Real Me</i> to <i>Break Even</i>, open each member's page, switch the site's concept, and pin a note to the diary.</p>
-        <div class="row">
-          <a class="btn solid" href="#members" data-mag>Meet the members</a>
-          <a class="btn pink" href="#archive" data-mag>Open the archive</a>
-        </div>
-        <div class="osd"><span><b>●</b> REC</span><span>SP 03.25.2024</span><span id="clock">AM 00:00:00</span></div>
-      </div>
-      <div class="collage" id="collage">
-        <figure class="float f1" data-depth="18"><img src="images/group.jpg" alt="ILLIT in white dresses at a photo call"><figcaption>white dream, 2026</figcaption></figure>
-        <figure class="float f2" data-depth="34"><img src="images/minju.jpg" alt="Minju"><figcaption>Minju</figcaption></figure>
-        <figure class="float f3" data-depth="28"><img src="images/iroha.jpg" alt="Iroha"><figcaption>Iroha</figcaption></figure>
-        <figure class="float f4" data-depth="42"><img src="images/magnetic-showcase.jpg" alt="ILLIT in their debut week, March 2024"><figcaption>debut week, 26.03.2024</figcaption></figure>
-        <figure class="float f5" data-depth="24"><img src="images/yunah.jpg" alt="Yunah"><figcaption>Yunah</figcaption></figure>
-        <span class="sticker s1">magnetic ♡</span>
-        <span class="sticker s2">super real me ✦</span>
-      </div>
+    <section class="hero" aria-label="ILLIT">
+      <div class="ring" aria-hidden="true"></div>
+      <span class="wing l" data-svg="wing" aria-hidden="true"></span>
+      <span class="wing r" data-svg="wing" aria-hidden="true"></span>
+      <div class="halo"><img src="images/concepts/white-room.jpg" alt="Yunah, Minju, Moka, Wonhee and Iroha dressed in white in a glowing white room"></div>
+      <span class="hero-sticker a" data-svg="star" aria-hidden="true"></span>
+      <span class="hero-sticker b" data-svg="moon" aria-hidden="true"></span>
+    </section>
+
+    <div class="hello">
+      <h1>hello, GLLIT <em>welcome to the dream</em></h1>
+      <p>Yunah, Minju, Moka, Wonhee and Iroha: five magical girls in soft white. Tap a member to visit her page, squish an album to see its tracks, and leave a wish before you wake up.</p>
     </div>
-  </section>
 
-  <section class="band" id="members" style="padding-top:0">
-    <div class="wrap">
-      <div class="head">
-        <div><h2>Members</h2><p class="cap">five charms, one magnet</p></div>
-        <p>All five were chosen through Belift Lab's 2023 survival show <i>R U Next?</i> Tap a photo to open her page.</p>
-      </div>
-      <div class="lineup" id="lineup"></div>
-      <article class="profile" id="profile" aria-live="polite"></article>
-    </div>
-  </section>
+    <section class="sec" id="members">
+      <div class="sec-head"><h2>members ✧</h2><span>tap a bubble to visit her page</span></div>
+      <div class="members" id="memberList"></div>
+    </section>
 
-  <section class="band" id="archive" style="padding-top:0">
-    <div class="wrap">
-      <div class="head">
-        <div><h2>The archive</h2><p class="cap">every release, in order</p></div>
-        <div class="tl-ctrl">
-          <button class="btn" id="tlPrev" type="button" aria-label="Earlier releases" data-mag>←</button>
-          <button class="btn" id="tlNext" type="button" aria-label="Later releases" data-mag>→</button>
-        </div>
-      </div>
-      <div class="timeline" id="timeline" tabindex="0" aria-label="Release timeline, use left and right arrow keys"></div>
-      <article class="detail" id="detail" aria-live="polite"></article>
-    </div>
-  </section>
+    <section class="sec" id="albums">
+      <div class="sec-head"><h2>albums ♡</h2><span>squish a cover to flip it</span></div>
+      <div class="albums" id="albumList"></div>
+      <p class="hint">Official covers © BELIFT LAB. Tracklists from Wikipedia; the lead single has a ♡.</p>
+    </section>
 
-  <section class="band" id="concepts" style="padding-top:0">
-    <div class="wrap">
-      <div class="head">
-        <div><h2>Concept dial</h2><p class="cap">turn it, and the whole site changes mood</p></div>
-        <p>The four moods this archive is built from. Each one recolours the site.</p>
-      </div>
-      <div class="dial">
-        <div class="orbs">
-          <div class="orbit" aria-hidden="true"></div>
-          <div class="core" id="core">MAGNETIC</div>
-          <div id="orbButtons"></div>
-        </div>
-        <div class="concept" id="concept" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
+    <section class="sec" id="photos">
+      <div class="sec-head"><h2>dream photos ☁</h2><span>tap one to see it bigger</span></div>
+      <div class="string" id="photoList"></div>
+    </section>
 
-  <section class="band" id="gallery" style="padding-top:0">
-    <div class="wrap">
-      <div class="head">
-        <div><h2>Gallery</h2><p class="cap">a scrapbook of real moments</p></div>
-        <p>Freely licensed photos from Wikimedia Commons. Tap one to open it larger with its credit.</p>
-      </div>
-      <div class="board" id="board"></div>
-    </div>
-  </section>
-
-  <section class="band" id="diary" style="padding-top:0">
-    <div class="wrap">
-      <div class="head">
-        <div><h2>Fan diary</h2><p class="cap">pin a little note to the dream</p></div>
-        <p>Notes you pin are saved only in this browser, so nobody else sees them.</p>
-      </div>
-      <div class="diary">
-        <div class="notes" id="notes"></div>
+    <section class="sec" id="wish">
+      <div class="wish">
+        <div class="jar" data-svg="jar" id="jar" aria-hidden="true"></div>
         <div>
-          <form class="compose" id="compose">
-            <h3>Write a note</h3>
-            <label for="noteText">Your note</label>
-            <textarea id="noteText" maxlength="160" required placeholder="Magnetic was the first song that…"></textarea>
-            <div class="count" id="count">0 / 160</div>
-            <label for="noteName">Signed (optional)</label>
-            <input type="text" id="noteName" maxlength="24" placeholder="a GLLIT">
-            <fieldset class="picks" id="picks"><legend>Sticker</legend></fieldset>
-            <p style="margin:16px 0 0"><button class="btn solid" type="submit" data-mag>Pin it</button></p>
+          <h3>wish jar</h3>
+          <p>Make a wish for ILLIT and watch it turn into a star. Your stars stay in this browser only.</p>
+          <form id="wishForm">
+            <label class="sr" for="wishText">Your wish</label>
+            <input id="wishText" maxlength="80" placeholder="I wish to see ILLIT live one day…" autocomplete="off">
+            <button class="jelly lilac" type="submit">Make a wish</button>
           </form>
-          <div class="feedbox" style="margin-top:20px">
-            <h3>Dream transmissions</h3>
-            <div class="feed" id="feed"></div>
-            <div class="typing" id="typing"><i></i><i></i><i></i></div>
-            <p class="small">Fan-written daydream messages, not real quotes.</p>
-          </div>
+          <p class="count" id="wishCount">0 stars in the jar</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="band" id="musicbox" style="padding-top:0">
-    <div class="wrap musicbox">
-      <div class="disc" id="disc" aria-hidden="true"></div>
-      <div>
-        <h2 style="font-size:clamp(28px,3.6vw,40px)">Music box</h2>
-        <p id="mstat">Wind it up for a short original lullaby, or play an MP3 of your own.</p>
+    <section class="sec" id="music">
+      <div class="music">
+        <div class="cd" id="cd" aria-hidden="true"></div>
+        <div>
+          <h3>music box</h3>
+          <p id="mstat">A little original lullaby, or play an MP3 of your own.</p>
+        </div>
+        <div class="row">
+          <button class="jelly" id="wind" type="button">Wind it up</button>
+          <label class="jelly blue" for="own">My own song<input id="own" type="file" accept="audio/*"></label>
+        </div>
       </div>
-      <div class="ctrls">
-        <button class="btn solid" id="wind" type="button" data-mag>Wind it up</button>
-        <label class="btn pink" for="own" data-mag>Play my own song<input id="own" type="file" accept="audio/*"></label>
-      </div>
-    </div>
-  </section>
+    </section>
+
+    <footer>
+      <p>An unofficial fan site made with love by a GLLIT. Not affiliated with ILLIT, BELIFT LAB or HYBE.</p>
+      <p>Album covers and concept photos © BELIFT LAB, shared for non-commercial fan use. Other photos from Wikimedia Commons (credits on each photo).</p>
+    </footer>
+  </article>
 </main>
-
-<footer>
-  <div class="wrap">
-    <div>
-      <p><b>ILLIT Magnetic Dream Archive</b></p>
-      <p>An unofficial fan site made by a GLLIT. Not affiliated with ILLIT, Belift Lab or Hybe. Release facts follow Wikipedia; album artwork here is fan-made, not official.</p>
-    </div>
-    <div>
-      <p><b>Photo credits</b> (Wikimedia Commons, colour and haze effects added)</p>
-      <p>Member portraits, airport photo and Music Bank photo: K-POPIT 케이팝잇, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. Debut-week photo: TV10, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. White dress group photo: TV10, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-    </div>
-  </div>
-</footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
   <img id="lbImg" src="" alt="">
   <div class="lb-bar">
     <p id="lbCap"></p>
-    <div class="ctrls">
-      <button class="btn" id="lbPrev" type="button" aria-label="Previous photo">←</button>
-      <button class="btn" id="lbNext" type="button" aria-label="Next photo">→</button>
-      <button class="btn pink" id="lbClose" type="button">Close</button>
+    <div>
+      <button class="jelly blue" id="lbPrev" type="button" aria-label="Previous photo">←</button>
+      <button class="jelly blue" id="lbNext" type="button" aria-label="Next photo">→</button>
+      <button class="jelly" id="lbClose" type="button">Close</button>
     </div>
   </div>
 </dialog>
