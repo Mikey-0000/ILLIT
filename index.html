@@ -48,7 +48,8 @@
       <a class="jelly blue" href="#wish">Wish jar</a>
       <a class="jelly lilac" href="#mochi-sec">Mochi</a>
       <a class="jelly lilac" href="#listen">Jukebox ♫</a>
-      <a class="jelly" href="#music">Music box</a>
+      <a class="jelly" href="#music">Music box ♪</a>
+      <a class="jelly lilac" href="#capsule">Capsule ✧</a>
       <a class="jelly blue" href="#stamps">Stamps ✿</a>
       <a class="jelly blue" href="#lightstick">Lightstick ✧</a>
     </nav>
@@ -76,7 +77,7 @@
         <div class="ls-words" id="lsWords" aria-hidden="true"></div>
         <button class="ls-big" id="lsBig" type="button" aria-label="ILLIT lightstick. Press to change colour, left and right arrows to wave">
           <span class="ls-bloom"></span>
-          <img src="images/lightstick/lightstick.png" alt="" draggable="false" width="345" height="1061">
+          <img src="images/lightstick/lightstick.png" alt="" draggable="false" width="281" height="900">
           <span class="ls-dome"></span>
         </button>
         <div class="ls-crowd" id="lsCrowd" aria-hidden="true"></div>
@@ -151,8 +152,28 @@
 
     <section class="sec" id="photos">
       <div class="sec-head"><h2>dream photos ☁</h2><span>tap one to see it bigger, then ✿ decorate it</span></div>
-      <div class="pills" id="photoFilter" aria-label="Filter photos"><button class="pill" type="button" data-k="all" aria-pressed="true">All</button><button class="pill" type="button" data-k="srm" aria-pressed="false">SUPER REAL ME ✧</button><button class="pill" type="button" data-k="ily" aria-pressed="false">I'LL LIKE YOU ♡</button><button class="pill" type="button" data-k="bomb" aria-pressed="false">bomb</button><button class="pill" type="button" data-k="jp" aria-pressed="false">Japan singles ✿</button><button class="pill" type="button" data-k="mami" aria-pressed="false">MAMIHLAPINATAPAI</button><button class="pill" type="button" data-k="out" aria-pressed="false">Out &amp; about</button></div>
+      <div class="pills" id="photoFilter" aria-label="Filter photos"><button class="pill" type="button" data-k="all" aria-pressed="true">All</button><button class="pill" type="button" data-k="srm" aria-pressed="false">SUPER REAL ME ✧</button><button class="pill" type="button" data-k="ily" aria-pressed="false">I'LL LIKE YOU ♡</button><button class="pill" type="button" data-k="bomb" aria-pressed="false">bomb</button><button class="pill" type="button" data-k="jp" aria-pressed="false">Japan singles ✿</button><button class="pill" type="button" data-k="mami" aria-pressed="false">MAMIHLAPINATAPAI</button><button class="pill" type="button" data-k="be" aria-pressed="false">BREAK EVEN ♡</button><button class="pill" type="button" data-k="out" aria-pressed="false">Out &amp; about</button></div>
       <div class="string" id="photoList"></div>
+    </section>
+
+    <section class="sec" id="capsule">
+      <div class="sec-head"><h2>dream capsule ✧</h2><span>twist the knob for a photo and a little fortune</span></div>
+      <div class="gacha" id="gacha">
+        <div class="g-machine">
+          <span class="g-top" aria-hidden="true"><span data-svg="halo"></span></span>
+          <div class="g-globe" id="gGlobe" aria-hidden="true"></div>
+          <div class="g-body">
+            <span class="g-label pixel" aria-hidden="true">ILLIT ♡ capsule</span>
+            <button class="g-knob" id="gKnob" type="button" aria-label="Twist the knob for a capsule"><span></span></button>
+            <div class="g-chute" id="gOut"></div>
+          </div>
+          <span class="g-wing l" aria-hidden="true" data-svg="wing"></span><span class="g-wing r" aria-hidden="true" data-svg="wing"></span>
+        </div>
+        <div class="g-side">
+          <p class="pixel g-count" id="gCount" role="status">twist the knob ✧</p>
+          <div class="g-res" id="gRes" hidden></div>
+        </div>
+      </div>
     </section>
 
     <section class="sec" id="wish">
@@ -183,15 +204,21 @@
     </section>
 
     <section class="sec" id="music">
-      <div class="music">
-        <div class="cd" id="cd" aria-hidden="true"></div>
-        <div>
-          <h3>music box</h3>
-          <p id="mstat">A little original lullaby, or play an MP3 of your own.</p>
-        </div>
-        <div class="row">
-          <button class="jelly" id="wind" type="button">Wind it up</button>
-          <label class="jelly blue" for="own">My own song<input id="own" type="file" accept="audio/*"></label>
+      <div class="sec-head"><h2>music box ♪</h2><span>wind it up and every lightstick dances to Magnetic</span></div>
+      <div class="mbox" id="mbox">
+        <button class="mb-toy" id="wind" type="button" aria-pressed="false" aria-label="Wind up the music box and play Magnetic">
+          <span class="mb-lid" aria-hidden="true"><span class="mb-mirror"></span></span>
+          <span class="mb-stage" aria-hidden="true"><span class="mb-dancer"></span><span class="mb-spot"></span></span>
+          <span class="mb-body" aria-hidden="true"><span class="mb-heart">♡</span><span class="mb-key"><svg viewBox="0 0 40 52"><path d="M20 30V48" stroke="#e0b84a" stroke-width="6" stroke-linecap="round"/><circle cx="11" cy="14" r="9" fill="#f6dc8a" stroke="#e0b84a" stroke-width="3"/><circle cx="29" cy="14" r="9" fill="#f6dc8a" stroke="#e0b84a" stroke-width="3"/><circle cx="20" cy="26" r="6" fill="#f2d36b" stroke="#e0b84a" stroke-width="3"/><circle cx="8.5" cy="11" r="2.5" fill="#fff"/></svg></span><span class="mb-feet"></span></span>
+          <span class="mb-notes" aria-hidden="true"></span>
+        </button>
+        <div class="mb-side">
+          <p class="pixel mb-kicker">♪ music box</p>
+          <h3>Magnetic <small>ILLIT · SUPER REAL ME</small></h3>
+          <p id="mstat" role="status">Tap the music box to wind it up.</p>
+          <div class="mb-sp" id="mbSp"></div>
+          <label class="jelly blue mb-own" for="own">♫ play my own song<input id="own" type="file" accept="audio/*"></label>
+          <p class="mb-note">The official song, played by Spotify. Not logged in to Spotify? You'll hear a short preview. © BELIFT LAB</p>
         </div>
       </div>
     </section>

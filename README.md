@@ -20,12 +20,13 @@ Live site: https://mikey-0000.github.io/ILLIT/
 - **Stamp book:** 15 stamps to collect, one hidden in each toy (bubbles, fanchant, packs, jukebox, wishes, mochi, member pages and more)
 - **Decorate a polaroid:** open any dream photo and press ✿ Decorate to add stickers, write a caption and save it as a picture
 - **Dream jukebox:** every album and Japanese single in an official Spotify player, with a spinning CD of the cover and floating notes while music plays. Each album card has a ▶ listen button. No audio files are hosted here
-- **Dream photos:** washi-taped polaroids of official concept photos and group photos, with filters, a full-size viewer and credits
+- **Dream photos:** washi-taped polaroids of official concept photos and group photos, with filters, a full-size viewer and credits (now including GRWM, Toki Yo Tomare, STAR BOMB, Armor, FREE RIDER and BREAK EVEN "BURNING" sets)
 - **Sleepy mode:** a moon button turns the sky into a lilac starry night (remembered in your browser)
 - **Soap bubbles:** iridescent bubbles float up the page; tap to pop them
 - **Dreamcore sky:** a pastel blue sky with drifting clouds, twinkling stars, a unicorn flying past and a soft checkerboard floor, inspired by the SUPER ME concept
 - **Wish jar:** type a wish and it flies into the jar as a star (saved in your own browser)
-- **Music box:** an original lullaby, or play your own MP3
+- **Music box:** tap it and the lid opens, the winged lightstick twirls and ILLIT's "Magnetic" plays through the official Spotify embed. While it plays, every lightstick on the page pulses on the song's 131 BPM beat. You can also play your own MP3
+- **Dream capsule:** a capsule machine with angel wings. Twist the knob for a random concept photo, a little fortune and a lucky colour
 - Everything soft is jelly: buttons, bubbles, covers and cards squash and wobble when you press them
 - Falling angel feathers, sparkle and heart bursts on every tap, a star trail, and a glowing angel-cat that follows your cursor (inspired by the bomb cover)
 

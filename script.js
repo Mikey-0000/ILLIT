@@ -63,11 +63,43 @@ const ALBUMS = [
 const BL = "Official concept photo © BELIFT LAB";
 const SM = "SUPER ME concept · SUPER REAL ME", TO = "I'LL LIKE YOU · TO version", WI = "I'LL LIKE YOU · WITH version", BE = "I'LL LIKE YOU · BETWEEN version", BO = "bomb concept",
   MG = "MAGIC BOMB · bomb", SB = "STAR BOMB · bomb", TN = "Night Out · Toki Yo Tomare", TH = "Home Playing · Toki Yo Tomare",
-  FR = "FREE RIDER · MAMIHLAPINATAPAI", AR = "Armor · I Got Your Back";
+  FR = "FREE RIDER · MAMIHLAPINATAPAI", AR = "Armor · I Got Your Back", GR = "GRWM · MAMIHLAPINATAPAI", BU = "BURNING · BREAK EVEN";
 const PHOTOS = [
   { src: "images/concepts/bomb-magic-1.jpg", cap: "ILLIT turn into magical girls · MAGIC BOMB", cr: BL, r: -2, tag: "bomb" },
   { src: "images/concepts/toki-night-1.jpg", cap: TN, cr: BL, r: 2, tag: "jp" },
   { src: "images/concepts/superme-1.jpg", cap: SM, cr: BL, r: -2, tag: "srm" },
+  { src: "images/concepts/mami-grwm-1.jpg", cap: GR, cr: BL, r: -2, tag: "mami" },
+  { src: "images/concepts/toki-night-8.jpg", cap: TN, cr: BL, r: 2, tag: "jp" },
+  { src: "images/concepts/be-burning-1.jpg", cap: BU, cr: BL, r: -1, tag: "be" },
+  { src: "images/concepts/toki-home-6.jpg", cap: TH, cr: BL, r: 3, tag: "jp" },
+  { src: "images/concepts/mami-grwm-4.jpg", cap: GR, cr: BL, r: -3, tag: "mami" },
+  { src: "images/concepts/bomb-school-1.jpg", cap: BO, cr: BL, r: 1, tag: "bomb" },
+  { src: "images/concepts/toki-night-11.jpg", cap: TN, cr: BL, r: 2, tag: "jp" },
+  { src: "images/concepts/mami-grwm-2.jpg", cap: GR, cr: BL, r: -2, tag: "mami" },
+  { src: "images/concepts/be-burning-2.jpg", cap: BU, cr: BL, r: -2, tag: "be" },
+  { src: "images/concepts/toki-home-9.jpg", cap: TH, cr: BL, r: 2, tag: "jp" },
+  { src: "images/concepts/bomb-star-5.jpg", cap: SB, cr: BL, r: -1, tag: "bomb" },
+  { src: "images/concepts/mami-grwm-5.jpg", cap: GR, cr: BL, r: 3, tag: "mami" },
+  { src: "images/concepts/toki-home-7.jpg", cap: TH, cr: BL, r: -3, tag: "jp" },
+  { src: "images/concepts/igy-armor-4.jpg", cap: AR, cr: BL, r: 1, tag: "jp" },
+  { src: "images/concepts/bomb-school-2.jpg", cap: BO, cr: BL, r: 2, tag: "bomb" },
+  { src: "images/concepts/be-burning-3.jpg", cap: BU, cr: BL, r: -2, tag: "be" },
+  { src: "images/concepts/mami-grwm-3.jpg", cap: GR, cr: BL, r: -2, tag: "mami" },
+  { src: "images/concepts/toki-night-9.jpg", cap: TN, cr: BL, r: 2, tag: "jp" },
+  { src: "images/concepts/mami-free-4.jpg", cap: FR, cr: BL, r: -1, tag: "mami" },
+  { src: "images/concepts/bomb-long-1.jpg", cap: BO, cr: BL, r: 3, tag: "bomb" },
+  { src: "images/concepts/toki-home-8.jpg", cap: TH, cr: BL, r: -3, tag: "jp" },
+  { src: "images/concepts/mami-grwm-6.jpg", cap: GR, cr: BL, r: 1, tag: "mami" },
+  { src: "images/concepts/be-burning-4.jpg", cap: BU, cr: BL, r: 2, tag: "be" },
+  { src: "images/concepts/bomb-star-6.jpg", cap: SB, cr: BL, r: -2, tag: "bomb" },
+  { src: "images/concepts/toki-night-10.jpg", cap: TN, cr: BL, r: -2, tag: "jp" },
+  { src: "images/concepts/igy-armor-5.jpg", cap: AR, cr: BL, r: 2, tag: "jp" },
+  { src: "images/concepts/bomb-school-3.jpg", cap: BO, cr: BL, r: -1, tag: "bomb" },
+  { src: "images/concepts/toki-home-10.jpg", cap: TH, cr: BL, r: 3, tag: "jp" },
+  { src: "images/concepts/mami-free-5.jpg", cap: FR, cr: BL, r: -3, tag: "mami" },
+  { src: "images/concepts/bomb-long-2.jpg", cap: BO, cr: BL, r: 1, tag: "bomb" },
+  { src: "images/concepts/toki-home-11.jpg", cap: TH, cr: BL, r: 2, tag: "jp" },
+  { src: "images/concepts/mami-free-6.jpg", cap: FR, cr: BL, r: -2, tag: "mami" },
   { src: "images/concepts/superme-5.jpg", cap: "Wonhee on a cloud bed · SUPER ME", cr: BL, r: 2, tag: "srm" },
   { src: "images/concepts/superme-6.jpg", cap: "Iroha and the floral unicorn · SUPER ME", cr: BL, r: -1, tag: "srm" },
   { src: "images/concepts/superme-4.jpg", cap: SM, cr: BL, r: 3, tag: "srm" },
@@ -165,6 +197,8 @@ const SVG = {
   bow: `<svg viewBox="0 0 120 90"><path d="M60 42C40 10 6 12 10 34c3 18 30 18 50 8z" fill="#f7cdd8" stroke="#eaa6b9" stroke-width="2"/><path d="M60 42C80 10 114 12 110 34c-3 18-30 18-50 8z" fill="#f7cdd8" stroke="#eaa6b9" stroke-width="2"/><path d="M28 26c10 0 20 6 28 14M92 26c-10 0-20 6-28 14" stroke="#fde6ec" stroke-width="3" fill="none"/><path d="M56 46L38 86l12-4 8 6zM64 46l18 40-12-4-8 6z" fill="#f3c0cc" stroke="#eaa6b9" stroke-width="2"/><rect x="50" y="34" width="20" height="18" rx="8" fill="#f9d6de" stroke="#eaa6b9" stroke-width="2"/></svg>`,
   halo: `<svg viewBox="0 0 40 40" width="34" height="34"><ellipse cx="20" cy="12" rx="13" ry="5" fill="none" stroke="#f2d36b" stroke-width="3"/><path d="M20 18l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#c8aaf2"/></svg>`,
   cat: `<svg viewBox="0 0 80 70"><path d="M18 30C2 18 2 6 10 4c4 10 12 16 14 22zM62 30c16-12 16-24 8-26-4 10-12 16-14 22z" fill="#fff" stroke="#e8eeec" stroke-width="1.5"/><path d="M24 64c-4-14 0-30 16-30s20 16 16 30z" fill="#fff"/><circle cx="40" cy="30" r="14" fill="#fff"/><path d="M28 22l2-12 8 8M52 22l-2-12-8 8" fill="#fff"/><circle cx="35" cy="30" r="1.8" fill="#8c8a9c"/><circle cx="45" cy="30" r="1.8" fill="#8c8a9c"/><path d="M38 35q2 2 4 0" stroke="#e7a1b5" stroke-width="1.5" fill="none"/><path d="M56 60c10 2 14-6 10-12" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+  capsule: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff"/><path d="M10 50a40 40 0 0 1 80 0z" fill="#f4a3bf"/><circle cx="50" cy="50" r="40" fill="none" stroke="#fff" stroke-width="4"/><path d="M10 50h80" stroke="#e9d2f5" stroke-width="4"/><ellipse cx="36" cy="30" rx="9" ry="6" fill="#fff" opacity=".8"/></svg>`,
+  mbox: `<svg viewBox="0 0 100 100"><rect x="14" y="18" width="72" height="30" rx="10" fill="#ead2fb"/><ellipse cx="50" cy="33" rx="20" ry="10" fill="#eef6ff" stroke="#f6dc8a" stroke-width="3"/><rect x="10" y="48" width="80" height="38" rx="12" fill="#f6bcd2"/><path d="M50 74c-9-6-14-10-14-15a6 6 0 0 1 14-3 6 6 0 0 1 14 3c0 5-5 9-14 15z" fill="#fff"/><rect x="88" y="60" width="8" height="5" rx="2" fill="#f2d36b"/></svg>`,
   jar: `<svg viewBox="0 0 100 116"><rect x="26" y="4" width="48" height="12" rx="4" fill="#f7cdd8"/><path d="M30 16h40v8c14 6 20 18 20 34v38c0 10-8 16-18 16H28c-10 0-18-6-18-16V58c0-16 6-28 20-34z" fill="#ffffff90" stroke="#d9d2ee" stroke-width="2.5"/><g id="jarStars"></g><path d="M22 60c0-10 4-18 12-22" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
   clasp: `<svg viewBox="0 0 22 34"><circle cx="11" cy="4" r="3" fill="none" stroke="#b7bfbd" stroke-width="2"/><path d="M11 8c-7 0-9 8-9 13s4 11 9 11 9-5 9-11-2-13-9-13z" fill="#eef1f0" stroke="#aeb6b4" stroke-width="1.5"/><path d="M10 12c-3 1-5 5-5 9s2 7 5 7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M15 14l3 4" stroke="#aeb6b4" stroke-width="2" stroke-linecap="round"/></svg>`,
   satin: `<svg viewBox="0 0 160 130"><g stroke="#ead9df" stroke-width="2" stroke-linejoin="round"><path d="M80 40C58 6 12 4 10 34c-2 24 34 30 70 14z" fill="#fff"/><path d="M80 40C102 6 148 4 150 34c2 24-34 30-70 14z" fill="#fff"/><path d="M74 50L44 112l18-6 10 12 8-62zM86 50l30 62-18-6-10 12-8-62z" fill="#fbf7f8"/></g><path d="M24 30c12-14 34-10 48 6M136 30c-12-14-34-10-48 6" stroke="#fbe1e8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 42c10 6 26 8 40 4M130 42c-10 6-26 8-40 4M60 100l10-40M100 100L90 60" stroke="#f1e4e8" stroke-width="2" fill="none"/><rect x="68" y="32" width="24" height="24" rx="10" fill="#fff" stroke="#ead9df" stroke-width="2"/><path d="M73 38c3-2 8-2 12 0" stroke="#fbe1e8" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 56v16" stroke="#e3c46a" stroke-width="2"/><circle cx="80" cy="72" r="2.5" fill="#f3dc8e"/><path d="M80 106c-14-9-20-16-20-23 0-6 5-10 10-10 4 0 7 2 10 6 3-4 6-6 10-6 5 0 10 4 10 10 0 7-6 14-20 23z" fill="#f4a3bf" stroke="#fff" stroke-width="3"/><path d="M67 82c1-3 3-5 6-5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
@@ -240,7 +274,9 @@ const STAMPS = [
   ["wish", "Made a wish", "Put a wish in the jar", "jar", "#eef6ff"],
   ["mochi", "Squished the mochi 20 times", "Squish the mochi 20 times", "mochi", "#fdeef2"],
   ["sleepy", "Tried sleepy mode", "Turn on sleepy mode", "cat", "#e9eef7"],
-  ["members", "Visited all five members", "Visit every member page", "unicorn", "#e8f7f1"]
+  ["members", "Visited all five members", "Visit every member page", "unicorn", "#e8f7f1"],
+  ["musicbox", "Wound the music box", "Play Magnetic in the music box", "mbox", "#fdeaf3"],
+  ["capsule", "Opened a dream capsule", "Twist the capsule machine", "capsule", "#eaf3ff"]
 ];
 const stampIcon = k => { const [n, c] = k.split(":"); return n === "lightstick" ? `<img src="images/lightstick/lightstick-sm.png" alt="">` : c ? `<span style="color:${c};display:contents">${SVG[n]}</span>` : SVG[n] || ""; };
 let stamps = store.get("illitStamps", {}), renderStamps = null;
@@ -388,6 +424,19 @@ const rectOf = (() => {
     if (!c) { const b = el.getBoundingClientRect(); c = [b.left + scrollX, b.top + scrollY, b.width, b.height]; m.set(el, c); }
     const left = c[0] - scrollX, top = c[1] - scrollY;
     return { left, top, width: c[2], height: c[3], right: left + c[2], bottom: top + c[3] };
+  };
+})();
+/* Spotify's iFrame API has one global ready hook, so the jukebox and the music box share this loader */
+const withSpotify = (() => {
+  let api = null, loading = false; const q = [], fails = [];
+  return (cb, fail) => {
+    if (api) return cb(api);
+    q.push(cb); if (fail) fails.push(fail);
+    if (loading) return; loading = true;
+    window.onSpotifyIframeApiReady = A => { api = A; q.splice(0).forEach(f => f(A)); };
+    const s = document.createElement("script"); s.src = "https://open.spotify.com/embed/iframe-api/v1"; s.async = true;
+    s.onerror = () => fails.splice(0).forEach(f => f());
+    document.head.appendChild(s);
   };
 })();
 const burstAt = (el, n, hearts, far) => { const b = el.getBoundingClientRect(); burst(b.left + b.width / 2, b.top + b.height / 2, n, hearts, far); };
@@ -856,15 +905,13 @@ if (page === "home") {
       };
       const start = () => {
         if (started) return; started = true;
-        window.onSpotifyIframeApiReady = API => {
+        withSpotify(API => {
           if (iframe) return;
           const el = document.createElement("div"); frame.replaceChildren(el);
           API.createController(el, { uri: uri(LIST[cur]), width: "100%", height: 352 }, c => {
             ctrl = c; c.addListener("playback_update", e => setPlaying(!!e.data && !e.data.isPaused && e.data.position < e.data.duration));
           });
-        };
-        const s = document.createElement("script"); s.src = "https://open.spotify.com/embed/iframe-api/v1"; s.async = true; s.onerror = fallback;
-        document.head.appendChild(s);
+        }, fallback);
         setTimeout(() => { if (!ctrl) fallback(); }, 7000);
       };
       tabs.addEventListener("click", e => { const b = e.target.closest(".pill"); if (b) { start(); show(+b.dataset.i); spin(+b.dataset.i); } });
@@ -986,6 +1033,11 @@ if (page === "home") {
   const lb = $("#lightbox"); let li = 0;
   const open = i => { li = (i + view.length) % view.length; const p = view[li]; $("#lbImg").src = p.src; $("#lbImg").alt = p.cap; $("#lbCap").innerHTML = `${esc(p.cap)}<small>${esc(p.cr)}</small>`; if (!lb.open) lb.showModal(); };
   $("#photoList").addEventListener("click", e => { const b = e.target.closest(".pol"); if (b) open(+b.dataset.i); });
+  window.openPhoto = k => {
+    let i = view.indexOf(PHOTOS[k]);
+    if (i < 0) { $$("#photoFilter .pill").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.k === "all"))); renderPhotos("all"); i = k; }
+    open(i);
+  };
   $("#lbPrev").addEventListener("click", () => open(li - 1));
   $("#lbNext").addEventListener("click", () => open(li + 1));
   $("#lbClose").addEventListener("click", () => lb.close());
@@ -1172,30 +1224,136 @@ if (page === "home") {
   ["pointerup", "pointerleave", "pointercancel"].forEach(t => mochi.addEventListener(t, () => mochi.classList.remove("on")));
   mochi.addEventListener("click", squishMochi);
 
-  /* music box */
-  let ctx, playing = false, timer;
-  const aud = $("#aud"), cd = $("#cd");
-  const TUNE = [76, 79, 83, 84, 83, 79, 76, 74, 76, 79, 81, 79, 76, 72, 74, 76, 79, 83, 86, 84, 83, 79, 81, 79];
-  const note = (m, t) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = 440 * 2 ** ((m - 69) / 12); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.2, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + 1.4); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 1.5); };
-  const loop = () => { const t0 = ctx.currentTime + .05; TUNE.forEach((m, i) => note(m, t0 + i * .34)); timer = setTimeout(loop, TUNE.length * 340); };
-  const stopBox = () => { clearTimeout(timer); playing = false; $("#wind").textContent = "Wind it up"; };
-  $("#wind").addEventListener("click", async () => {
-    try {
-      aud.pause();
-      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-      await ctx.resume();
-      if (playing) { stopBox(); cd.classList.remove("spin"); $("#mstat").textContent = "The music box is resting."; return; }
-      playing = true; loop(); cd.classList.add("spin");
-      $("#wind").textContent = "Stop"; $("#mstat").textContent = "Now playing: an original dream lullaby."; toast("♪ the music box is singing");
-    } catch (err) { $("#mstat").textContent = "Your browser blocked sound here. Try again after a tap."; }
-  });
-  $("#own").addEventListener("change", async e => {
-    const f = e.target.files[0]; if (!f) return;
-    stopBox();
-    aud.src = URL.createObjectURL(f);
-    try { await aud.play(); cd.classList.add("spin"); $("#mstat").textContent = "Now playing: " + f.name; toast("♪ " + f.name); }
-    catch (err) { $("#mstat").textContent = "Couldn't play that file."; }
-  });
+  /* ---------- dream capsule machine: twist for a random concept photo + a little fortune ---------- */
+  {
+    const gm = $("#gacha");
+    if (gm) {
+      const POOL = PHOTOS.filter(p => p.tag !== "out");
+      const FORTUNES = [
+        "today you're super real ✧", "someone thinks you're magnetic ♡", "a lucky girl syndrome kind of day ☘",
+        "eat something sweet, you earned it", "your wish is already on its way ☁", "drink water and sparkle ✧",
+        "a cute photocard is coming your way", "be your own magical girl today", "it's a good day to start something new",
+        "sleep early and dream big ☾", "someone will make you smile today", "wear your favourite colour ♡",
+        "sing your favourite song out loud ♪", "your angel wings are showing ✧", "tiny steps still count ☁",
+        "call a friend you miss ♡", "let your heart do the dance", "you shine brighter than a lightstick"
+      ];
+      const caps = ["#f7b8cf", "#d3b6fa", "#a9d3f5", "#a8ecd4", "#ffe59a"];
+      const globe = $("#gGlobe"), out = $("#gOut"), res = $("#gRes");
+      globe.innerHTML = Array.from({ length: 13 }, (_, i) =>
+        `<i style="--c:${caps[i % 5]};left:${(8 + (i * 37) % 70)}%;top:${(34 + (i * 53) % 46)}%;--r:${(i * 47) % 360}deg"></i>`).join("");
+      let turns = store.get("illitCapsules", 0), busy = false;
+      const count = () => { $("#gCount").textContent = turns ? `${turns} capsule${turns > 1 ? "s" : ""} opened` : "twist the knob ✧"; };
+      count();
+      $("#gKnob").addEventListener("click", () => {
+        if (busy) return; busy = true;
+        const p = POOL[Math.random() * POOL.length | 0], f = FORTUNES[Math.random() * FORTUNES.length | 0];
+        const c = caps[Math.random() * 5 | 0], lc = LS.colors[Math.random() * 5 | 0];
+        gm.classList.remove("open"); gm.classList.add("turn");
+        res.hidden = true;
+        out.innerHTML = `<button class="g-cap" type="button" style="--c:${c}" aria-label="Open the capsule"><span></span></button>`;
+        const done = () => {
+          gm.classList.remove("turn", "drop"); gm.classList.add("open");
+          res.innerHTML = `<img src="${p.src}" alt=""><div><p class="pixel">dream fortune ✧</p><p class="g-f">${esc(f)}</p>
+            <p class="g-l">lucky colour <b style="--lc:${lc[1]}">${lc[0]}</b></p><p class="g-cap-txt">${esc(p.cap)} · ${esc(p.cr)}</p></div>`;
+          res.hidden = false;
+          burstAt(res, 18, true, 80); poke(res, 1);
+          turns++; store.set("illitCapsules", turns); count(); stamp("capsule");
+          busy = false;
+        };
+        setTimeout(() => {
+          gm.classList.add("drop");
+          const cap = out.querySelector(".g-cap");
+          let opened = false;
+          const open = () => { if (opened) return; opened = true; cap.classList.add("pop"); setTimeout(done, reduced ? 0 : 380); };
+          cap.addEventListener("click", open);
+          setTimeout(open, reduced ? 0 : 1300);
+        }, reduced ? 0 : 900);
+      });
+      res.addEventListener("click", e => { if (e.target.matches("img")) { const i = PHOTOS.findIndex(q => q.src === e.target.getAttribute("src")); if (i >= 0 && window.openPhoto) window.openPhoto(i); } });
+    }
+  }
+
+  /* ---------- music box: the winged lightstick twirls to ILLIT's "Magnetic" (official Spotify embed) ---------- */
+  {
+    const box = $("#mbox"), toy = $("#wind"), aud = $("#aud"), stat = $("#mstat"), spot = $("#mbSp");
+    $(".mb-dancer").innerHTML = winged("dancer");
+    const TRACK = "spotify:track:1aKvZDoLGkNMxoRYgkckZG";          // Magnetic, SUPER REAL ME (official)
+    const BEAT = 60000 / 131;                                          // Magnetic runs at 131 BPM
+    let ctrl = null, iframe = null, sp = false, own = false, asked = false, ready = false, pending = null, noteT = 0, lastPos = -1, lastAt = 0;
+    const notes = $(".mb-notes");
+    const sing = on => {
+      clearInterval(noteT);
+      if (!on || reduced) return;
+      noteT = setInterval(() => {
+        if (document.hidden || box.closest(".zz")) return;
+        const n = document.createElement("i"); n.textContent = ["♪", "♫", "♡", "✧"][Math.random() * 4 | 0];
+        n.style.cssText = `left:${30 + Math.random() * 40}%;--dx:${(Math.random() * 80 - 40).toFixed(0)}px;color:${COLORS[Math.random() * 4 | 0]}`;
+        notes.appendChild(n); setTimeout(() => n.remove(), 2600);
+      }, 380);
+    };
+    /* every lightstick on the page pulses on the beat while Magnetic plays */
+    const beat = (on, pos = 0) => {
+      document.body.classList.toggle("beat", on);
+      if (on) document.body.style.setProperty("--beat-delay", `${-(pos % BEAT).toFixed(0)}ms`);
+    };
+    const show = () => {
+      const on = sp || own;
+      box.classList.toggle("on", on); toy.setAttribute("aria-pressed", String(on)); sing(on);
+      stat.textContent = sp ? "♪ now playing: Magnetic — every lightstick is dancing to the beat" : own ? "♪ now playing your own song" : ctrl || iframe ? "The music box is resting. Tap it to play again." : "Tap the music box to wind it up.";
+      if (on) stamp("musicbox");
+    };
+    const update = e => {
+      const d = e.data || {};
+      const now = !!d.duration && !d.isPaused && d.position < d.duration;
+      if (now !== sp) { sp = now; if (sp) { own = false; aud.pause(); } show(); beat(sp, d.position || 0); lastPos = d.position; lastAt = performance.now(); return; }
+      /* re-sync the beat after a seek */
+      if (sp && lastPos >= 0 && Math.abs((d.position - lastPos) - (performance.now() - lastAt)) > 900) beat(true, d.position);
+      lastPos = d.position; lastAt = performance.now();
+    };
+    const fallback = () => {
+      if (ctrl || iframe) return;
+      iframe = document.createElement("iframe");
+      Object.assign(iframe, { title: "Magnetic by ILLIT on Spotify", loading: "lazy", allow: "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" });
+      iframe.src = "https://open.spotify.com/embed/track/1aKvZDoLGkNMxoRYgkckZG";
+      spot.replaceChildren(iframe); box.classList.add("ready");
+      stat.textContent = "Press ▶ in the Spotify player to hear Magnetic.";
+    };
+    const load = then => {
+      if (ready) return then && then();
+      if (then) pending = then;
+      if (then) stat.textContent = "Winding up the music box…";
+      if (asked) return; asked = true;
+      withSpotify(API => {
+        if (iframe) return;
+        const el = document.createElement("div"); spot.replaceChildren(el);
+        API.createController(el, { uri: TRACK, width: "100%", height: 80 }, c => {
+          ctrl = c; box.classList.add("ready"); c.addListener("playback_update", update);
+          c.addListener("ready", () => { ready = true; if (pending) { const f = pending; pending = null; f(); } });
+        });
+      }, fallback);
+      setTimeout(() => { if (!ctrl) fallback(); }, 7000);
+    };
+    const tryPlay = () => {
+      ctrl.play();
+      setTimeout(() => { if (!sp) stat.textContent = "Press ▶ in the Spotify player to start Magnetic ♪"; }, 2500);
+    };
+    toy.addEventListener("click", () => {
+      poke(toy, .5);
+      if (own) { aud.pause(); own = false; show(); return; }
+      if (iframe) { stat.textContent = "Press ▶ in the Spotify player to hear Magnetic."; return; }
+      if (!ready) { load(tryPlay); return; }
+      if (sp) ctrl.pause(); else tryPlay();
+    });
+    $("#own").addEventListener("change", async e => {
+      const f = e.target.files[0]; if (!f) return;
+      if (ctrl && sp) ctrl.pause();
+      aud.src = URL.createObjectURL(f);
+      try { await aud.play(); own = true; sp = false; beat(false); show(); stat.textContent = "♪ now playing: " + f.name; toast("♪ " + f.name); }
+      catch (err) { stat.textContent = "Couldn't play that file."; }
+    });
+    aud.addEventListener("ended", () => { own = false; show(); });
+    new IntersectionObserver(([en], ob) => { if (en.isIntersecting) { load(); ob.disconnect(); } }, { rootMargin: "250px" }).observe(box);
+  }
 }
 
 /* ================= member page ================= */
