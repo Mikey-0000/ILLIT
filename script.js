@@ -56,7 +56,7 @@ const ALBUMS = [
 
 /* To add a concept photo: save it in images/concepts/ and add a line here (tag "concept" or "out"). */
 const BL = "Official concept photo © BELIFT LAB";
-const SM = "SUPER ME concept · SUPER REAL ME", TO = "I'LL LIKE YOU · TO version", WI = "I'LL LIKE YOU · WITH version", BO = "bomb concept";
+const SM = "SUPER ME concept · SUPER REAL ME", TO = "I'LL LIKE YOU · TO version", WI = "I'LL LIKE YOU · WITH version", BE = "I'LL LIKE YOU · BETWEEN version", BO = "bomb concept";
 const PHOTOS = [
   { src: "images/concepts/superme-1.jpg", cap: SM, cr: BL, r: -2, tag: "srm" },
   { src: "images/concepts/superme-5.jpg", cap: "Wonhee on a cloud bed · SUPER ME", cr: BL, r: 2, tag: "srm" },
@@ -75,9 +75,26 @@ const PHOTOS = [
   { src: "images/concepts/ily-with-2.jpg", cap: WI, cr: BL, r: -1, tag: "ily" },
   { src: "images/concepts/ily-with-1.jpg", cap: WI, cr: BL, r: 3, tag: "ily" },
   { src: "images/concepts/ily-with-3.jpg", cap: WI, cr: BL, r: -3, tag: "ily" },
+  { src: "images/concepts/ily-with-4.jpg", cap: WI, cr: BL, r: 2, tag: "ily" },
+  { src: "images/concepts/ily-with-5.jpg", cap: WI, cr: BL, r: -2, tag: "ily" },
+  { src: "images/concepts/ily-with-6.jpg", cap: WI, cr: BL, r: 3, tag: "ily" },
+  { src: "images/concepts/ily-with-7.jpg", cap: WI, cr: BL, r: -1, tag: "ily" },
+  { src: "images/concepts/ily-to-8.jpg", cap: TO, cr: BL, r: 1, tag: "ily" },
+  { src: "images/concepts/ily-between-1.jpg", cap: BE, cr: BL, r: -3, tag: "ily" },
+  { src: "images/concepts/ily-between-2.jpg", cap: BE, cr: BL, r: 2, tag: "ily" },
+  { src: "images/concepts/ily-between-3.jpg", cap: BE, cr: BL, r: -1, tag: "ily" },
+  { src: "images/concepts/ily-between-4.jpg", cap: BE, cr: BL, r: 3, tag: "ily" },
+  { src: "images/concepts/ily-between-5.jpg", cap: BE, cr: BL, r: -2, tag: "ily" },
   { src: "images/concepts/bomb-1.jpg", cap: BO, cr: BL, r: 2, tag: "bomb" },
   { src: "images/concepts/bomb-2.jpg", cap: BO, cr: BL, r: -2, tag: "bomb" },
   { src: "images/concepts/bomb-3.jpg", cap: BO, cr: BL, r: 1, tag: "bomb" },
+  { src: "images/concepts/bomb-4.jpg", cap: BO, cr: BL, r: -2, tag: "bomb" },
+  { src: "images/concepts/bomb-5.jpg", cap: BO, cr: BL, r: 3, tag: "bomb" },
+  { src: "images/concepts/bomb-6.jpg", cap: BO, cr: BL, r: -1, tag: "bomb" },
+  { src: "images/concepts/bomb-7.jpg", cap: BO, cr: BL, r: 2, tag: "bomb" },
+  { src: "images/concepts/bomb-8.jpg", cap: BO, cr: BL, r: -3, tag: "bomb" },
+  { src: "images/concepts/bomb-9.jpg", cap: BO, cr: BL, r: 1, tag: "bomb" },
+  { src: "images/concepts/bomb-10.jpg", cap: BO, cr: BL, r: -2, tag: "bomb" },
   { src: "images/concepts/white-room.jpg", cap: "In the white room", cr: BL, r: -2, tag: "srm" },
   { src: "images/concepts/ily-group-1.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 2, tag: "ily" },
   { src: "images/concepts/ily-group-2.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -1, tag: "ily" },
@@ -117,12 +134,28 @@ const SVG = {
   satin: `<svg viewBox="0 0 160 130"><g stroke="#ead9df" stroke-width="2" stroke-linejoin="round"><path d="M80 40C58 6 12 4 10 34c-2 24 34 30 70 14z" fill="#fff"/><path d="M80 40C102 6 148 4 150 34c2 24-34 30-70 14z" fill="#fff"/><path d="M74 50L44 112l18-6 10 12 8-62zM86 50l30 62-18-6-10 12-8-62z" fill="#fbf7f8"/></g><path d="M24 30c12-14 34-10 48 6M136 30c-12-14-34-10-48 6" stroke="#fbe1e8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M30 42c10 6 26 8 40 4M130 42c-10 6-26 8-40 4M60 100l10-40M100 100L90 60" stroke="#f1e4e8" stroke-width="2" fill="none"/><rect x="68" y="32" width="24" height="24" rx="10" fill="#fff" stroke="#ead9df" stroke-width="2"/><path d="M73 38c3-2 8-2 12 0" stroke="#fbe1e8" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M80 56v16" stroke="#e3c46a" stroke-width="2"/><circle cx="80" cy="72" r="2.5" fill="#f3dc8e"/><path d="M80 106c-14-9-20-16-20-23 0-6 5-10 10-10 4 0 7 2 10 6 3-4 6-6 10-6 5 0 10 4 10 10 0 7-6 14-20 23z" fill="#f4a3bf" stroke="#fff" stroke-width="3"/><path d="M67 82c1-3 3-5 6-5" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
   mochi: `<svg viewBox="0 0 130 112"><defs><radialGradient id="mg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" style="stop-color:var(--mc, #fbe4ea)"/></radialGradient></defs><ellipse cx="65" cy="106" rx="44" ry="5" fill="#e7d9de" opacity=".7"/><ellipse cx="65" cy="10" rx="20" ry="6" fill="none" stroke="#f2d36b" stroke-width="3"/><path d="M10 90C4 58 30 20 65 20s61 38 55 70c-2 10-20 14-55 14S12 100 10 90z" fill="url(#mg)" stroke="#efdfe5" stroke-width="2"/><path d="M30 46c6-10 16-16 26-17" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="74" rx="9" ry="5" fill="#f7c3d0" opacity=".8"/><ellipse cx="92" cy="74" rx="9" ry="5" fill="#f7c3d0" opacity=".8"/><g class="e1" fill="#4b4858"><circle cx="48" cy="64" r="4"/><circle cx="82" cy="64" r="4"/><circle cx="49.5" cy="62.5" r="1.3" fill="#fff"/><circle cx="83.5" cy="62.5" r="1.3" fill="#fff"/></g><g class="e2" stroke="#4b4858" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M42 59l9 5-9 5M88 59l-9 5 9 5"/></g><path d="M58 74q3.5 4 7 0 3.5 4 7 0" stroke="#4b4858" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`
 };
-/* fluffy angel wing: rows of rounded feathers under a cloud of coverts */
+/* cute angel wing: a puffy arm rising to the tip, feathers hanging under it,
+   longest at the outer tip, with pink-tinted ends. Drawn for the left side; CSS flips it for the right. */
 SVG.wing = (() => {
-  const pri = Array.from({ length: 6 }, (_, i) => { const x = 102 - i * 12, y = 40 + i * 2.2, ry = 18 + i * 2.6; return `<ellipse cx="${x}" cy="${(y + ry * .55).toFixed(1)}" rx="8.5" ry="${ry.toFixed(1)}" transform="rotate(${15 + i * 6} ${x} ${y.toFixed(1)})"/>`; }).join("");
-  const sec = Array.from({ length: 5 }, (_, i) => { const x = 106 - i * 13, y = 32 + i * 1.5, ry = 12 + i * 2; return `<ellipse cx="${x}" cy="${(y + ry * .5).toFixed(1)}" rx="9.5" ry="${ry}" transform="rotate(${10 + i * 6} ${x} ${y})"/>`; }).join("");
-  const cov = k => Array.from({ length: 7 }, (_, i) => `<circle cx="${114 - i * 12}" cy="${(24 + i * 1.6).toFixed(1)}" r="${(11.5 - i * .7 - k).toFixed(1)}"/>`).join("");
-  return `<svg viewBox="0 0 126 112"><g fill="url(#gFeather)" stroke="#ddd5f2" stroke-width="1.6">${pri}</g><g fill="url(#gFeather)" stroke="#e4ddf4" stroke-width="1.5">${sec}</g><g fill="url(#gCovert)" stroke="#e6def4" stroke-width="1.6">${cov(0)}</g><g fill="url(#gCovert)">${cov(1.6)}</g><g class="glint" fill="#fff"><path d="M58 64l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z"/><path d="M84 78l1.2 2.4 2.4 1.2-2.4 1.2-1.2 2.4-1.2-2.4-2.4-1.2 2.4-1.2z"/></g><g fill="#fbe1e8" opacity=".9"><circle cx="92" cy="26" r="3.2"/><circle cx="70" cy="30" r="2.4"/></g><path d="M108 18c-3-4-9-1-6 4l6 5 6-5c3-5-3-8-6-4z" fill="#f4a3bf"/></svg>`;
+  const S = [120, 66], C = [76, 22], T = [18, 12];
+  const A = t => [(1 - t) ** 2 * S[0] + 2 * (1 - t) * t * C[0] + t * t * T[0], (1 - t) ** 2 * S[1] + 2 * (1 - t) * t * C[1] + t * t * T[1]];
+  const f = (t, ang, L, w) => { const [x, y] = A(t); return `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - w / 2).toFixed(1)}" width="${w}" height="${L.toFixed(1)}" rx="${w / 2}" transform="rotate(${ang.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`; };
+  let pri = "", sec = "";
+  for (let i = 5; i >= 0; i--) { const k = i / 5; pri += f(.12 + k * .84, 2 + k * 16, 22 + k * 66, 22); }
+  for (let i = 5; i >= 0; i--) { const k = i / 5; sec += f(.06 + k * .8, -2 + k * 12.8, (22 + k * 66) * .5, 24); }
+  const arm = `M${S[0]} ${S[1]}Q${C[0]} ${C[1]} ${T[0]} ${T[1]}`;
+  const dots = r0 => Array.from({ length: 8 }, (_, i) => { const [x, y] = A(.04 + i * .125); return `<circle cx="${x.toFixed(1)}" cy="${(y + 7).toFixed(1)}" r="${(12 - i * .6 - r0).toFixed(1)}"/>`; }).join("");
+  const blush = [.45, .7].map(q => { const [x, y] = A(q); return `<circle cx="${x.toFixed(1)}" cy="${(y - 2).toFixed(1)}" r="2.3"/>`; }).join("");
+  return `<svg viewBox="0 0 132 120" overflow="visible">
+<g fill="url(#gWingTip)" stroke="#d6cbef" stroke-width="2">${pri}</g>
+<g fill="url(#gWingTip2)" stroke="#ddd3f2" stroke-width="2">${sec}</g>
+<g fill="#d6cbef">${dots(0)}</g><path d="${arm}" fill="none" stroke="#d6cbef" stroke-width="27" stroke-linecap="round"/>
+<g fill="#fff">${dots(2.2)}</g><path d="${arm}" fill="none" stroke="#fff" stroke-width="22.6" stroke-linecap="round"/>
+<path d="M${S[0] - 16} ${S[1] - 16}Q${C[0] + 4} ${C[1] - 2} ${T[0] + 12} ${T[1] - 4}" fill="none" stroke="#f1ecfb" stroke-width="3" stroke-linecap="round"/>
+<g fill="#f9c9dc">${blush}</g>
+<path d="M${S[0] - 4} ${S[1] - 8}c-3-4-9-1-6 4l6 5 6-5c3-5-3-8-6-4z" fill="#f4a3bf" stroke="#fff" stroke-width="1.5"/>
+<g class="glint" fill="#fff"><path d="M40 70l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z"/><path d="M70 74l1.2 2.4 2.4 1.2-2.4 1.2-1.2 2.4-1.2-2.4-2.4-1.2 2.4-1.2z"/></g>
+</svg>`;
 })();
 /* a glossy jelly heart: colour comes from CSS `color` */
 SVG.gheart = `<svg viewBox="-2 -2 44 42"><path d="M20 34C8 26 1 19 1 11 1 5 5.5 1 11 1c4 0 7 2 9 5.5C22 3 25 1 29 1c5.5 0 10 4 10 10 0 8-7 15-19 23z" fill="currentColor"/><path d="M20 34C8 26 1 19 1 11 1 5 5.5 1 11 1c4 0 7 2 9 5.5C22 3 25 1 29 1c5.5 0 10 4 10 10 0 8-7 15-19 23z" fill="url(#gShade)"/><path d="M20 34C8 26 1 19 1 11 1 5 5.5 1 11 1c4 0 7 2 9 5.5C22 3 25 1 29 1c5.5 0 10 4 10 10 0 8-7 15-19 23z" fill="url(#gGloss)"/><ellipse cx="11" cy="9.5" rx="5.2" ry="3" fill="#fff" opacity=".9" transform="rotate(-32 11 9.5)"/><circle cx="29.5" cy="7.5" r="1.7" fill="#fff" opacity=".75"/><path d="M20 34C8 26 1 19 1 11 1 5 5.5 1 11 1c4 0 7 2 9 5.5C22 3 25 1 29 1c5.5 0 10 4 10 10 0 8-7 15-19 23z" fill="none" stroke="#fff" stroke-width="2.2" opacity=".95"/></svg>`;
@@ -133,6 +166,8 @@ const DEFS = `<svg class="defs" width="0" height="0" aria-hidden="true" focusabl
 <linearGradient id="gMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cc"/><stop offset=".5" stop-color="#f7d870"/><stop offset="1" stop-color="#eeb34e"/></linearGradient>
 <linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6eeff"/><stop offset=".45" stop-color="#d2b0fa"/><stop offset="1" stop-color="#a57fe8"/></linearGradient>
 <linearGradient id="gFeather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#f6f2ff"/><stop offset="1" stop-color="#e9e0ff"/></linearGradient>
+<linearGradient id="gWingTip" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fbe0ee"/></linearGradient>
+<linearGradient id="gWingTip2" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#efe8fd"/></linearGradient>
 <radialGradient id="gCovert" cx=".4" cy=".35" r=".7"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#f1ebfb"/></radialGradient>
 </defs></svg>`;
 SVG.seal = `<svg viewBox="0 0 80 74"><path d="M40 70C14 52 2 38 2 22 2 10 11 2 22 2c8 0 14 4 18 11C44 6 50 2 58 2c11 0 20 8 20 20 0 16-12 30-38 48z" fill="#f4a3bf" stroke="#fff" stroke-width="4"/><path d="M40 58C22 45 14 35 14 24c0-6 4-11 10-11 6 0 11 4 16 12 5-8 10-12 16-12 6 0 10 5 10 11 0 11-8 21-26 34z" fill="#f7b8cb"/><path d="M20 18c3-4 8-5 12-3" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="40" y="42" text-anchor="middle" font-family="DotGothic16, monospace" font-size="13" fill="#fff">ILLIT</text></svg>`;
@@ -301,6 +336,17 @@ LS.paint();
 }
 
 /* ================= stickers you can play with ================= */
+{
+  const LINES = ["hi GLLIT ♡", "you're magnetic ✧", "sweet dreams ☾", "squish me!", "I'll like you ♡", "kira kira ✧", "super real me!", "boop ♡"];
+  let said = 0;
+  const say = t => {
+    if (t.querySelector(".say")) return;
+    const s = document.createElement("span"); s.className = "say"; s.textContent = LINES[said++ % LINES.length];
+    t.appendChild(s); setTimeout(() => s.remove(), 1800);
+  };
+  addEventListener("pointerover", e => { const t = e.target.closest && e.target.closest(".hero-sticker,.drift"); if (t && e.pointerType === "mouse") say(t); });
+  addEventListener("click", e => { const t = e.target.closest && e.target.closest(".hero-sticker,.drift"); if (t) say(t); });
+}
 {
   const PUFF = SVG.feather;
   addEventListener("click", e => {
@@ -503,7 +549,7 @@ if (page === "home") {
 
   /* hero: dreamy crossfade through concept photos */
   {
-    const halo = $(".hero .halo"), SLIDES = ["images/concepts/white-room.jpg", "images/concepts/superme-1.jpg", "images/concepts/superme-5.jpg", "images/concepts/ily-to-7.jpg", "images/concepts/superme-6.jpg", "images/concepts/ily-to-6.jpg", "images/concepts/superme-7.jpg"];
+    const halo = $(".hero .halo"), SLIDES = ["images/concepts/white-room.jpg", "images/concepts/superme-1.jpg", "images/concepts/superme-5.jpg", "images/concepts/ily-to-7.jpg", "images/concepts/superme-6.jpg", "images/concepts/ily-to-6.jpg", "images/concepts/superme-7.jpg", "images/concepts/ily-with-2.jpg", "images/concepts/ily-to-8.jpg"];
     if (halo && !reduced) {
       halo.insertAdjacentHTML("beforeend", SLIDES.slice(1).map(s => `<img class="slide" src="${s}" alt="" loading="lazy">`).join(""));
       const imgs = [halo.querySelector("img"), ...halo.querySelectorAll(".slide")];
@@ -721,7 +767,7 @@ if (page === "home") {
   let view = PHOTOS;
   const renderPhotos = tag => {
     view = tag === "all" ? PHOTOS : PHOTOS.filter(p => p.tag === tag);
-    $("#photoList").innerHTML = view.map((p, i) => `<button class="pol${i % 4 === 1 ? " heart" : ""}" type="button" data-i="${i}" style="--r:${p.r}deg;animation-delay:-${(i * .7).toFixed(1)}s" aria-label="Open photo: ${esc(p.cap)}"><img src="${p.src}" alt="" loading="lazy"><span>${esc(p.cap)}</span></button>`).join("");
+    $("#photoList").innerHTML = view.map((p, i) => `<button class="pol${i % 4 === 1 ? " heart" : ""}" type="button" data-i="${i}" style="--r:${p.r}deg;animation-delay:-${(i * .7).toFixed(1)}s" aria-label="Open photo: ${esc(p.cap)}"><img src="${p.src}" alt="" loading="lazy"><span>${esc(p.cap)}</span>${i % 3 === 0 ? `<i class="pstk ${["h", "s", "m"][i % 9 / 3 | 0]}" aria-hidden="true">${i % 9 === 0 ? SVG.gheart : i % 9 === 3 ? SVG.star : SVG.moon}</i>` : ""}</button>`).join("");
   };
   renderPhotos("all");
   $("#photoFilter").addEventListener("click", e => { const b = e.target.closest(".pill"); if (!b) return; $$("#photoFilter .pill").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderPhotos(b.dataset.k); });

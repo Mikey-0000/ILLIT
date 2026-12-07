@@ -41,7 +41,7 @@ Save the photo in `images/concepts/`, then add a line to the `PHOTOS` list at th
   - 티비텐 TV10 (CC BY 4.0): moka-2
   - theMEGASTUDY (CC BY 4.0): yunah-2, minju-4, moka-3, wonhee-3, iroha-1
   - K-POPIT 케이팝잇 (CC BY 4.0): yunah-3, minju-1, minju-3, minju-5, minju-6, minju-7, moka-1, moka-4, moka-5, moka-6, moka-7, wonhee-1, wonhee-5, wonhee-6, wonhee-7, iroha-2, iroha-3
-- Concept cards (`images/concepts/<member>-c1…c6.jpg`) and group concept photos (`ily-group-*`, `srm-group-*`, `white-room.jpg`): official photos © BELIFT LAB, shared for non-commercial fan use. Member labels for c1–c5 follow the kprofiles concept photo archive; SUPER ME (`superme-*`, `wonhee-c6`, `iroha-c6`), I'LL LIKE YOU TO/WITH (`ily-to-*`, `ily-with-*`) and bomb (`bomb-*`) photos come from THE FIRST TIMES news articles, which name each version.
+- Concept cards (`images/concepts/<member>-c1…c6.jpg`) and group concept photos (`ily-group-*`, `srm-group-*`, `white-room.jpg`): official photos © BELIFT LAB, shared for non-commercial fan use. Member labels for c1–c5 follow the kprofiles concept photo archive; SUPER ME (`superme-*`, `wonhee-c6`, `iroha-c6`), I'LL LIKE YOU TO/WITH/BETWEEN (`ily-to-*`, `ily-with-*`, `ily-between-*`) and bomb (`bomb-*`) photos come from THE FIRST TIMES news articles, which name each version.
 - `group-jan2026.jpg`: TV10, CC BY 4.0; `group-canadagoose.jpg` and `group-commute.jpg`: 티비텐, CC BY 3.0, via Wikimedia Commons.
 - `group2.jpg` and `magnetic-musicbank.jpg`: K-POPIT 케이팝잇, CC BY 3.0, via Wikimedia Commons.
 - `magnetic-showcase.jpg`: TV10, CC BY 3.0; `group.jpg`: TV10, CC BY 4.0, via Wikimedia Commons.
