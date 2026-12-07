@@ -47,6 +47,7 @@
       <a class="jelly lilac" href="#photos">Dream photos</a>
       <a class="jelly blue" href="#wish">Wish jar</a>
       <a class="jelly lilac" href="#mochi-sec">Mochi</a>
+      <a class="jelly lilac" href="#listen">Jukebox ♫</a>
       <a class="jelly" href="#music">Music box</a>
       <a class="jelly blue" href="#lightstick">Lightstick ✧</a>
     </nav>
@@ -129,9 +130,26 @@
       <p class="hint">Official covers © BELIFT LAB. Tracklists from Wikipedia; the lead single has a ♡.</p>
     </section>
 
+    <section class="sec" id="listen">
+      <div class="sec-head"><h2>dream jukebox ♫</h2><span>pick an album, then press play</span></div>
+      <div class="juke" id="juke">
+        <div class="juke-side">
+          <div class="notes" id="notes" aria-hidden="true"></div>
+          <button class="disc-wrap" id="discWrap" type="button" aria-label="Play or pause"><span class="disc"><img id="discImg" src="images/covers/super-real-me.jpg" alt=""></span><span class="arm" aria-hidden="true"></span></button>
+          <p class="now" id="jukeNow"></p>
+          <div class="juke-ctl"><button class="jelly lilac" id="jukePrev" type="button" aria-label="Previous album">◀</button><button class="jelly blue" id="jukeNext" type="button" aria-label="Next album">▶</button></div>
+        </div>
+        <div class="juke-main">
+          <div class="pills juke-tabs" id="jukeTabs" role="group" aria-label="Choose an album"></div>
+          <div class="juke-frame" id="jukeFrame"><p class="juke-wait">♫ the jukebox is waking up…</p></div>
+        </div>
+      </div>
+      <p class="hint">Official ILLIT albums streamed from Spotify. Logged in to Spotify in this browser, you hear full songs; otherwise Spotify plays 30-second previews. Covers © BELIFT LAB.</p>
+    </section>
+
     <section class="sec" id="photos">
       <div class="sec-head"><h2>dream photos ☁</h2><span>tap one to see it bigger</span></div>
-      <div class="pills" id="photoFilter" aria-label="Filter photos"><button class="pill" type="button" data-k="all" aria-pressed="true">All</button><button class="pill" type="button" data-k="srm" aria-pressed="false">SUPER REAL ME ✧</button><button class="pill" type="button" data-k="ily" aria-pressed="false">I'LL LIKE YOU ♡</button><button class="pill" type="button" data-k="bomb" aria-pressed="false">bomb</button><button class="pill" type="button" data-k="out" aria-pressed="false">Out &amp; about</button></div>
+      <div class="pills" id="photoFilter" aria-label="Filter photos"><button class="pill" type="button" data-k="all" aria-pressed="true">All</button><button class="pill" type="button" data-k="srm" aria-pressed="false">SUPER REAL ME ✧</button><button class="pill" type="button" data-k="ily" aria-pressed="false">I'LL LIKE YOU ♡</button><button class="pill" type="button" data-k="bomb" aria-pressed="false">bomb</button><button class="pill" type="button" data-k="jp" aria-pressed="false">Japan singles ✿</button><button class="pill" type="button" data-k="mami" aria-pressed="false">MAMIHLAPINATAPAI</button><button class="pill" type="button" data-k="out" aria-pressed="false">Out &amp; about</button></div>
       <div class="string" id="photoList"></div>
     </section>
 

@@ -14,6 +14,11 @@ const MEMBERS = [
   { id: "iroha", n: "Iroha", ko: "이로하", ja: "いろは", c: "#cfeee2", from: "Japan",
     hl: ["La Roche-Posay Tone Up UV ambassador with Moka (February 2025)"] }
 ];
+/* Japanese singles, for the album player */
+const JP_SINGLES = [
+  { id: "toki-yo-tomare", sp: "34XoGWHnpRwZZieuoUN6sP", t: "Toki Yo Tomare", kind: "Japan 1st single", date: "3 Sep 2025", ac: "#f3dfe9" },
+  { id: "i-got-your-back", sp: "6vw2GCTaDdPhzCvgMRcIjW", t: "I Got Your Back", kind: "Japan 2nd single", date: "26 Jul 2026", ac: "#e3ecf2" }
+];
 const MEM = Object.fromEntries(MEMBERS.map(m => [m.id, m]));
 
 /* Photocards. Real photos from Wikimedia Commons: [id, photographer, licence, when].
@@ -40,24 +45,28 @@ const RAR = { normal: "dream", holo: "holo ✧", angel: "angel ♡" };
 const RANK = { normal: 0, holo: 1, angel: 2 };
 
 const ALBUMS = [
-  { id: "super-real-me", t: "SUPER REAL ME", kind: "1st mini album", date: "25 Mar 2024", ac: "#dfeaf0",
+  { id: "super-real-me", sp: "6irebIc6UO8fN0jl4UlzBS", t: "SUPER REAL ME", kind: "1st mini album", date: "25 Mar 2024", ac: "#dfeaf0",
     tr: ["My World", "Magnetic", "Midnight Fiction", "Lucky Girl Syndrome"], lead: 1 },
-  { id: "ill-like-you", t: "I'LL LIKE YOU", kind: "2nd mini album", date: "21 Oct 2024", ac: "#f7d9e1",
+  { id: "ill-like-you", sp: "7CBwpeVQ27cWwyEYjByVH1", t: "I'LL LIKE YOU", kind: "2nd mini album", date: "21 Oct 2024", ac: "#f7d9e1",
     tr: ["I'll Like You", "Cherish (My Love)", "IYKYK (If You Know You Know)", "Pimple", "Tick-Tack"], lead: 1 },
-  { id: "bomb", t: "bomb", kind: "3rd mini album", date: "16 Jun 2025", ac: "#fbe9c9",
+  { id: "bomb", sp: "6tcKWEXikmRDB9KufEHvLp", t: "bomb", kind: "3rd mini album", date: "16 Jun 2025", ac: "#fbe9c9",
     tr: ["Little Monster", "Do the Dance", "Jellyous", "Oops!", "Night Picnic"], lead: 1 },
-  { id: "not-cute-anymore", t: "NOT CUTE ANYMORE", kind: "1st single album", date: "24 Nov 2025", ac: "#d9ecf7",
+  { id: "not-cute-anymore", sp: "6wKHLrZczZAhDVsMEG4JXt", t: "NOT CUTE ANYMORE", kind: "1st single album", date: "24 Nov 2025", ac: "#d9ecf7",
     tr: ["Not Cute Anymore", "Not Me"], lead: 0 },
-  { id: "mamihlapinatapai", t: "MAMIHLAPINATAPAI", kind: "4th mini album", date: "30 Apr 2026", ac: "#e7e3f7",
+  { id: "mamihlapinatapai", sp: "5VIt2dA2StboE900mllWdJ", t: "MAMIHLAPINATAPAI", kind: "4th mini album", date: "30 Apr 2026", ac: "#e7e3f7",
     tr: ["GRWM (Get Ready With Me)", "It's Me", "Paw, Paw!", "Mamihlapinatapai", "Love, Older You"], lead: 1 },
-  { id: "break-even", t: "Break Even", kind: "5th mini album", date: "26 Oct 2026", ac: "#f2d2d8",
+  { id: "break-even", sp: "1LDp3KxiAmehFGoKcVI1Pw", t: "Break Even", kind: "5th mini album", date: "26 Oct 2026", ac: "#f2d2d8",
     tr: ["Super in Love", "More", "You're Under Arrest", "Pop"], lead: 2 }
 ];
 
 /* To add a concept photo: save it in images/concepts/ and add a line here (tag "concept" or "out"). */
 const BL = "Official concept photo © BELIFT LAB";
-const SM = "SUPER ME concept · SUPER REAL ME", TO = "I'LL LIKE YOU · TO version", WI = "I'LL LIKE YOU · WITH version", BE = "I'LL LIKE YOU · BETWEEN version", BO = "bomb concept";
+const SM = "SUPER ME concept · SUPER REAL ME", TO = "I'LL LIKE YOU · TO version", WI = "I'LL LIKE YOU · WITH version", BE = "I'LL LIKE YOU · BETWEEN version", BO = "bomb concept",
+  MG = "MAGIC BOMB · bomb", SB = "STAR BOMB · bomb", TN = "Night Out · Toki Yo Tomare", TH = "Home Playing · Toki Yo Tomare",
+  FR = "FREE RIDER · MAMIHLAPINATAPAI", AR = "Armor · I Got Your Back";
 const PHOTOS = [
+  { src: "images/concepts/bomb-magic-1.jpg", cap: "ILLIT turn into magical girls · MAGIC BOMB", cr: BL, r: -2, tag: "bomb" },
+  { src: "images/concepts/toki-night-1.jpg", cap: TN, cr: BL, r: 2, tag: "jp" },
   { src: "images/concepts/superme-1.jpg", cap: SM, cr: BL, r: -2, tag: "srm" },
   { src: "images/concepts/superme-5.jpg", cap: "Wonhee on a cloud bed · SUPER ME", cr: BL, r: 2, tag: "srm" },
   { src: "images/concepts/superme-6.jpg", cap: "Iroha and the floral unicorn · SUPER ME", cr: BL, r: -1, tag: "srm" },
@@ -95,6 +104,33 @@ const PHOTOS = [
   { src: "images/concepts/bomb-8.jpg", cap: BO, cr: BL, r: -3, tag: "bomb" },
   { src: "images/concepts/bomb-9.jpg", cap: BO, cr: BL, r: 1, tag: "bomb" },
   { src: "images/concepts/bomb-10.jpg", cap: BO, cr: BL, r: -2, tag: "bomb" },
+  { src: "images/concepts/bomb-magic-2.jpg", cap: MG, cr: BL, r: 2, tag: "bomb" },
+  { src: "images/concepts/bomb-magic-3.jpg", cap: MG, cr: BL, r: -2, tag: "bomb" },
+  { src: "images/concepts/bomb-magic-4.jpg", cap: MG, cr: BL, r: 3, tag: "bomb" },
+  { src: "images/concepts/bomb-magic-5.jpg", cap: MG, cr: BL, r: -1, tag: "bomb" },
+  { src: "images/concepts/bomb-magic-6.jpg", cap: MG, cr: BL, r: 1, tag: "bomb" },
+  { src: "images/concepts/bomb-magic-7.jpg", cap: MG, cr: BL, r: -3, tag: "bomb" },
+  { src: "images/concepts/bomb-star-1.jpg", cap: SB, cr: BL, r: 1, tag: "bomb" },
+  { src: "images/concepts/bomb-star-2.jpg", cap: SB, cr: BL, r: -3, tag: "bomb" },
+  { src: "images/concepts/bomb-star-3.jpg", cap: SB, cr: BL, r: 2, tag: "bomb" },
+  { src: "images/concepts/bomb-star-4.jpg", cap: SB, cr: BL, r: -2, tag: "bomb" },
+  { src: "images/concepts/toki-night-2.jpg", cap: TN, cr: BL, r: 2, tag: "jp" },
+  { src: "images/concepts/toki-night-3.jpg", cap: TN, cr: BL, r: -2, tag: "jp" },
+  { src: "images/concepts/toki-night-4.jpg", cap: TN, cr: BL, r: 3, tag: "jp" },
+  { src: "images/concepts/toki-night-5.jpg", cap: TN, cr: BL, r: -1, tag: "jp" },
+  { src: "images/concepts/toki-night-6.jpg", cap: TN, cr: BL, r: 1, tag: "jp" },
+  { src: "images/concepts/toki-night-7.jpg", cap: TN, cr: BL, r: -3, tag: "jp" },
+  { src: "images/concepts/toki-home-1.jpg", cap: TH, cr: BL, r: 1, tag: "jp" },
+  { src: "images/concepts/toki-home-2.jpg", cap: TH, cr: BL, r: -3, tag: "jp" },
+  { src: "images/concepts/toki-home-3.jpg", cap: TH, cr: BL, r: 2, tag: "jp" },
+  { src: "images/concepts/toki-home-4.jpg", cap: TH, cr: BL, r: -2, tag: "jp" },
+  { src: "images/concepts/toki-home-5.jpg", cap: TH, cr: BL, r: 3, tag: "jp" },
+  { src: "images/concepts/igy-armor-1.jpg", cap: AR, cr: BL, r: 1, tag: "jp" },
+  { src: "images/concepts/igy-armor-2.jpg", cap: AR, cr: BL, r: -3, tag: "jp" },
+  { src: "images/concepts/igy-armor-3.jpg", cap: AR, cr: BL, r: 2, tag: "jp" },
+  { src: "images/concepts/mami-free-1.jpg", cap: FR, cr: BL, r: 1, tag: "mami" },
+  { src: "images/concepts/mami-free-2.jpg", cap: FR, cr: BL, r: -3, tag: "mami" },
+  { src: "images/concepts/mami-free-3.jpg", cap: FR, cr: BL, r: 2, tag: "mami" },
   { src: "images/concepts/white-room.jpg", cap: "In the white room", cr: BL, r: -2, tag: "srm" },
   { src: "images/concepts/ily-group-1.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: 2, tag: "ily" },
   { src: "images/concepts/ily-group-2.jpg", cap: "I'LL LIKE YOU concept", cr: BL, r: -1, tag: "ily" },
@@ -186,6 +222,7 @@ const store = {
 };
 const toast = t => { const e = $("#toast"); if (!e) return; e.textContent = t; e.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("show"), 2600); };
 const page = document.body.dataset.page;
+let jukeboxPick = null;
 
 document.body.insertAdjacentHTML("afterbegin", DEFS);
 draw(document);
@@ -549,7 +586,7 @@ if (page === "home") {
 
   /* hero: dreamy crossfade through concept photos */
   {
-    const halo = $(".hero .halo"), SLIDES = ["images/concepts/white-room.jpg", "images/concepts/superme-1.jpg", "images/concepts/superme-5.jpg", "images/concepts/ily-to-7.jpg", "images/concepts/superme-6.jpg", "images/concepts/ily-to-6.jpg", "images/concepts/superme-7.jpg", "images/concepts/ily-with-2.jpg", "images/concepts/ily-to-8.jpg"];
+    const halo = $(".hero .halo"), SLIDES = ["images/concepts/white-room.jpg", "images/concepts/superme-1.jpg", "images/concepts/superme-5.jpg", "images/concepts/ily-to-7.jpg", "images/concepts/superme-6.jpg", "images/concepts/ily-to-6.jpg", "images/concepts/superme-7.jpg", "images/concepts/ily-with-2.jpg", "images/concepts/ily-to-8.jpg", "images/concepts/bomb-magic-1.jpg", "images/concepts/toki-night-1.jpg"];
     if (halo && !reduced) {
       halo.insertAdjacentHTML("beforeend", SLIDES.slice(1).map(s => `<img class="slide" src="${s}" alt="" loading="lazy">`).join(""));
       const imgs = [halo.querySelector("img"), ...halo.querySelectorAll(".slide")];
@@ -672,6 +709,68 @@ if (page === "home") {
     }
   }
 
+  /* dream jukebox: official ILLIT albums from Spotify, one tap each */
+  {
+    const juke = $("#juke");
+    if (juke) {
+      const LIST = [...ALBUMS, ...JP_SINGLES];
+      const tabs = $("#jukeTabs"), frame = $("#jukeFrame"), disc = $("#discImg"), now = $("#jukeNow"), notes = $("#notes");
+      tabs.innerHTML = LIST.map((a, i) => `<button class="pill" type="button" data-i="${i}" aria-pressed="${i === 0}" style="--ac:${a.ac}">${esc(a.t)}</button>`).join("");
+      let cur = 0, ctrl = null, iframe = null, started = false, noteT = 0;
+      const uri = a => `spotify:album:${a.sp}`;
+      const url = a => `https://open.spotify.com/embed/album/${a.sp}?utm_source=generator`;
+      const setPlaying = p => {
+        juke.classList.toggle("playing", p);
+        clearInterval(noteT);
+        if (p && !reduced) noteT = setInterval(() => {
+          const n = document.createElement("i"); n.textContent = ["♪", "♫", "♡", "✧"][Math.random() * 4 | 0];
+          n.style.cssText = `left:${20 + Math.random() * 60}%;--dx:${(Math.random() * 60 - 30).toFixed(0)}px;color:${COLORS[Math.random() * 4 | 0]}`;
+          notes.appendChild(n); setTimeout(() => n.remove(), 2600);
+        }, 420);
+      };
+      const show = i => {
+        cur = (i + LIST.length) % LIST.length; const a = LIST[cur];
+        tabs.querySelectorAll(".pill").forEach((b, k) => b.setAttribute("aria-pressed", String(k === cur)));
+        disc.src = `images/covers/${a.id}.jpg`; disc.alt = `${a.t} cover`;
+        now.innerHTML = `<b>${esc(a.t)}</b><span>${esc(a.kind)} · ${a.date.slice(-4)}</span>`;
+        juke.style.setProperty("--ac", a.ac);
+        if (ctrl) ctrl.loadUri(uri(a)); else if (iframe) iframe.src = url(a);
+        setPlaying(false);
+      };
+      const fallback = () => {
+        if (ctrl || iframe) return;
+        iframe = document.createElement("iframe");
+        Object.assign(iframe, { title: "ILLIT on Spotify", loading: "lazy", allow: "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" });
+        iframe.src = url(LIST[cur]); frame.replaceChildren(iframe);
+      };
+      const start = () => {
+        if (started) return; started = true;
+        window.onSpotifyIframeApiReady = API => {
+          if (iframe) return;
+          const el = document.createElement("div"); frame.replaceChildren(el);
+          API.createController(el, { uri: uri(LIST[cur]), width: "100%", height: 352 }, c => {
+            ctrl = c; c.addListener("playback_update", e => setPlaying(!!e.data && !e.data.isPaused && e.data.position < e.data.duration));
+          });
+        };
+        const s = document.createElement("script"); s.src = "https://open.spotify.com/embed/iframe-api/v1"; s.async = true; s.onerror = fallback;
+        document.head.appendChild(s);
+        setTimeout(() => { if (!ctrl) fallback(); }, 7000);
+      };
+      tabs.addEventListener("click", e => { const b = e.target.closest(".pill"); if (b) { start(); show(+b.dataset.i); } });
+      $("#discWrap").addEventListener("click", () => { burstAt($("#discWrap"), 12, true, 60); if (ctrl) ctrl.togglePlay(); });
+      $("#jukePrev").addEventListener("click", () => { start(); show(cur - 1); });
+      $("#jukeNext").addEventListener("click", () => { start(); show(cur + 1); });
+      new IntersectionObserver(([en], ob) => { if (en.isIntersecting) { start(); ob.disconnect(); } }, { rootMargin: "300px" }).observe(juke);
+      jukeboxPick = (id, scroll) => {
+        const i = LIST.findIndex(a => a.id === id); if (i < 0) return;
+        start(); show(i);
+        if (scroll) juke.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+        toast(`♫ ${LIST[i].t} is in the jukebox`);
+      };
+      show(0);
+    }
+  }
+
   /* members */
   $("#memberList").innerHTML = MEMBERS.map(m => `<a class="mem" href="${m.id}.html" style="--mc:${m.c}"><span class="bubble"><img src="images/members/${m.id}-1.jpg" alt=""></span><b>${m.n}</b><small>${m.ko}</small></a>`).join("");
 
@@ -755,8 +854,9 @@ if (page === "home") {
   $("#albumList").innerHTML = ALBUMS.map(a => `<div class="album" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(a.t)}: show tracklist" style="--ac:${a.ac}">
     <span class="inner"><span class="face front"><img src="images/covers/${a.id}.jpg" alt="${esc(a.t)} cover" loading="lazy"></span>
     <span class="face back"><h3>${esc(a.t)}</h3><span class="when">${a.kind} · ${a.date}</span><ol>${a.tr.map((t, i) => `<li${i === a.lead ? ' class="lead"' : ""}>${esc(t)}</li>`).join("")}</ol></span></span>
-    <p><b>${esc(a.t)}</b><span>${a.date.slice(-4)}</span></p></div>`).join("");
+    <p><b>${esc(a.t)}</b><span>${a.date.slice(-4)}</span></p><button class="listen-btn" type="button" data-al="${a.id}">▶ listen</button></div>`).join("");
   $$(".album").forEach(b => b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); b.click(); } }));
+  $$(".listen-btn").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); jukeboxPick && jukeboxPick(b.dataset.al, true); }));
   $$(".album").forEach(b => b.addEventListener("click", () => {
     const on = b.classList.toggle("flip");
     b.setAttribute("aria-pressed", String(on));

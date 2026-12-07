@@ -16,6 +16,7 @@ Live site: https://mikey-0000.github.io/ILLIT/
 - **Albums:** official covers from Super Real Me to Break Even; tap one to flip it to its tracklist
 - **Lightstick:** the official ILLIT lightstick is the mouse cursor, with a glow on its dome. In the lightstick section you wave it over a night stage, tap the dome or the swatches to change colour (pink, lilac, sky, mint, butter, aurora), and wave hard to fill GLLIT power and set off a fanchant. Concert mode darkens the whole page and your lightstick becomes the spotlight
 - **Glossy stickers:** jelly hearts, a sleepy moon and a smiling star with shine and shadow. Click stickers to spin them and click the wings to make them flap and shed feathers
+- **Dream jukebox:** every album and Japanese single in an official Spotify player, with a spinning CD of the cover and floating notes while music plays. Each album card has a ▶ listen button. No audio files are hosted here
 - **Dream photos:** washi-taped polaroids of official concept photos and group photos, with filters, a full-size viewer and credits
 - **Sleepy mode:** a moon button turns the sky into a lilac starry night (remembered in your browser)
 - **Soap bubbles:** iridescent bubbles float up the page; tap to pop them
@@ -41,7 +42,8 @@ Save the photo in `images/concepts/`, then add a line to the `PHOTOS` list at th
   - 티비텐 TV10 (CC BY 4.0): moka-2
   - theMEGASTUDY (CC BY 4.0): yunah-2, minju-4, moka-3, wonhee-3, iroha-1
   - K-POPIT 케이팝잇 (CC BY 4.0): yunah-3, minju-1, minju-3, minju-5, minju-6, minju-7, moka-1, moka-4, moka-5, moka-6, moka-7, wonhee-1, wonhee-5, wonhee-6, wonhee-7, iroha-2, iroha-3
-- Concept cards (`images/concepts/<member>-c1…c6.jpg`) and group concept photos (`ily-group-*`, `srm-group-*`, `white-room.jpg`): official photos © BELIFT LAB, shared for non-commercial fan use. Member labels for c1–c5 follow the kprofiles concept photo archive; SUPER ME (`superme-*`, `wonhee-c6`, `iroha-c6`), I'LL LIKE YOU TO/WITH/BETWEEN (`ily-to-*`, `ily-with-*`, `ily-between-*`) and bomb (`bomb-*`) photos come from THE FIRST TIMES news articles, which name each version.
+- Concept cards (`images/concepts/<member>-c1…c6.jpg`) and group concept photos (`ily-group-*`, `srm-group-*`, `white-room.jpg`): official photos © BELIFT LAB, shared for non-commercial fan use. Member labels for c1–c5 follow the kprofiles concept photo archive; SUPER ME (`superme-*`, `wonhee-c6`, `iroha-c6`), I'LL LIKE YOU TO/WITH/BETWEEN (`ily-to-*`, `ily-with-*`, `ily-between-*`) and bomb (`bomb-*`, `bomb-magic-*`, `bomb-star-*`) photos, Toki Yo Tomare (`toki-night-*`, `toki-home-*`), I Got Your Back (`igy-armor-*`) and MAMIHLAPINATAPAI (`mami-free-*`) photos come from THE FIRST TIMES news articles, which name each version.
+- Japanese single covers (`images/covers/toki-yo-tomare.jpg`, `i-got-your-back.jpg`) © BELIFT LAB, via Spotify.
 - `group-jan2026.jpg`: TV10, CC BY 4.0; `group-canadagoose.jpg` and `group-commute.jpg`: 티비텐, CC BY 3.0, via Wikimedia Commons.
 - `group2.jpg` and `magnetic-musicbank.jpg`: K-POPIT 케이팝잇, CC BY 3.0, via Wikimedia Commons.
 - `magnetic-showcase.jpg`: TV10, CC BY 3.0; `group.jpg`: TV10, CC BY 4.0, via Wikimedia Commons.
