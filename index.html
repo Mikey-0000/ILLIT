@@ -49,6 +49,7 @@
       <a class="jelly lilac" href="#mochi-sec">Mochi</a>
       <a class="jelly lilac" href="#listen">Jukebox ♫</a>
       <a class="jelly" href="#music">Music box</a>
+      <a class="jelly blue" href="#stamps">Stamps ✿</a>
       <a class="jelly blue" href="#lightstick">Lightstick ✧</a>
     </nav>
 
@@ -60,6 +61,7 @@
       <span class="hero-sticker a" data-svg="star" aria-hidden="true"></span>
       <span class="hero-sticker b" data-svg="moon" aria-hidden="true"></span>
     </section>
+    <p class="magic-cta"><button class="jelly magic-jelly" type="button" data-magic>✧ transform into a magical girl ✧</button></p>
     <p class="magnet-tip pixel">♡ magnetic ♡ <span>move close and the hearts follow you</span></p>
 
     <div class="hello">
@@ -148,7 +150,7 @@
     </section>
 
     <section class="sec" id="photos">
-      <div class="sec-head"><h2>dream photos ☁</h2><span>tap one to see it bigger</span></div>
+      <div class="sec-head"><h2>dream photos ☁</h2><span>tap one to see it bigger, then ✿ decorate it</span></div>
       <div class="pills" id="photoFilter" aria-label="Filter photos"><button class="pill" type="button" data-k="all" aria-pressed="true">All</button><button class="pill" type="button" data-k="srm" aria-pressed="false">SUPER REAL ME ✧</button><button class="pill" type="button" data-k="ily" aria-pressed="false">I'LL LIKE YOU ♡</button><button class="pill" type="button" data-k="bomb" aria-pressed="false">bomb</button><button class="pill" type="button" data-k="jp" aria-pressed="false">Japan singles ✿</button><button class="pill" type="button" data-k="mami" aria-pressed="false">MAMIHLAPINATAPAI</button><button class="pill" type="button" data-k="out" aria-pressed="false">Out &amp; about</button></div>
       <div class="string" id="photoList"></div>
     </section>
@@ -194,6 +196,12 @@
       </div>
     </section>
 
+    <section class="sec" id="stamps">
+      <div class="sec-head"><h2>stamp book ✿</h2><span id="stampCount">0 / 15 stamps</span></div>
+      <div class="stampbook" id="stampBook" role="list"></div>
+      <p class="hint">Every toy on this site hides a stamp. Your stamps are saved in this browser.</p>
+    </section>
+
     <footer>
       <p>An unofficial fan site made with love by a GLLIT. Not affiliated with ILLIT, BELIFT LAB or HYBE.</p>
       <p>Album covers and official concept photos © BELIFT LAB, shared for non-commercial fan use. Member photos and photocards are from Wikimedia Commons under CC BY licences (credits on the back of each card and on each member page).</p>
@@ -208,6 +216,7 @@
     <div>
       <button class="jelly blue" id="lbPrev" type="button" aria-label="Previous photo">←</button>
       <button class="jelly blue" id="lbNext" type="button" aria-label="Next photo">→</button>
+      <button class="jelly lilac" id="lbDeco" type="button">✿ Decorate</button>
       <button class="jelly" id="lbClose" type="button">Close</button>
     </div>
   </div>

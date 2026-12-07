@@ -16,6 +16,9 @@ Live site: https://mikey-0000.github.io/ILLIT/
 - **Albums:** official covers from Super Real Me to Break Even; tap one to flip it to its tracklist
 - **Lightstick:** the official ILLIT lightstick is the mouse cursor, with a glow on its dome. In the lightstick section you wave it over a night stage, tap the dome or the swatches to change colour (pink, lilac, sky, mint, butter, aurora), and wave hard to fill GLLIT power and set off a fanchant. Concert mode darkens the whole page and your lightstick becomes the spotlight
 - **Glossy stickers:** jelly hearts, a sleepy moon and a smiling star with shine and shadow. Click stickers to spin them and click the wings to make them flap and shed feathers
+- **Transform:** the ✧ transform button plays a magical-girl transformation (sparkle spiral, ribbons, wings unfolding) and switches the site into a rainbow magical mode. Press again to change back
+- **Stamp book:** 15 stamps to collect, one hidden in each toy (bubbles, fanchant, packs, jukebox, wishes, mochi, member pages and more)
+- **Decorate a polaroid:** open any dream photo and press ✿ Decorate to add stickers, write a caption and save it as a picture
 - **Dream jukebox:** every album and Japanese single in an official Spotify player, with a spinning CD of the cover and floating notes while music plays. Each album card has a ▶ listen button. No audio files are hosted here
 - **Dream photos:** washi-taped polaroids of official concept photos and group photos, with filters, a full-size viewer and credits
 - **Sleepy mode:** a moon button turns the sky into a lilac starry night (remembered in your browser)

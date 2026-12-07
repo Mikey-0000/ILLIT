@@ -206,6 +206,8 @@ const DEFS = `<svg class="defs" width="0" height="0" aria-hidden="true" focusabl
 <linearGradient id="gWingTip2" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#efe8fd"/></linearGradient>
 <radialGradient id="gCovert" cx=".4" cy=".35" r=".7"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#f1ebfb"/></radialGradient>
 </defs></svg>`;
+SVG.sparkle = `<svg viewBox="0 0 40 40"><path d="M20 1c2 10 6 15 19 19-13 4-17 9-19 19-2-10-6-15-19-19C14 16 18 11 20 1z" fill="#fff3bf" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M20 1c2 10 6 15 19 19-13 4-17 9-19 19-2-10-6-15-19-19C14 16 18 11 20 1z" fill="url(#gShade)"/><path d="M19 9c1 5 3 8 8 10" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`;
+SVG.note = `<svg viewBox="0 0 40 44"><path d="M14 34V9l22-6v26" fill="none" stroke="#c8aaf2" stroke-width="5" stroke-linejoin="round"/><ellipse cx="9" cy="35" rx="8" ry="6.5" fill="#c8aaf2"/><ellipse cx="31" cy="30" rx="8" ry="6.5" fill="#f4a3bf"/><ellipse cx="6.5" cy="33" rx="3" ry="1.8" fill="#fff" opacity=".85"/><ellipse cx="28.5" cy="28" rx="3" ry="1.8" fill="#fff" opacity=".85"/></svg>`;
 SVG.seal = `<svg viewBox="0 0 80 74"><path d="M40 70C14 52 2 38 2 22 2 10 11 2 22 2c8 0 14 4 18 11C44 6 50 2 58 2c11 0 20 8 20 20 0 16-12 30-38 48z" fill="#f4a3bf" stroke="#fff" stroke-width="4"/><path d="M40 58C22 45 14 35 14 24c0-6 4-11 10-11 6 0 11 4 16 12 5-8 10-12 16-12 6 0 10 5 10 11 0 11-8 21-26 34z" fill="#f7b8cb"/><path d="M20 18c3-4 8-5 12-3" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="40" y="42" text-anchor="middle" font-family="DotGothic16, monospace" font-size="13" fill="#fff">ILLIT</text></svg>`;
 const draw = root => root.querySelectorAll("[data-svg]").forEach(el => { el.innerHTML = SVG[el.dataset.svg] || ""; });
 
@@ -222,7 +224,40 @@ const store = {
 };
 const toast = t => { const e = $("#toast"); if (!e) return; e.textContent = t; e.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove("show"), 2600); };
 const page = document.body.dataset.page;
-let jukeboxPick = null;
+/* ================= stamps: every toy on the site has one to find ================= */
+const STAMPS = [
+  ["letter", "Opened the dream letter", "Open the envelope", "seal", "#fde3ec"],
+  ["magic", "Became a magical girl", "Press ✧ transform", "halo", "#f3e8ff"],
+  ["bubbles", "Popped 25 bubbles", "Pop 25 soap bubbles", "gheart:#9ec9f2", "#e3f1fb"],
+  ["wings", "Made the wings flap", "Tap an angel wing", "wing", "#eef0fb"],
+  ["pack", "Opened a photocard pack", "Open a dream pack", "star", "#f1e8ff"],
+  ["binder10", "Collected 10 photocards", "Collect 10 cards", "bow", "#fde8ef"],
+  ["angel", "Pulled an angel card", "Find an angel card", "gheart:#f2d36b", "#fff6d6"],
+  ["fanchant", "Did a fanchant", "Fill GLLIT power", "lightstick", "#ece4ff"],
+  ["concert", "Went to concert mode", "Turn on concert mode", "moon", "#e6e2f7"],
+  ["jukebox", "Spun 3 albums", "Pick 3 albums in the jukebox", "note", "#fbe9f2"],
+  ["deco", "Decorated a polaroid", "Save a decorated polaroid", "sparkle", "#fff4dc"],
+  ["wish", "Made a wish", "Put a wish in the jar", "jar", "#eef6ff"],
+  ["mochi", "Squished the mochi 20 times", "Squish the mochi 20 times", "mochi", "#fdeef2"],
+  ["sleepy", "Tried sleepy mode", "Turn on sleepy mode", "cat", "#e9eef7"],
+  ["members", "Visited all five members", "Visit every member page", "unicorn", "#e8f7f1"]
+];
+const stampIcon = k => { const [n, c] = k.split(":"); return n === "lightstick" ? `<img src="images/lightstick/lightstick-sm.png" alt="">` : c ? `<span style="color:${c};display:contents">${SVG[n]}</span>` : SVG[n] || ""; };
+let stamps = store.get("illitStamps", {}), renderStamps = null;
+function stamp(id, quiet = false) {
+  if (stamps[id]) return;
+  const s = STAMPS.find(x => x[0] === id); if (!s) return;
+  stamps[id] = Date.now(); store.set("illitStamps", stamps);
+  if (renderStamps) renderStamps(id);
+  if (quiet) return;
+  const pop = document.createElement("div");
+  pop.className = "stamp-pop"; pop.setAttribute("aria-hidden", "true");
+  pop.innerHTML = `<span class="stp" style="--bg:${s[4]}"><i>${stampIcon(s[3])}</i></span><b>new stamp!</b><small>${esc(s[1])}</small>`;
+  document.body.appendChild(pop); setTimeout(() => pop.remove(), 3200);
+  const n = Object.keys(stamps).length;
+  setTimeout(() => toast(n === STAMPS.length ? "✧ stamp book complete! you're a true GLLIT ♡" : `✿ new stamp: ${s[1]} (${n}/${STAMPS.length})`), 300);
+}
+let jukeboxPick = null, openDeco = null;
 
 document.body.insertAdjacentHTML("afterbegin", DEFS);
 draw(document);
@@ -274,9 +309,36 @@ addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e
     const btn = $("#night");
     const set = on => { document.body.classList.toggle("night", on); btn.setAttribute("aria-pressed", String(on)); btn.textContent = on ? "☀ wake up" : "☾ sleepy mode"; store.set("illitNight", on); };
     set(store.get("illitNight", false));
-    btn.addEventListener("click", () => { const on = !document.body.classList.contains("night"); set(on); toast(on ? "☾ sweet dreams, GLLIT" : "☀ good morning, GLLIT"); });
+    btn.addEventListener("click", () => { const on = !document.body.classList.contains("night"); set(on); if (on) stamp("sleepy"); toast(on ? "☾ sweet dreams, GLLIT" : "☀ good morning, GLLIT"); });
   }
   $$(".sec-head h2").forEach(h => h.insertAdjacentHTML("afterbegin", `<span class="hbow" aria-hidden="true">${SVG.bow}</span>`));
+}
+
+/* ================= magical girl transformation ================= */
+let transform = null;
+{
+  const top = $(".top");
+  if (top) {
+    top.insertAdjacentHTML("beforeend", `<button class="pill magic-btn" id="magicBtn" type="button" aria-pressed="false">✧ transform</button>`);
+    const btn = $("#magicBtn");
+    const set = on => { document.body.classList.toggle("magical", on); btn.setAttribute("aria-pressed", String(on)); btn.textContent = on ? "✧ magical!" : "✧ transform"; store.set("illitMagic", on); };
+    set(store.get("illitMagic", false));
+    const done = () => { set(true); stamp("magic"); toast("✧ magical girl mode! press it again to change back"); };
+    transform = () => {
+      if (document.body.classList.contains("magical")) { set(false); toast("☁ back to a normal girl… for now"); return; }
+      if (reduced || $(".tfx")) { if (!$(".tfx")) done(); return; }
+      const fx = document.createElement("div"); fx.className = "tfx"; fx.setAttribute("aria-hidden", "true");
+      const sparks = Array.from({ length: 56 }, (_, i) => `<i style="--a:${(i * 137.5 % 360).toFixed(0)}deg;--t:${(i * 18).toFixed(0)}ms;--c:${["#f4a3bf", "#c8aaf2", "#9ec9f2", "#f2d36b", "#8fe8c9", "#fff"][i % 6]};--z:${(.6 + (i % 4) * .25).toFixed(2)}"></i>`).join("");
+      const rib = ["#f7cdd8", "#dcc9f7", "#cfe2f7", "#fbe3b8", "#cfeee2"].map((c, i) => `<path d="M-10 ${18 + i * 17} C 20 ${-10 + i * 22}, 55 ${60 - i * 9}, 110 ${8 + i * 19}" stroke="${c}" style="animation-delay:${900 + i * 110}ms"/>`).join("");
+      fx.innerHTML = `<div class="tfx-wash"></div><div class="tfx-spiral">${sparks}</div><svg class="tfx-rib" viewBox="0 0 100 100" preserveAspectRatio="none">${rib}</svg><div class="tfx-star">${SVG.star}</div><div class="tfx-wings"><span>${SVG.wing}</span><span>${SVG.wing}</span></div><p class="tfx-word">magical girl ILLIT<b>transform!</b></p>`;
+      document.body.appendChild(fx);
+      setTimeout(() => { set(true); burst(innerWidth / 2, innerHeight / 2, 24, true, 220); }, 1750);
+      setTimeout(() => fx.classList.add("out"), 3000);
+      setTimeout(() => { fx.remove(); stamp("magic"); toast("✧ magical girl mode! press it again to change back"); }, 3600);
+    };
+    btn.addEventListener("click", () => transform());
+    addEventListener("click", e => { if (e.target.closest && e.target.closest("[data-magic]")) transform(); });
+  }
 }
 
 /* ================= sparkles + hearts ================= */
@@ -310,7 +372,7 @@ if (!reduced) {
       e.stopPropagation();
       burst(e.clientX, e.clientY, 10, true, 40);
       b.classList.add("pop"); setTimeout(() => b.remove(), 250);
-      pops++; store.set("illitPops", pops);
+      pops++; store.set("illitPops", pops); if (pops >= 25) stamp("bubbles");
       if (pops % 10 === 0) toast(`✧ ${pops} bubbles popped`);
     });
     b.addEventListener("animationend", e => { if (e.animationName === "rise") b.remove(); });
@@ -394,6 +456,7 @@ LS.paint();
     if (reduced) return;
     const b = t.getBoundingClientRect(), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
     burst(cx, cy, 14, true, 70);
+    if (t.matches(".wing,.side-wing")) stamp("wings");
     if (t.matches(".wing,.side-wing")) for (let i = 0; i < 6; i++) {
       const f = document.createElement("span");
       f.className = "puff"; f.innerHTML = PUFF;
@@ -571,12 +634,13 @@ if (page === "home") {
   /* envelope intro, once per visit */
   const intro = $("#intro"), env = $("#env");
   const close = () => { intro.classList.add("done"); store.set("illitOpened", true, sessionStorage); };
-  if (store.get("illitOpened", false, sessionStorage) || reduced) intro.remove();
+  if (store.get("illitOpened", false, sessionStorage) || reduced) { intro.remove(); stamp("letter", true); }
   else {
     env.focus({ preventScroll: true });
     env.addEventListener("click", () => {
       if (env.classList.contains("open")) return;
       env.classList.add("open");
+      stamp("letter");
       burstAt(env.querySelector(".seal"), 22, true, 90);
       setTimeout(() => burstAt(env, 16, true, 140), 900);
       setTimeout(() => { close(); toast("✧ welcome to the dream, GLLIT"); }, 2300);
@@ -666,7 +730,7 @@ if (page === "home") {
 
       const shout = ["ILLIT!", "GLLIT ♡", "magnetic!", "I'll like you ♡", "super real me ✧", "yunah · minju · moka · wonhee · iroha"];
       const fanchant = () => {
-        cheers++; store.set("illitCheers", cheers);
+        cheers++; store.set("illitCheers", cheers); stamp("fanchant");
         stage.classList.add("party"); setTimeout(() => stage.classList.remove("party"), 2600);
         const r = stage.getBoundingClientRect();
         if (!reduced) for (let k = 0; k < 6; k++) setTimeout(() => burst(r.left + r.width * (.15 + Math.random() * .7), r.top + r.height * (.1 + Math.random() * .4), 16, true, 90), k * 220);
@@ -699,7 +763,7 @@ if (page === "home") {
 
       /* concert mode: the whole page goes dark and your lightstick is the spotlight */
       const setConcert = v => {
-        document.body.classList.toggle("concert", v); cbtn.setAttribute("aria-pressed", String(v));
+        document.body.classList.toggle("concert", v); cbtn.setAttribute("aria-pressed", String(v)); if (v) stamp("concert");
         cbtn.textContent = v ? "☀ lights on" : "☾ concert mode";
       };
       /* the shade lives inside .page so the stage can shine above it */
@@ -728,6 +792,8 @@ if (page === "home") {
           notes.appendChild(n); setTimeout(() => n.remove(), 2600);
         }, 420);
       };
+      const spun = new Set();
+      const spin = i => { spun.add((i + LIST.length) % LIST.length); if (spun.size >= 3) stamp("jukebox"); };
       const show = i => {
         cur = (i + LIST.length) % LIST.length; const a = LIST[cur];
         tabs.querySelectorAll(".pill").forEach((b, k) => b.setAttribute("aria-pressed", String(k === cur)));
@@ -756,14 +822,14 @@ if (page === "home") {
         document.head.appendChild(s);
         setTimeout(() => { if (!ctrl) fallback(); }, 7000);
       };
-      tabs.addEventListener("click", e => { const b = e.target.closest(".pill"); if (b) { start(); show(+b.dataset.i); } });
+      tabs.addEventListener("click", e => { const b = e.target.closest(".pill"); if (b) { start(); show(+b.dataset.i); spin(+b.dataset.i); } });
       $("#discWrap").addEventListener("click", () => { burstAt($("#discWrap"), 12, true, 60); if (ctrl) ctrl.togglePlay(); });
-      $("#jukePrev").addEventListener("click", () => { start(); show(cur - 1); });
-      $("#jukeNext").addEventListener("click", () => { start(); show(cur + 1); });
+      $("#jukePrev").addEventListener("click", () => { start(); show(cur - 1); spin(cur); });
+      $("#jukeNext").addEventListener("click", () => { start(); show(cur + 1); spin(cur); });
       new IntersectionObserver(([en], ob) => { if (en.isIntersecting) { start(); ob.disconnect(); } }, { rootMargin: "300px" }).observe(juke);
       jukeboxPick = (id, scroll) => {
         const i = LIST.findIndex(a => a.id === id); if (i < 0) return;
-        start(); show(i);
+        start(); show(i); spin(i);
         if (scroll) juke.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
         toast(`♫ ${LIST[i].t} is in the jukebox`);
       };
@@ -823,6 +889,7 @@ if (page === "home") {
     const best = pulls.reduce((a, b) => (RANK[b.r] > RANK[a.r] || (b.isNew && !a.isNew && RANK[b.r] === RANK[a.r])) ? b : a);
     const { c, r, isNew, better } = best;
     const ok = store.set("illitCards", collection);
+    stamp("pack"); if (pulls.some(p => p.r === "angel")) stamp("angel"); if (Object.keys(collection).length >= 10) stamp("binder10");
     pulled = { c, r };
     pack.classList.add("torn");
     reveal.innerHTML = pcHTML(c, r);
@@ -877,8 +944,144 @@ if (page === "home") {
   $("#lbPrev").addEventListener("click", () => open(li - 1));
   $("#lbNext").addEventListener("click", () => open(li + 1));
   $("#lbClose").addEventListener("click", () => lb.close());
+  $("#lbDeco").addEventListener("click", () => { lb.close(); if (openDeco) openDeco(view[li]); });
   lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
   lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") open(li - 1); if (e.key === "ArrowRight") open(li + 1); });
+
+  /* decorate a polaroid: stickers on any concept photo, saved as a picture */
+  {
+    const TRAY = ["gheart:#f4a3bf", "gheart:#c8aaf2", "gheart:#9ec9f2", "star", "moon", "sparkle", "bow", "wing", "halo", "seal", "note", "unicorn", "mochi", "cat", "feather", "lightstick"];
+    const BASE = { wing: 34, lightstick: 9, seal: 18, unicorn: 24, bow: 22, feather: 8, note: 13 };
+    document.body.insertAdjacentHTML("beforeend", `<dialog class="deco" id="deco" aria-label="Decorate a polaroid">
+      <div class="deco-wrap">
+        <div class="deco-stage" id="decoStage"><div class="deco-photo"><img id="decoImg" alt=""></div><input class="deco-cap" id="decoCap" maxlength="30" placeholder="write a caption ♡" aria-label="Caption"><div class="deco-layer" id="decoLayer"></div></div>
+        <div class="deco-side">
+          <h3 class="pixel">decorate ✿</h3>
+          <p>Tap a sticker to add it, then drag it around.</p>
+          <div class="deco-tray" id="decoTray">${TRAY.map(k => `<button class="tray-btn" type="button" data-k="${k}" aria-label="Add ${k.split(":")[0]} sticker">${stampIcon(k)}</button>`).join("")}</div>
+          <div class="deco-tools" id="decoTools" aria-label="Selected sticker">
+            <button class="pill" type="button" data-t="big" aria-label="Bigger">＋</button><button class="pill" type="button" data-t="small" aria-label="Smaller">－</button>
+            <button class="pill" type="button" data-t="left" aria-label="Turn left">↺</button><button class="pill" type="button" data-t="right" aria-label="Turn right">↻</button>
+            <button class="pill" type="button" data-t="flip" aria-label="Flip">⇋</button><button class="pill" type="button" data-t="del" aria-label="Remove sticker">✕</button>
+          </div>
+          <div class="deco-actions"><button class="jelly" id="decoSave" type="button">Save picture ✿</button><button class="jelly blue" id="decoClear" type="button">Clear</button><button class="jelly lilac" id="decoClose" type="button">Close</button></div>
+        </div>
+      </div>
+    </dialog>`);
+    const dlg = $("#deco"), stage = $("#decoStage"), layer = $("#decoLayer"), cap = $("#decoCap"), img = $("#decoImg");
+    let items = [], sel = null, photo = null;
+    const place = it => { it.el.style.cssText = `left:${it.x}%;top:${it.y}%;width:${(BASE[it.k.split(":")[0]] || 16) * it.s}%;--r:${it.r}deg;--fx:${it.f}`; };
+    const select = it => { sel = it; items.forEach(o => o.el.classList.toggle("sel", o === it)); $("#decoTools").classList.toggle("on", !!it); };
+    const add = (k, x = 25 + Math.random() * 50, y = 18 + Math.random() * 46) => {
+      const el = document.createElement("button"); el.type = "button"; el.className = "dstk"; el.innerHTML = stampIcon(k); el.setAttribute("aria-label", `${k.split(":")[0]} sticker`);
+      const it = { k, x: x + (Math.random() * 10 - 5), y: y + (Math.random() * 10 - 5), s: 1, r: Math.round(Math.random() * 30 - 15), f: 1, el };
+      items.push(it); layer.appendChild(el); place(it); select(it);
+      el.addEventListener("pointerdown", e => {
+        e.preventDefault(); select(it); el.setPointerCapture(e.pointerId);
+        const b = stage.getBoundingClientRect();
+        const mv = ev => { it.x = clamp((ev.clientX - b.left) / b.width * 100, 0, 100); it.y = clamp((ev.clientY - b.top) / b.height * 100, 0, 100); place(it); };
+        const up = () => { el.removeEventListener("pointermove", mv); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up); };
+        el.addEventListener("pointermove", mv); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+      });
+      el.addEventListener("keydown", e => {
+        const d = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2] }[e.key];
+        if (d) { e.preventDefault(); it.x = clamp(it.x + d[0], 0, 100); it.y = clamp(it.y + d[1], 0, 100); place(it); }
+        if (e.key === "Delete" || e.key === "Backspace") { e.preventDefault(); tool("del"); }
+      });
+      el.addEventListener("focus", () => select(it));
+      return it;
+    };
+    const tool = t => {
+      if (!sel) return;
+      if (t === "big") sel.s = Math.min(3, sel.s * 1.2);
+      if (t === "small") sel.s = Math.max(.35, sel.s / 1.2);
+      if (t === "left") sel.r -= 15;
+      if (t === "right") sel.r += 15;
+      if (t === "flip") sel.f *= -1;
+      if (t === "del") { sel.el.remove(); items = items.filter(o => o !== sel); select(items[items.length - 1] || null); return; }
+      place(sel);
+    };
+    $("#decoTray").addEventListener("click", e => { const b = e.target.closest(".tray-btn"); if (b) { add(b.dataset.k); poke(b); } });
+    $("#decoTools").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) tool(b.dataset.t); });
+    stage.addEventListener("pointerdown", e => { if (e.target === stage || e.target.closest(".deco-photo")) select(null); });
+    const clearAll = () => { items.forEach(o => o.el.remove()); items = []; select(null); };
+    $("#decoClear").addEventListener("click", clearAll);
+    $("#decoClose").addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+    const DEFS_IN = DEFS.slice(DEFS.indexOf("<defs>"), DEFS.indexOf("</defs>") + 7);
+    const loadImg = src => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
+    const stickerImg = k => {
+      const [n, c] = k.split(":");
+      if (n === "lightstick") return loadImg("images/lightstick/lightstick.png");
+      let s = SVG[n].replace(/^<svg([^>]*)>/, (m, a) => `<svg${a.replace(/\s(width|height|class)="[^"]*"/g, "")}>`);
+      const vb = /viewBox="([^"]+)"/.exec(s)[1].trim().split(/\s+/).map(Number);
+      s = s.replace(/^<svg/, `<svg xmlns="http://www.w3.org/2000/svg" width="${vb[2] * 6}" height="${vb[3] * 6}" style="color:${c || "#f4a3bf"}"`).replace(/^(<svg[^>]*>)/, `$1${DEFS_IN}`);
+      return loadImg("data:image/svg+xml;charset=utf-8," + encodeURIComponent(s));
+    };
+    $("#decoSave").addEventListener("click", async () => {
+      const W = 1080, H = 1320, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const g = cv.getContext("2d");
+      g.fillStyle = "#fffdfd"; g.fillRect(0, 0, W, H);
+      const ph = await loadImg(photo.src);
+      if (ph) { const s = Math.max(960 / ph.width, 960 / ph.height), w = ph.width * s, h = ph.height * s; g.save(); g.beginPath(); g.rect(60, 60, 960, 960); g.clip(); g.drawImage(ph, 60 + (960 - w) / 2, 60 + (960 - h) / 2, w, h); g.restore(); }
+      try { await document.fonts.load('400 56px "DotGothic16"'); } catch (e) {}
+      g.fillStyle = "#4b4858"; g.font = '400 56px "DotGothic16", monospace'; g.textAlign = "center"; g.textBaseline = "middle";
+      g.fillText(cap.value.trim() || "ILLIT ♡", W / 2, 1172);
+      g.font = '400 22px "DotGothic16", monospace'; g.fillStyle = "#a59fb5"; g.fillText("dream photo · © BELIFT LAB · decorated by a GLLIT", W / 2, 1268);
+      for (const it of items) {
+        const im = await stickerImg(it.k); if (!im) continue;
+        const w = (BASE[it.k.split(":")[0]] || 16) * it.s / 100 * W, h = w * im.height / im.width;
+        g.save(); g.translate(it.x / 100 * W, it.y / 100 * H); g.rotate(it.r * Math.PI / 180); g.scale(it.f, 1);
+        g.shadowColor = "rgba(122,90,168,.28)"; g.shadowBlur = 14; g.shadowOffsetY = 8;
+        g.drawImage(im, -w / 2, -h / 2, w, h); g.restore();
+      }
+      cv.toBlob(b => {
+        if (!b) { toast("couldn't make the picture in this browser ☁"); return; }
+        const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "illit-polaroid.png";
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        stamp("deco"); burstAt($("#decoSave"), 14, true, 60); toast("✿ your polaroid is saved");
+      }, "image/png");
+    });
+    openDeco = p => {
+      photo = p; img.src = p.src; img.alt = p.cap; cap.value = ""; clearAll();
+      add("gheart:#f4a3bf", 86, 10); add("sparkle", 12, 70); select(null);
+      dlg.showModal();
+    };
+  }
+
+  /* stamp book */
+  {
+    const book = $("#stampBook");
+    if (book) {
+      book.innerHTML = STAMPS.map(([id, name, hint, icon, bg], i) => `<div class="stp-card" data-id="${id}" style="--bg:${bg};--r:${((i * 37) % 9 - 4)}deg"><span class="stp"><i>${stampIcon(icon)}</i></span><b>${esc(name)}</b><small>${esc(hint)}</small></div>`).join("");
+      renderStamps = fresh => {
+        const n = STAMPS.filter(s => stamps[s[0]]).length;
+        book.querySelectorAll(".stp-card").forEach(c => {
+          const got = stamps[c.dataset.id];
+          c.classList.toggle("got", !!got);
+          c.setAttribute("aria-label", `${c.querySelector("b").textContent}: ${got ? "collected " + new Date(got).toLocaleDateString() : "not yet. " + c.querySelector("small").textContent}`);
+          if (got) c.querySelector("small").textContent = new Date(got).toLocaleDateString(undefined, { day: "numeric", month: "short" });
+          if (fresh === c.dataset.id) { c.classList.remove("thunk"); void c.offsetWidth; c.classList.add("thunk"); }
+        });
+        $("#stampCount").textContent = `${n} / ${STAMPS.length} stamps`;
+        book.classList.toggle("complete", n === STAMPS.length);
+      };
+      book.querySelectorAll(".stp-card").forEach(c => c.setAttribute("role", "listitem"));
+      /* stamps you already earned before the book existed */
+      if (store.get("illitPops", 0) >= 25) stamp("bubbles", true);
+      if (store.get("illitCheers", 0) >= 1) stamp("fanchant", true);
+      if (store.get("illitMochi", 0) >= 20) stamp("mochi", true);
+      if (store.get("illitWishes", []).length) stamp("wish", true);
+      const col = store.get("illitCards", {});
+      if (Object.keys(col).length) stamp("pack", true);
+      if (Object.keys(col).length >= 10) stamp("binder10", true);
+      if (Object.values(col).includes("angel")) stamp("angel", true);
+      if (store.get("illitVisited", []).length >= 5) stamp("members", true);
+      if (store.get("illitMagic", false)) stamp("magic", true);
+      renderStamps();
+    }
+  }
 
   /* wish jar */
   let wishes = store.get("illitWishes", []);
@@ -902,7 +1105,7 @@ if (page === "home") {
       wishes.push({ t, d: Date.now() });
       wishes = wishes.slice(-200);
       const ok = store.set("illitWishes", wishes);
-      jarStars(); poke($("#jar"), 1.4);
+      jarStars(); poke($("#jar"), 1.4); stamp("wish");
       toast(ok ? "✧ your wish became a star" : "✧ your wish became a star (it won't be saved in this browser)");
     }, reduced ? 0 : 850);
     inp.value = "";
@@ -915,7 +1118,7 @@ if (page === "home") {
   const showCount = () => { $("#mochiCount").textContent = `${squishes} ${squishes === 1 ? "squish" : "squishes"} so far`; };
   showCount();
   const squishMochi = () => {
-    squishes++; store.set("illitMochi", squishes); showCount();
+    squishes++; store.set("illitMochi", squishes); showCount(); if (squishes >= 20) stamp("mochi");
     mochi.style.setProperty("--mc", MEMBERS[squishes % 5].c);
     burstAt(mochi, 8, true, 50);
     if (LINES[squishes]) toast(LINES[squishes]);
@@ -955,6 +1158,7 @@ if (page === "member") {
   const i = Math.max(0, MEMBERS.findIndex(m => m.id === document.body.dataset.member));
   const m = MEMBERS[i], prev = MEMBERS[(i + 4) % 5], next = MEMBERS[(i + 1) % 5], mine = cardsOf(m.id);
   document.body.style.setProperty("--mc", m.c);
+  { const v = new Set(store.get("illitVisited", [])); v.add(m.id); store.set("illitVisited", [...v]); if (v.size >= 5) stamp("members"); }
   $("#member").innerHTML = `<div class="halo-wrap" style="position:relative">
       <div class="ring" aria-hidden="true"></div>
       <span class="wing l" aria-hidden="true">${SVG.wing}</span><span class="wing r" aria-hidden="true">${SVG.wing}</span>
