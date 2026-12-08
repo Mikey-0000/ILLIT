@@ -26,12 +26,14 @@ Live site: https://mikey-0000.github.io/ILLIT/
 - **Dreamcore sky:** a pastel blue sky with drifting clouds, twinkling stars, a unicorn flying past and a soft checkerboard floor, inspired by the SUPER ME concept
 - **Wish jar:** type a wish and it flies into the jar as a star (saved in your own browser)
 - **Music box:** tap it and the lid opens, the winged lightstick twirls and ILLIT's "Magnetic" plays through the official Spotify embed. While it plays, every lightstick on the page pulses on the song's 131 BPM beat. You can also play your own MP3
-- **Dream capsule:** a capsule machine with angel wings. Twist the knob for a random concept photo, a little fortune and a lucky colour
+- **Dream capsule:** a capsule machine with angel wings. Twist the knob for a random concept photo, a little fortune and a lucky colour. Every photo you pull goes into a capsule album, era by era, and you can save (or share, on phones) your fortune as a card picture with the mikey0000 watermark
+- **Dream road:** a timeline of every release from debut to now, with covers, lead singles, era photos and a button that plays each one in the jukebox
+- **Dream calendar:** countdowns to each member's birthday and ILLIT's debut anniversary (25 March), with a celebration on the day
 - Everything soft is jelly: buttons, bubbles, covers and cards squash and wobble when you press them
 - Falling angel feathers, sparkle and heart bursts on every tap, a star trail, and a glowing angel-cat that follows your cursor (inspired by the bomb cover)
 
 ## Adding more concept photos
-Save the photo in `images/concepts/`, then add a line to the `PHOTOS` list at the top of `script.js`, for example:
+Save the photo in `images/concepts/` and a small copy (460px on the short side) with the same name in `images/thumbs/`, then add a line to the `PHOTOS` list at the top of `script.js`, for example:
 
 ```js
 { src: "images/concepts/my-world.jpg", cap: "My World", cr: "Official concept photo © BELIFT LAB", r: 2 },

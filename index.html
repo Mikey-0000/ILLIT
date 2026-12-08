@@ -44,6 +44,8 @@
       <a class="jelly" href="#members">Members</a>
       <a class="jelly lilac" href="#cards">Photocards</a>
       <a class="jelly blue" href="#albums">Albums</a>
+      <a class="jelly" href="#road">Dream road ☁</a>
+      <a class="jelly blue" href="#calendar">Calendar ☾</a>
       <a class="jelly lilac" href="#photos">Dream photos</a>
       <a class="jelly blue" href="#wish">Wish jar</a>
       <a class="jelly lilac" href="#mochi-sec">Mochi</a>
@@ -58,7 +60,7 @@
       <div class="ring" aria-hidden="true"></div>
       <span class="wing l" data-svg="wing" aria-hidden="true"></span>
       <span class="wing r" data-svg="wing" aria-hidden="true"></span>
-      <div class="halo"><img src="images/concepts/white-room.jpg" alt="Yunah, Minju, Moka, Wonhee and Iroha dressed in white in a glowing white room"></div>
+      <div class="halo"><img src="images/concepts/white-room.jpg" fetchpriority="high" alt="Yunah, Minju, Moka, Wonhee and Iroha dressed in white in a glowing white room"></div>
       <span class="hero-sticker a" data-svg="star" aria-hidden="true"></span>
       <span class="hero-sticker b" data-svg="moon" aria-hidden="true"></span>
     </section>
@@ -133,6 +135,19 @@
       <p class="hint">Official covers © BELIFT LAB. Tracklists from Wikipedia; the lead single has a ♡.</p>
     </section>
 
+    <section class="sec" id="road">
+      <div class="sec-head"><h2>dream road ☁</h2><span id="roadDays">every release, from debut to now</span></div>
+      <ol class="road" id="roadList"></ol>
+      <p class="hint">Release dates from Wikipedia. Covers and concept photos © BELIFT LAB. Tap a photo to see it bigger.</p>
+    </section>
+
+    <section class="sec" id="calendar">
+      <div class="sec-head"><h2>dream calendar ☾</h2><span id="calDays">birthdays and anniversaries</span></div>
+      <div class="cal-next" id="calNext" role="status"></div>
+      <ol class="cal-list" id="calList"></ol>
+      <p class="hint">Birthdays from the members' Wikipedia pages. Counted from today in your own time zone.</p>
+    </section>
+
     <section class="sec" id="listen">
       <div class="sec-head"><h2>dream jukebox ♫</h2><span>pick an album, then press play</span></div>
       <div class="juke" id="juke">
@@ -173,6 +188,11 @@
           <p class="pixel g-count" id="gCount" role="status">twist the knob ✧</p>
           <div class="g-res" id="gRes" hidden></div>
         </div>
+      </div>
+      <div class="binder g-album-wrap">
+        <div class="binder-head"><h3>my capsule album</h3><span id="gAlbumCount">0 collected</span></div>
+        <div class="g-album" id="gAlbum"></div>
+        <p class="tiny">Every photo you pull from the capsule machine is kept here, era by era. Tap one to see it bigger. Your album stays in this browser.</p>
       </div>
     </section>
 
@@ -224,7 +244,7 @@
     </section>
 
     <section class="sec" id="stamps">
-      <div class="sec-head"><h2>stamp book ✿</h2><span id="stampCount">0 / 15 stamps</span></div>
+      <div class="sec-head"><h2>stamp book ✿</h2><span id="stampCount">0 / 19 stamps</span></div>
       <div class="stampbook" id="stampBook" role="list"></div>
       <p class="hint">Every toy on this site hides a stamp. Your stamps are saved in this browser.</p>
     </section>

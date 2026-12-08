@@ -16,7 +16,7 @@ const MEMBERS = [
 ];
 /* Japanese singles, for the album player */
 const JP_SINGLES = [
-  { id: "toki-yo-tomare", sp: "34XoGWHnpRwZZieuoUN6sP", t: "Toki Yo Tomare", kind: "Japan 1st single", date: "3 Sep 2025", ac: "#f3dfe9" },
+  { id: "toki-yo-tomare", sp: "34XoGWHnpRwZZieuoUN6sP", t: "Toki Yo Tomare", kind: "Japan 1st single", date: "1 Sep 2025", ac: "#f3dfe9" },
   { id: "i-got-your-back", sp: "6vw2GCTaDdPhzCvgMRcIjW", t: "I Got Your Back", kind: "Japan 2nd single", date: "26 Jul 2026", ac: "#e3ecf2" }
 ];
 const MEM = Object.fromEntries(MEMBERS.map(m => [m.id, m]));
@@ -248,6 +248,7 @@ const draw = root => root.querySelectorAll("[data-svg]").forEach(el => { el.inne
 /* ================= helpers ================= */
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
+const th = s => String(s).replace("images/concepts/", "images/thumbs/");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -276,7 +277,9 @@ const STAMPS = [
   ["sleepy", "Tried sleepy mode", "Turn on sleepy mode", "cat", "#e9eef7"],
   ["members", "Visited all five members", "Visit every member page", "unicorn", "#e8f7f1"],
   ["musicbox", "Wound the music box", "Play Magnetic in the music box", "mbox", "#fdeaf3"],
-  ["capsule", "Opened a dream capsule", "Twist the capsule machine", "capsule", "#eaf3ff"]
+  ["capsule", "Opened a dream capsule", "Twist the capsule machine", "capsule", "#eaf3ff"],
+  ["album10", "Filled 10 album slots", "Collect 10 capsule photos", "gheart:#8fe8c9", "#e9f8f2"],
+  ["fortune", "Saved a fortune card", "Save your dream fortune", "feather", "#fff0f6"]
 ];
 const stampIcon = k => { const [n, c] = k.split(":"); return n === "lightstick" ? `<img src="images/lightstick/lightstick-sm.png" alt="">` : c ? `<span style="color:${c};display:contents">${SVG[n]}</span>` : SVG[n] || ""; };
 let stamps = store.get("illitStamps", {}), renderStamps = null;
@@ -562,7 +565,7 @@ LS.paint();
 function pcHTML(c, r = "normal") {
   const m = MEM[c.m];
   return `<span class="pc" data-r="${r}" data-id="${c.id}"${c.concept ? ' data-set="concept"' : ""} style="--mc:${m.c}">
-    <span class="side front"><img src="${c.src}" alt="${m.n} photocard" loading="lazy">${c.concept ? `<span class="set">concept ✧</span>` : ""}<span class="tag">${m.n}</span><span class="date">${esc(c.when)}</span>${r !== "normal" ? `<span class="rar">${RAR[r]}</span>` : ""}<span class="holo"></span></span>
+    <span class="side front"><img src="${th(c.src)}" alt="${m.n} photocard" loading="lazy" decoding="async">${c.concept ? `<span class="set">concept ✧</span>` : ""}<span class="tag">${m.n}</span><span class="date">${esc(c.when)}</span>${r !== "normal" ? `<span class="rar">${RAR[r]}</span>` : ""}<span class="holo"></span></span>
     <span class="side back"><span class="note"><b>${m.n} ${m.ko}</b>${c.concept ? "ILLIT · concept card<br>Official concept photo © BELIFT LAB" : `ILLIT · ${esc(c.when)}<br>Photo: ${esc(c.by)}, ${c.lic}, via Wikimedia Commons`}</span></span></span>`;
 }
 let collection = store.get("illitCards", {});
@@ -1026,7 +1029,7 @@ if (page === "home") {
   let view = PHOTOS;
   const renderPhotos = tag => {
     view = tag === "all" ? PHOTOS : PHOTOS.filter(p => p.tag === tag);
-    $("#photoList").innerHTML = view.map((p, i) => `<button class="pol${i % 4 === 1 ? " heart" : ""}" type="button" data-i="${i}" style="--r:${p.r}deg;animation-delay:-${(i * .7).toFixed(1)}s" aria-label="Open photo: ${esc(p.cap)}"><img src="${p.src}" alt="" loading="lazy"><span>${esc(p.cap)}</span>${i % 3 === 0 ? `<i class="pstk ${["h", "s", "m"][i % 9 / 3 | 0]}" aria-hidden="true">${i % 9 === 0 ? SVG.gheart : i % 9 === 3 ? SVG.star : SVG.moon}</i>` : ""}</button>`).join("");
+    $("#photoList").innerHTML = view.map((p, i) => `<button class="pol${i % 4 === 1 ? " heart" : ""}" type="button" data-i="${i}" style="--r:${p.r}deg;animation-delay:-${(i * .7).toFixed(1)}s" aria-label="Open photo: ${esc(p.cap)}"><img src="${th(p.src)}" alt="" loading="lazy" decoding="async"><span>${esc(p.cap)}</span>${i % 3 === 0 ? `<i class="pstk ${["h", "s", "m"][i % 9 / 3 | 0]}" aria-hidden="true">${i % 9 === 0 ? SVG.gheart : i % 9 === 3 ? SVG.star : SVG.moon}</i>` : ""}</button>`).join("");
   };
   renderPhotos("all");
   $("#photoFilter").addEventListener("click", e => { const b = e.target.closest(".pill"); if (!b) return; $$("#photoFilter .pill").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderPhotos(b.dataset.k); });
@@ -1241,9 +1244,93 @@ if (page === "home") {
       const globe = $("#gGlobe"), out = $("#gOut"), res = $("#gRes");
       globe.innerHTML = Array.from({ length: 13 }, (_, i) =>
         `<i style="--c:${caps[i % 5]};left:${(8 + (i * 37) % 70)}%;top:${(34 + (i * 53) % 46)}%;--r:${(i * 47) % 360}deg"></i>`).join("");
-      let turns = store.get("illitCapsules", 0), busy = false;
+      let turns = store.get("illitCapsules", 0), busy = false, last = null;
+      const got = new Set(store.get("illitAlbum", []).filter(s => POOL.some(p => p.src === s)));
       const count = () => { $("#gCount").textContent = turns ? `${turns} capsule${turns > 1 ? "s" : ""} opened` : "twist the knob ✧"; };
       count();
+      /* capsule album: every photo you pull is kept, era by era */
+      const ERAS = [["srm", "SUPER REAL ME"], ["ily", "I'LL LIKE YOU"], ["bomb", "bomb"], ["jp", "Japan singles"], ["mami", "MAMIHLAPINATAPAI"], ["be", "BREAK EVEN"]];
+      const album = $("#gAlbum");
+      const renderAlbum = fresh => {
+        if (!album) return;
+        $("#gAlbumCount").textContent = `${got.size} / ${POOL.length} collected`;
+        album.innerHTML = ERAS.map(([k, name]) => {
+          const set = POOL.filter(p => p.tag === k), have = set.filter(p => got.has(p.src)).length;
+          return `<div class="ga-era${have === set.length ? " full" : ""}"><p class="ga-name"><b>${esc(name)}</b><span class="pixel">${have}/${set.length}${have === set.length ? " ♡" : ""}</span></p><div class="ga-slots">${set.map((p, i) => got.has(p.src)
+            ? `<button class="ga-slot has${p.src === fresh ? " fresh" : ""}" type="button" data-src="${p.src}" aria-label="Open photo: ${esc(p.cap)}"><img src="${th(p.src)}" alt="" loading="lazy" decoding="async"></button>`
+            : `<span class="ga-slot" style="--c:${caps[i % 5]}" aria-hidden="true"><i></i></span>`).join("")}</div></div>`;
+        }).join("");
+        if (got.size >= 10) stamp("album10", true);
+      };
+      renderAlbum();
+      album && album.addEventListener("click", e => { const b = e.target.closest(".ga-slot.has"); if (b) { const i = PHOTOS.findIndex(q => q.src === b.dataset.src); if (i >= 0 && window.openPhoto) window.openPhoto(i); } });
+
+      /* save your fortune as a card image (drawn in the browser, nothing is uploaded) */
+      const loadImg = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
+      const wrap = (ctx, text, max) => { const out = []; let line = ""; for (const w of text.split(" ")) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; } out.push(line); return out; };
+      const fortuneCard = async ({ p, f, lc }) => {
+        await Promise.all(['700 34px "Zen Maru Gothic"', 'italic 66px "Instrument Serif"', '34px "DotGothic16"'].map(s => document.fonts.load(s).catch(() => 0)));
+        const img = await loadImg(p.src);
+        const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        const x = cv.getContext("2d");
+        let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#fdfdfc"); g.addColorStop(.55, "#eef2f1"); g.addColorStop(1, "#f6e4ea");
+        x.fillStyle = g; x.fillRect(0, 0, W, H);
+        g = x.createRadialGradient(W / 2, 420, 40, W / 2, 420, 620); g.addColorStop(0, "#ffffffee"); g.addColorStop(1, "#ffffff00");
+        x.fillStyle = g; x.fillRect(0, 0, W, H);
+        /* soft sparkles */
+        const spark = (cx, cy, r, c) => { x.save(); x.translate(cx, cy); x.fillStyle = c; x.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .28 : r; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fill(); x.restore(); };
+        [[110, 150, 26, "#f2d36b"], [960, 210, 20, "#c8aaf2"], [150, 760, 16, "#eaa6b9"], [940, 700, 28, "#a9d3f5"], [90, 1180, 14, "#c8aaf2"], [1000, 1010, 15, "#f2d36b"], [880, 90, 12, "#eaa6b9"]].forEach(s => spark(...s));
+        /* polaroid */
+        const pw = 560, ph = 700, px = (W - pw) / 2, py = 120;
+        x.save(); x.translate(W / 2, py + ph / 2 + 30); x.rotate(-2.5 * Math.PI / 180); x.translate(-W / 2, -(py + ph / 2 + 30));
+        x.shadowColor = "#6c6f7a40"; x.shadowBlur = 40; x.shadowOffsetY = 18;
+        x.fillStyle = "#fff"; x.beginPath(); x.roundRect(px - 30, py - 30, pw + 60, ph + 130, 18); x.fill();
+        x.shadowColor = "transparent";
+        const s = Math.max(pw / img.width, ph / img.height), sw = pw / s, sh = ph / s;
+        x.save(); x.beginPath(); x.roundRect(px, py, pw, ph, 8); x.clip();
+        x.filter = "brightness(1.05) contrast(.94) saturate(.9)";
+        x.drawImage(img, (img.width - sw) / 2, (img.height - sh) / 3, sw, sh, px, py, pw, ph); x.restore(); x.filter = "none";
+        x.fillStyle = "#9a86c4"; x.font = '34px "DotGothic16"'; x.textAlign = "center";
+        x.fillText("ILLIT ♡ dream capsule", W / 2, py + ph + 66);
+        /* washi tape */
+        x.translate(W / 2, py - 34); x.rotate(-4 * Math.PI / 180);
+        for (let i = 0; i < 9; i++) { x.fillStyle = i % 2 ? "#fde9eecc" : "#f7cdd8cc"; x.fillRect(-90 + i * 20, -18, 20, 40); }
+        x.restore();
+        /* fortune */
+        x.textAlign = "center"; x.fillStyle = "#9a86c4"; x.font = '34px "DotGothic16"'; x.fillText("dream fortune ✧", W / 2, 1000);
+        x.fillStyle = "#3b3a48"; x.font = 'italic 66px "Instrument Serif", serif';
+        wrap(x, f, 900).slice(0, 2).forEach((l, i) => x.fillText(l, W / 2, 1078 + i * 70));
+        x.font = '700 30px "Zen Maru Gothic", sans-serif';
+        const lt = `lucky colour  ${lc[0]}`, tw = x.measureText(lt).width + 70, ty = 1190;
+        x.fillStyle = "#fff"; x.beginPath(); x.roundRect(W / 2 - tw / 2, ty - 38, tw, 54, 27); x.fill();
+        x.strokeStyle = lc[1]; x.lineWidth = 4; x.stroke();
+        x.fillStyle = lc[1]; x.beginPath(); x.arc(W / 2 - tw / 2 + 30, ty - 11, 10, 0, 7); x.fill();
+        x.fillStyle = "#7d7b8c"; x.fillText(lt, W / 2 + 14, ty);
+        x.font = '400 22px "Zen Maru Gothic", sans-serif'; x.fillStyle = "#9a99a8";
+        x.fillText(`${p.cap} · ${p.cr}`.slice(0, 80), W / 2, 1262);
+        x.textAlign = "left"; x.fillText("unofficial ILLIT fan site", 48, 1316);
+        x.textAlign = "right"; x.fillStyle = "#c39cff"; x.font = 'italic 40px "Instrument Serif", serif'; x.fillText("mikey0000 ♡", W - 48, 1318);
+        return new Promise(ok => cv.toBlob(ok, "image/png"));
+      };
+      const saveCard = async share => {
+        if (!last) return;
+        const btns = res.querySelectorAll(".g-act button"); btns.forEach(b => b.disabled = true);
+        try {
+          const blob = await fortuneCard(last), name = "illit-dream-fortune.png";
+          const file = new File([blob], name, { type: "image/png" });
+          if (share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: "my ILLIT dream fortune" }).catch(() => 0);
+          } else {
+            const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+            document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+            toast("✧ fortune card saved");
+          }
+          stamp("fortune");
+        } catch (e) { toast("the card didn't draw, try again ☁"); }
+        btns.forEach(b => b.disabled = false);
+      };
+      const canShareFiles = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([""], "a.png", { type: "image/png" })] })); } catch (e) { return false; } })();
+
       $("#gKnob").addEventListener("click", () => {
         if (busy) return; busy = true;
         const p = POOL[Math.random() * POOL.length | 0], f = FORTUNES[Math.random() * FORTUNES.length | 0];
@@ -1253,11 +1340,15 @@ if (page === "home") {
         out.innerHTML = `<button class="g-cap" type="button" style="--c:${c}" aria-label="Open the capsule"><span></span></button>`;
         const done = () => {
           gm.classList.remove("turn", "drop"); gm.classList.add("open");
-          res.innerHTML = `<img src="${p.src}" alt=""><div><p class="pixel">dream fortune ✧</p><p class="g-f">${esc(f)}</p>
-            <p class="g-l">lucky colour <b style="--lc:${lc[1]}">${lc[0]}</b></p><p class="g-cap-txt">${esc(p.cap)} · ${esc(p.cr)}</p></div>`;
+          const isNew = !got.has(p.src); got.add(p.src); store.set("illitAlbum", [...got]);
+          last = { p, f, lc };
+          res.innerHTML = `<img src="${th(p.src)}" alt="${esc(p.cap)}" data-src="${p.src}"><div><p class="pixel">dream fortune ✧ ${isNew ? `<span class="g-new">new in your album!</span>` : `<span class="g-dup">already in your album</span>`}</p><p class="g-f">${esc(f)}</p>
+            <p class="g-l">lucky colour <b style="--lc:${lc[1]}">${lc[0]}</b></p><p class="g-cap-txt">${esc(p.cap)} · ${esc(p.cr)}</p>
+            <p class="g-act"><button class="jelly lilac" type="button" data-save>save my card ↓</button>${canShareFiles ? `<button class="jelly blue" type="button" data-share>share ✧</button>` : ""}</p></div>`;
           res.hidden = false;
           burstAt(res, 18, true, 80); poke(res, 1);
           turns++; store.set("illitCapsules", turns); count(); stamp("capsule");
+          renderAlbum(isNew ? p.src : null);
           busy = false;
         };
         setTimeout(() => {
@@ -1269,7 +1360,78 @@ if (page === "home") {
           setTimeout(open, reduced ? 0 : 1300);
         }, reduced ? 0 : 900);
       });
-      res.addEventListener("click", e => { if (e.target.matches("img")) { const i = PHOTOS.findIndex(q => q.src === e.target.getAttribute("src")); if (i >= 0 && window.openPhoto) window.openPhoto(i); } });
+      res.addEventListener("click", e => {
+        if (e.target.closest("[data-save]")) return saveCard(false);
+        if (e.target.closest("[data-share]")) return saveCard(true);
+        if (e.target.matches("img")) { const i = PHOTOS.findIndex(q => q.src === e.target.dataset.src); if (i >= 0 && window.openPhoto) window.openPhoto(i); }
+      });
+    }
+  }
+
+  /* ---------- dream road (discography timeline) + dream calendar ----------
+     Dates from English Wikipedia (Illit and its release pages); birthdays from Korean Wikipedia member pages, checked December 2026. */
+  {
+    const MON = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+    const day = s => { const [d, m, y] = s.split(" "); return new Date(+y, MON[m], +d); };
+    const today = (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
+    const DAY = 864e5, DEBUT = new Date(2024, 2, 25);
+    const since = Math.round((today - DEBUT) / DAY) + 1;
+
+    const road = $("#roadList");
+    if (road) {
+      const ERA = {
+        "super-real-me": p => p.tag === "srm", "ill-like-you": p => p.tag === "ily", bomb: p => p.tag === "bomb",
+        mamihlapinatapai: p => p.tag === "mami", "break-even": p => p.tag === "be",
+        "toki-yo-tomare": p => p.tag === "jp" && /Toki/.test(p.cap), "i-got-your-back": p => p.tag === "jp" && /I Got Your Back/.test(p.cap)
+      };
+      const LIST = [...ALBUMS, ...JP_SINGLES].map(a => ({ ...a, d: day(a.date) })).sort((a, b) => a.d - b.d);
+      $("#roadDays").textContent = `day ${since.toLocaleString()} together ♡`;
+      road.innerHTML = LIST.map((a, i) => {
+        const pics = PHOTOS.filter(ERA[a.id] || (() => false));
+        const pick = pics.length ? [0, 1, 2].map(k => pics[Math.floor(k * pics.length / 3)]).filter((p, k, arr) => arr.indexOf(p) === k) : [];
+        const lead = a.tr ? a.tr[a.lead] : a.t;
+        return `<li class="rd${i % 2 ? " r" : ""}" style="--ac:${a.ac}">
+          <span class="rd-dot" aria-hidden="true"></span>
+          <div class="rd-card">
+            <img class="rd-cover" src="images/covers/${a.id}.jpg" alt="${esc(a.t)} cover" loading="lazy" decoding="async" width="300" height="300">
+            <div class="rd-txt">
+              <p class="pixel rd-date">${esc(a.date)}${i === 0 ? " · debut ✧" : ""}</p>
+              <h3>${esc(a.t)}</h3>
+              <p class="rd-kind">${esc(a.kind)} · lead single <b>♡ ${esc(lead)}</b></p>
+              ${pick.length ? `<div class="rd-pics">${pick.map(p => `<button type="button" data-k="${PHOTOS.indexOf(p)}" aria-label="Open photo: ${esc(p.cap)}"><img src="${th(p.src)}" alt="" loading="lazy" decoding="async"></button>`).join("")}</div>` : ""}
+              <button class="jelly ${i % 2 ? "blue" : "lilac"} rd-play" type="button" data-al="${a.id}">▶ play in the jukebox</button>
+            </div>
+          </div>
+        </li>`;
+      }).join("") + `<li class="rd rd-now" aria-label="Today"><span class="rd-dot" aria-hidden="true"></span><p class="pixel">today · day ${since.toLocaleString()} ☁ the dream continues…</p></li>`;
+      road.addEventListener("click", e => {
+        const pl = e.target.closest(".rd-play"); if (pl) { jukeboxPick && jukeboxPick(pl.dataset.al, true); return; }
+        const ph = e.target.closest("[data-k]"); if (ph && window.openPhoto) window.openPhoto(+ph.dataset.k);
+      });
+    }
+
+    const cal = $("#calList");
+    if (cal) {
+      const BD = { yunah: [0, 15], minju: [4, 11], moka: [9, 8], wonhee: [5, 26], iroha: [1, 4] };
+      const next = (m, d) => { let t = new Date(today.getFullYear(), m, d); if (t < today) t = new Date(today.getFullYear() + 1, m, d); return t; };
+      const fmt = t => t.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+      const ev = MEMBERS.map(m => { const t = next(...BD[m.id]); return { k: m.id, t, left: Math.round((t - today) / DAY), title: `${m.n}'s birthday`, c: m.c, img: `images/members/${m.id}-1.jpg`, who: m.n }; });
+      const an = next(2, 25), nth = an.getFullYear() - 2024;
+      ev.push({ k: "debut", t: an, left: Math.round((an - today) / DAY), title: `ILLIT's ${nth}${["th", "st", "nd", "rd"][nth % 10 > 3 || (nth % 100 > 10 && nth % 100 < 14) ? 0 : nth % 10]} anniversary`, c: "#f2d36b", img: "images/covers/super-real-me.jpg", who: "ILLIT" });
+      ev.sort((a, b) => a.left - b.left);
+      const top = ev[0], when = n => n === 0 ? "today! ♡" : n === 1 ? "tomorrow ✧" : `in ${n} days`;
+      $("#calNext").innerHTML = `<span class="cal-bub" style="--mc:${top.c}"><img src="${top.img}" alt=""></span>
+        <div><p class="pixel">${top.left === 0 ? "it's today ✧" : "next up ✧"}</p><h3>${esc(top.title)}</h3><p class="cal-when"><b>${when(top.left)}</b> · ${fmt(top.t)}</p></div>
+        ${top.left ? `<p class="cal-big pixel" aria-hidden="true"><b>${top.left}</b><small>day${top.left > 1 ? "s" : ""}</small></p>` : `<p class="cal-big pixel party" aria-hidden="true">♡</p>`}`;
+      $("#calNext").style.setProperty("--mc", top.c);
+      cal.innerHTML = ev.slice(1).map(e => `<li style="--mc:${e.c}"><span class="cal-bub"><img src="${e.img}" alt="" loading="lazy"></span><b>${esc(e.title)}</b><span>${fmt(e.t)}</span><em class="pixel">${when(e.left)}</em></li>`).join("");
+      $("#calDays").textContent = `ILLIT debuted on 25 March 2024 · today is day ${since.toLocaleString()} ♡`;
+      const party = ev.filter(e => e.left === 0);
+      if (party.length) {
+        const key = "illitParty" + today.toDateString();
+        new IntersectionObserver(([en], ob) => { if (en.isIntersecting) { ob.disconnect(); burstAt($("#calNext"), 26, true, 110); } }).observe($("#calNext"));
+        if (!store.get(key, false, sessionStorage)) { store.set(key, true, sessionStorage); setTimeout(() => toast(party[0].k === "debut" ? `✧ happy anniversary, ILLIT & GLLIT ♡` : `♡ happy birthday, ${party[0].who}! ♡`), 1800); }
+      }
     }
   }
 
